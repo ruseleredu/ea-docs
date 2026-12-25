@@ -1,0 +1,3933 @@
+// Made by scripts/get-ngspice.mjs from https://github.com/AdrianoRuseler/moodle-filter_ngspice (GPL 3 or later). Do not edit.
+(() => {
+const base = new URL(".", document.currentScript.src).href;
+const STRINGS = {"en":{"acamplitude":"AC amplitude","amplitude":"Amplitude","analysis":"Analysis","axisfrequency":"frequency","axistime":"time","badmodel":"The model values of % must look like IS=1e-14 N=1.","badname":"The name \"%\" cannot be used, or is used twice.","badplot":"This plot command cannot be read: \"%\". Example: plot v(in)-v(out) i(v1)","badvalue":"% needs a value, for example 1k, 10u or 100n.","board":"Circuit drawing board","chip":"Model","commandanalysis":"Extra SPICE lines: choose the analysis in the fields above instead of writing \"%\".","commanddot":"Extra SPICE lines: only plot and commands that begin with a dot can be used here, not \"%\".","commandforbidden":"Extra SPICE lines: \"%\" cannot be used.","commands":"Extra SPICE lines (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Only for the simulation here. These lines are not used for the grade.","copied":"Copied","copy":"Copy","copyfailed":"Could not copy","copynetlist":"Copy SPICE netlist","copypagecode":"Copy code for a Moodle page","current":"Current","cut":"Cut","delete":"Delete","details":"Details","downloadcsv":"Download CSV","downloadlog":"Download log","edit":"Edit","exitfullscreen":"Exit full screen","filtername":"ngspice circuits","frequency":"Frequency (Hz)","from":"From","fromfrequency":"From (Hz)","fullscreen":"Full screen","gain":"Current gain (BF)","gate":"Gate","givenpart":"% is part of the task: you can move it, but not change or delete it.","gridhint":"To copy to a spreadsheet, drag over cells or click a heading, then press Ctrl+C. The arrows in a heading sort the table.","hidelog":"Hide log","hidepoints":"Hide data points","high":"High level","hint":"Drag from a pin to draw a wire. Select a part to change it; to select several, drag over them or use Shift+click. Keys: R rotate, M mirror, Delete, W wire, Esc, Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+A select all, Ctrl+Z undo. Ctrl+mouse wheel zooms.","hintempty":"Pick a part above, then click the board to place it. Drag from pin to pin to wire. Every circuit needs a ground.","hintplace":"Click the board to place the part. Esc cancels.","hintsim":"Click a part to change its values, then run the simulation. The circuit itself cannot be changed. Ctrl+mouse wheel zooms.","hintwire":"Release or click on a pin or wire to connect. Click an empty spot for a corner. Esc cancels.","imaginarypart":"Imaginary part","inputnoise":"Noise referred to the input","inputresistance":"Input resistance","kindac":"AC (for a frequency sweep)","kindacsweep":"Frequency sweep (AC)","kindcustom":"SPICE text","kinddc":"Constant (DC)","kinddcsweep":"DC sweep","kindop":"Operating point (DC)","kindpulse":"Square wave","kindsine":"Sine","kindtran":"Over time (transient)","level":"DC level","low":"Low level","measurements":"Measurements","mirror":"Mirror","model":"Model values","modelexample":"Example: %","moveview":"Move view","netlist":"SPICE netlist","noacsource":"A frequency sweep needs a source of the shape \"AC\". Select your source and change its shape.","nodata":"The simulation gave no result. Check the netlist and its analysis line (.op, .dc, .ac or .tran).","nodename":"Node name","nodistortion":"There is no distortion to show. The input source needs DISTOF1 and an amplitude, and the circuit a part such as a diode or a transistor.","noground":"The circuit has no ground. Add the ground symbol and connect it.","noparts":"The board is empty. Pick a part above and place it.","nopoles":"This circuit has no poles or zeros that ngspice can find.","nosweepsource":"The DC sweep needs a source in the circuit. Choose one in the analysis settings.","nothingtopaste":"There is no circuit to paste. Select parts and copy them first.","offset":"Offset","ontime":"Time high (s)","openpin":"% has a pin that is not connected.","outputnoise":"Noise at the output","outputresistance":"Output resistance","partam":"Ammeter","partc":"Capacitor","partd":"Diode","partgnd":"Ground","parti":"Current source","partic":"Digital chip (74HC, 74LS)","partl":"Inductor","partlabel":"Node name","partled":"LED","partname":"Name","partnmos":"NMOS transistor","partnpn":"NPN transistor","partopamp":"Op-amp","partpmos":"PMOS transistor","partpnp":"PNP transistor","partr":"Resistor","parts":"Parts","partv":"Voltage source","partzener":"Zener diode","paste":"Paste","pasteskipped":"% parts were not pasted, because this task does not allow them.","period":"Period (s)","pins":"Pins","plotfailed":"Not plotted: %. Check the names of the nodes and sources.","pluginname":"ngspice circuits","privacy:metadata":"The ngspice filter stores no personal data on the server. Circuits run in the browser, and a copy of a student's own drawing is kept in that browser.","realpart":"Real part","redo":"Redo","reset":"Reset","rotate":"Rotate","run":"Run simulation","running":"Running...","secondharmonic":"Second harmonic","select":"Select","selectedcount":"% items selected","sensitivity":"Sensitivity","shape":"Shape","showlog":"Show log","showpoints":"Show data points","signal":"Signal","source":"Source","sparameters":"S-parameters","spicetext":"SPICE text","startempty":"Start with empty capacitors","step":"Step","stoptime":"Stop time (s)","supply":"Output limit (V)","thirdharmonic":"Third harmonic","timeout":"The simulation took too long and was stopped.","to":"To","tofrequency":"To (Hz)","totalnoise":"Total noise (RMS)","undo":"Undo","unit":"Unit","value":"Value","voltage":"Voltage","wire":"Wire","zenervoltage":"Zener voltage (V)","zoom":"Zoom","zoomfit":"Fit circuit","zoomin":"Zoom in","zoomout":"Zoom out","zoomwhole":"Show the whole board","decsep":".","listsep":","},"pt":{"acamplitude":"Amplitude CA","amplitude":"Amplitude","analysis":"Análise","axisfrequency":"frequência","axistime":"tempo","badmodel":"Os valores do modelo de % devem ter a forma IS=1e-14 N=1.","badname":"O nome \"%\" não pode ser usado ou está repetido.","badplot":"Não foi possível ler este comando de gráfico: \"%\". Exemplo: plot v(in)-v(out) i(v1)","badvalue":"% precisa de um valor, por exemplo 1k, 10u ou 100n.","board":"Área de desenho do circuito","chip":"Modelo","commandanalysis":"Linhas SPICE extras: escolha a análise nos campos acima em vez de escrever \"%\".","commanddot":"Linhas SPICE extras: aqui só podem ser usados plot e comandos que começam com ponto, e não \"%\".","commandforbidden":"Linhas SPICE extras: \"%\" não pode ser usado.","commands":"Linhas SPICE extras (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Apenas para a simulação aqui. Estas linhas não são usadas na nota.","copied":"Copiado","copy":"Copiar","copyfailed":"Não foi possível copiar","copynetlist":"Copiar netlist SPICE","copypagecode":"Copiar código para uma página do Moodle","current":"Corrente","cut":"Recortar","delete":"Excluir","details":"Detalhes","downloadcsv":"Baixar CSV","downloadlog":"Baixar o log","edit":"Editar","exitfullscreen":"Sair da tela cheia","filtername":"Circuitos ngspice","frequency":"Frequência (Hz)","from":"De","fromfrequency":"De (Hz)","fullscreen":"Tela cheia","gain":"Ganho de corrente (BF)","gate":"Porta","givenpart":"% faz parte da tarefa: você pode mover, mas não alterar nem excluir.","gridhint":"Para copiar para uma planilha, arraste sobre as células ou clique em um título e pressione Ctrl+C. As setas no título ordenam a tabela.","hidelog":"Ocultar o log","hidepoints":"Ocultar os pontos de dados","high":"Nível alto","hint":"Arraste a partir de um terminal para desenhar um fio. Selecione um componente para alterá-lo; para selecionar vários, arraste sobre eles ou use Shift+clique. Teclas: R girar, M espelhar, Delete excluir, W fio, Esc cancelar, Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+A selecionar tudo, Ctrl+Z desfazer. Ctrl+roda do mouse altera o zoom.","hintempty":"Escolha um componente acima e clique na área de desenho para posicioná-lo. Arraste de um terminal a outro para ligar com um fio. Todo circuito precisa de um terra.","hintplace":"Clique na área de desenho para posicionar o componente. Esc cancela.","hintsim":"Clique em um componente para alterar seus valores e execute a simulação. O circuito em si não pode ser alterado. Ctrl+roda do mouse altera o zoom.","hintwire":"Solte ou clique em um terminal ou fio para conectar. Clique em um ponto vazio para fazer um canto. Esc cancela.","imaginarypart":"Parte imaginária","inputnoise":"Ruído referido à entrada","inputresistance":"Resistência de entrada","kindac":"CA (para varredura de frequência)","kindacsweep":"Varredura de frequência (CA)","kindcustom":"Texto SPICE","kinddc":"Constante (CC)","kinddcsweep":"Varredura CC","kindop":"Ponto de operação (CC)","kindpulse":"Onda quadrada","kindsine":"Senoidal","kindtran":"No tempo (transitório)","level":"Nível CC","low":"Nível baixo","measurements":"Medições","mirror":"Espelhar","model":"Valores do modelo","modelexample":"Exemplo: %","moveview":"Mover vista","netlist":"Netlist SPICE","noacsource":"A varredura de frequência precisa de uma fonte com a forma \"CA\". Selecione a fonte e mude a forma.","nodata":"A simulação não gerou resultado. Confira a netlist e a linha de análise (.op, .dc, .ac ou .tran).","nodename":"Nome do nó","nodistortion":"Não há distorção para mostrar. A fonte de entrada precisa de DISTOF1 com uma amplitude, e o circuito, de um componente como um diodo ou transistor.","noground":"O circuito não tem terra. Adicione o símbolo de terra e conecte-o.","noparts":"A área de desenho está vazia. Escolha um componente acima e posicione-o.","nopoles":"O ngspice não encontrou polos nem zeros neste circuito.","nosweepsource":"A varredura CC precisa de uma fonte do circuito. Escolha uma nas configurações da análise.","nothingtopaste":"Não há circuito para colar. Selecione componentes e copie-os primeiro.","offset":"Deslocamento (offset)","ontime":"Tempo em nível alto (s)","openpin":"% tem um terminal não conectado.","outputnoise":"Ruído na saída","outputresistance":"Resistência de saída","partam":"Amperímetro","partc":"Capacitor","partd":"Diodo","partgnd":"Terra","parti":"Fonte de corrente","partic":"Chip digital (74HC, 74LS)","partl":"Indutor","partlabel":"Nome do nó","partled":"LED","partname":"Nome","partnmos":"Transistor NMOS","partnpn":"Transistor NPN","partopamp":"Amplificador operacional","partpmos":"Transistor PMOS","partpnp":"Transistor PNP","partr":"Resistor","parts":"Componentes","partv":"Fonte de tensão","partzener":"Diodo Zener","paste":"Colar","pasteskipped":"% componentes não foram colados, porque esta tarefa não os permite.","period":"Período (s)","pins":"Pinos","plotfailed":"Gráfico não gerado: %. Confira os nomes dos nós e das fontes.","pluginname":"Circuitos ngspice","privacy:metadata":"O filtro ngspice não armazena dados pessoais no servidor. Os circuitos são simulados no navegador, e uma cópia do desenho do estudante fica guardada nesse navegador.","realpart":"Parte real","redo":"Refazer","reset":"Restaurar","rotate":"Girar","run":"Executar simulação","running":"Simulando...","secondharmonic":"Segundo harmônico","select":"Selecionar","selectedcount":"% itens selecionados","sensitivity":"Sensibilidade","shape":"Forma","showlog":"Mostrar o log","showpoints":"Mostrar os pontos de dados","signal":"Sinal","source":"Fonte","sparameters":"Parâmetros S","spicetext":"Texto SPICE","startempty":"Iniciar com capacitores descarregados","step":"Passo","stoptime":"Tempo final (s)","supply":"Limite da saída (V)","thirdharmonic":"Terceiro harmônico","timeout":"A simulação demorou demais e foi interrompida.","to":"Até","tofrequency":"Até (Hz)","totalnoise":"Ruído total (RMS)","undo":"Desfazer","unit":"Unidade","value":"Valor","voltage":"Tensão","wire":"Fio","zenervoltage":"Tensão Zener (V)","zoom":"Zoom","zoomfit":"Ajustar ao circuito","zoomin":"Ampliar","zoomout":"Reduzir","zoomwhole":"Mostrar a área de desenho inteira","decsep":",","listsep":";"}};
+const made = {};
+const waiting = {};
+const defineAs = (name) => (needs, make) => { waiting[name] = {needs, make}; };
+const load = (name) => {
+    if (!(name in made)) {
+        const {needs, make} = waiting[name];
+        made[name] = make(...needs.map(load));
+    }
+    return made[name];
+};
+// Chart.js and Tabulator put themselves in window when there is no module loader.
+const script = (src, name) => new Promise((resolve, reject) => {
+    const node = document.createElement("script");
+    node.src = src;
+    node.onload = () => resolve(window[name]);
+    node.onerror = () => reject(new Error("Could not load " + src));
+    document.head.append(node);
+});
+const require = ([name], resolve, reject) =>
+    (name === "core/chartjs" ? script(base + "chart.umd.js", "Chart") : script(name, "Tabulator")).then(resolve, reject);
+made["core/str"] = {get_strings: async(list) => {
+    const texts = STRINGS[document.documentElement.lang.slice(0, 2)] || STRINGS.en;
+    return list.map(({key}) => texts[key] ?? STRINGS.en[key] ?? key);
+}};
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Draws the results of a simulation with the Chart.js of Moodle.
+ *
+ * @module     filter_ngspice/chart
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define(['filter_ngspice/numbers'], function(Numbers) {
+    const {prefix, round, withUnit, full} = Numbers;
+    const HEIGHT = 290;
+    const GRID = '#e2e5e9';
+    const INK = '#444';
+
+    // The charts in each place, so that a new run can end them.
+    const drawn = new WeakMap();
+
+    // Chart.js is large, so it is loaded for the first plot and not with the page.
+    let loading = null;
+    const load = () => {
+        loading = loading || new Promise((resolve, reject) => {
+            require(['core/chartjs'], resolve, reject);
+        }).catch((error) => {
+            loading = null;
+            throw error;
+        });
+        return loading;
+    };
+
+    // Empties a place and ends its charts.
+    const clear = (out) => {
+        (drawn.get(out) || []).forEach((chart) => chart.destroy());
+        drawn.delete(out);
+        out.replaceChildren();
+    };
+
+    const range = (values) => {
+        let [lo, hi] = [Infinity, -Infinity];
+        values.forEach((v) => {
+            if (isFinite(v)) {
+                lo = Math.min(lo, v);
+                hi = Math.max(hi, v);
+            }
+        });
+        if (lo > hi) {
+            return [-1, 1];
+        }
+        const spread = Math.abs(hi) * 0.1 || 1;
+        return hi - lo > Math.abs(hi) * 1e-9 ? [lo, hi] : [lo - spread, hi + spread];
+    };
+
+    // Values without a unit get a factor only when they are very small or large. dB and degrees never get a prefix.
+    const scaleOf = (size, unit) => {
+        if (unit === 'dB' || unit === '\u00b0') {
+            return [1, ''];
+        }
+        return unit || size < 1e-2 || size >= 1e5 ? prefix(size) : [1, ''];
+    };
+
+    // Without a unit a prefix alone would be a riddle: 0.001 is shown as a factor.
+    const named = (name, p, unit) => {
+        if (unit) {
+            return `${name} (${p[1]}${unit})`;
+        }
+        return p[0] === 1 ? name : `${name} (\u00d7${p[0].toExponential(0)})`;
+    };
+
+    // A white ground, also for a saved picture, and the name of each curve of a family at its end.
+    const extras = {
+        id: 'filterNgspice',
+        beforeDraw: (chart) => {
+            chart.ctx.save();
+            chart.ctx.fillStyle = '#fff';
+            chart.ctx.fillRect(0, 0, chart.width, chart.height);
+            chart.ctx.restore();
+        },
+        afterDatasetsDraw: (chart) => {
+            const {ctx, chartArea} = chart;
+            const used = [];
+            ctx.save();
+            ctx.font = '12px sans-serif';
+            ctx.textBaseline = 'middle';
+            chart.data.datasets.forEach((set, i) => {
+                const y = set.ending ? chart.scales.y.getPixelForValue(set.data[set.data.length - 1].y) : NaN;
+                if (chart.isDatasetVisible(i) && y >= chartArea.top - 1 && y <= chartArea.bottom + 1 &&
+                        !used.some((other) => Math.abs(other - y) < 12)) {
+                    used.push(y);
+                    ctx.fillStyle = set.borderColor;
+                    ctx.fillText(set.ending, chartArea.right + 6, y);
+                }
+            });
+            ctx.restore();
+        },
+    };
+
+    // A sweep to 5 V can end at 4.9999999999, which would lose the last number of the axis.
+    const tidy = (v) => Number(v.toPrecision(9));
+
+    const inside = (v, limit) => !limit || v >= limit[0] && v <= limit[1];
+
+    // The scales and names for the curves that can be seen.
+    const settings = (title, unit, x, curves) => {
+        const flat = (key) => [].concat(...curves.map((c) => Array.from(c[key])));
+        const [x0, x1] = (x.limit || range(flat('xs'))).map(tidy);
+        const seen = [].concat(...curves.map((c) => Array.from(c.values).filter((v, i) => inside(c.xs[i], x.limit))));
+        const [y0, y1] = x.ylimit || range(seen);
+        const pad = x.ylimit ? 0 : (y1 - y0) * 0.05;
+        const yp = scaleOf(Math.max(Math.abs(y0), Math.abs(y1)), unit);
+        const xp = x.log ? [1, ''] : scaleOf(Math.max(Math.abs(x0), Math.abs(x1)), x.unit);
+        // On a logarithmic axis only 1, 10, 100... are named, or 1, 2, 5 when there are few of these.
+        const names = Math.log10(x1 / x0) >= 2 ? [1] : [1, 2, 5];
+        const logName = (v) => {
+            const digit = v / Math.pow(10, Math.floor(Math.log10(v) + 1e-9));
+            return names.some((n) => Math.abs(digit - n) < 1e-6) ? withUnit(v, '') : '';
+        };
+        return {
+            heading: named(title, yp, unit),
+            x: {min: x0, max: x1, name: named(x.name, xp, x.unit), tick: x.log ? logName : (v) => round(v / xp[0])},
+            y: {min: y0 - pad, max: y1 + pad, tick: (v) => round(v / yp[0])},
+        };
+    };
+
+    const axis = (type, {min, max, name, tick}) => ({
+        type,
+        min,
+        max,
+        title: {display: Boolean(name), text: name || '', color: INK},
+        ticks: {color: INK, includeBounds: false, maxRotation: 0, autoSkip: type !== 'logarithmic', callback: tick},
+        grid: {color: (c) => (type === 'linear' && c.tick && Math.abs(c.tick.value) < (max - min) * 1e-9 ? '#8a9099' : GRID)},
+    });
+
+    const toDataset = (signal, curve) => ({
+        label: curve.label ? `${signal.name}, ${curve.label}` : signal.name,
+        ending: curve.label,
+        signal: signal.key || signal.name,
+        data: Array.from(curve.values).map((y, i) => ({x: curve.xs[i], y: isFinite(y) ? y : null})),
+        borderColor: signal.colour,
+        backgroundColor: signal.colour,
+        borderWidth: 2,
+        pointRadius: 0,
+        pointHoverRadius: 4,
+        tension: 0,
+        showLine: true,
+    });
+
+    /**
+     * Adds a plot with a check box for each signal.
+     *
+     * @param {Function} ChartJs What load() gave
+     * @param {Element} out The place for the plot
+     * @param {Object} plot What to draw
+     * @param {String} plot.title The name of the plot
+     * @param {String} plot.unit The unit of the values
+     * @param {Object} plot.x The axis: {name, unit, log, limit, ylimit}
+     * @param {Boolean} plot.across True when the axis is a signal and not the sweep
+     * @param {Array} plot.signals [{name, key, colour, curves: [{xs, values, label}]}]
+     * @param {Set} hidden The signals that are not shown. It is kept for the next run
+     */
+    const draw = (ChartJs, out, {title, unit, x, across, signals}, hidden) => {
+        const keyOf = (signal) => signal.key || signal.name;
+        const place = document.createElement('div');
+        place.style.cssText = `position:relative;height:${HEIGHT}px;max-width:760px;background:#fff`;
+        const canvas = document.createElement('canvas');
+        canvas.setAttribute('role', 'img');
+        place.append(canvas);
+        const legend = document.createElement('div');
+        legend.className = 'small';
+        const figure = document.createElement('div');
+        figure.className = 'mb-3';
+        figure.append(place, legend);
+        out.append(figure);
+
+        const seen = () => {
+            const visible = signals.filter((s) => !hidden.has(keyOf(s)));
+            return settings(title, unit, x, [].concat(...visible.map((s) => s.curves)));
+        };
+        const datasets = [].concat(...signals.map((s) => s.curves.map((c) => toDataset(s, c))));
+        const options = () => {
+            const now = seen();
+            canvas.setAttribute('aria-label', now.heading);
+            return {
+                animation: false,
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: {padding: {right: datasets.some((d) => d.ending) ? 84 : 12}},
+                interaction: {mode: across ? 'nearest' : 'index', axis: across ? 'xy' : 'x', intersect: false},
+                scales: {x: axis(x.log ? 'logarithmic' : 'linear', now.x), y: axis('linear', now.y)},
+                plugins: {
+                    legend: {display: false},
+                    title: {display: true, text: now.heading, align: 'start', color: '#222', font: {weight: 'normal', size: 13},
+                        padding: {top: 6, bottom: 6}},
+                    tooltip: {
+                        callbacks: {
+                            title: (items) => (items.length ? `${x.name}: ${full(items[0].parsed.x, x.unit)}` : ''),
+                            label: (item) => ` ${item.dataset.label}: ${full(item.parsed.y, unit)}`,
+                        },
+                    },
+                },
+            };
+        };
+        datasets.forEach((d) => {
+            d.hidden = hidden.has(d.signal);
+        });
+        // The type scatter accepts curves that go back, such as a loop in an X-Y plot.
+        const chart = new ChartJs(canvas, {type: 'scatter', data: {datasets}, options: options(), plugins: [extras]});
+        drawn.set(out, (drawn.get(out) || []).concat(chart));
+
+        signals.forEach((s) => {
+            const label = document.createElement('label');
+            label.className = 'me-3 mr-3 mb-0';
+            label.style.color = s.colour;
+            const box = document.createElement('input');
+            box.className = 'me-1 mr-1';
+            box.type = 'checkbox';
+            box.checked = !hidden.has(keyOf(s));
+            box.style.accentColor = s.colour;
+            box.addEventListener('change', () => {
+                if (box.checked) {
+                    hidden.delete(keyOf(s));
+                } else {
+                    hidden.add(keyOf(s));
+                }
+                chart.data.datasets.forEach((d, i) => chart.setDatasetVisibility(i, !hidden.has(d.signal)));
+                chart.options = options();
+                chart.update();
+            });
+            label.append(box, s.name);
+            legend.append(label);
+        });
+    };
+
+    return {load, clear, draw};
+});
+
+})(defineAs("filter_ngspice/chart"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Writes data points as a CSV file for a spreadsheet.
+ *
+ * @module     filter_ngspice/csv
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define([], function() {
+    // A spreadsheet takes a text such as -i(v1) for a formula, but not (-i(v1)).
+    const safe = (text) => (/^[-+=@]/.test(text) ? `(${text})` : text);
+
+    const heading = ({name, unit}) => (!unit || name.endsWith(`(${unit})`) ? safe(name) : `${safe(name)} (${unit})`);
+
+    /**
+     * One value, as a spreadsheet of the person's language reads it.
+     *
+     * @param {Number|String|null} v The value
+     * @param {String} decimal The decimal separator
+     * @returns {String}
+     */
+    const cell = (v, decimal) => {
+        if (v === null) {
+            return '';
+        }
+        // Twelve digits: all that ngspice knows, without the noise of binary numbers.
+        return typeof v === 'number' ? String(Number(v.toPrecision(12))).replace('.', decimal) : safe(v);
+    };
+
+    /**
+     * The text of the file.
+     *
+     * @param {Array} columns [{name, unit, values}], where the values are numbers, texts, or null for no value
+     * @param {String} decimal The decimal separator of the person's language
+     * @param {String} separator The list separator of the person's language
+     * @returns {String}
+     */
+    const write = (columns, decimal, separator) => {
+        const between = !separator || separator === decimal ? ';' : separator;
+        const quote = (text) => (/["\r\n]/.test(text) || text.includes(between) ? `"${text.replace(/"/g, '""')}"` : text);
+        const lines = [columns.map((c) => quote(heading(c))).join(between)];
+        columns[0].values.forEach((first, i) => lines.push(columns.map((c) => quote(cell(c.values[i], decimal))).join(between)));
+        return lines.join('\r\n') + '\r\n';
+    };
+
+    const download = (text, name, type) => {
+        const link = document.createElement('a');
+        // The mark at the start tells Excel and Notepad that the file is UTF-8.
+        link.href = URL.createObjectURL(new Blob(['\ufeff', text], {type: `${type || 'text/csv'};charset=utf-8`}));
+        link.download = name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    };
+
+    return {cell, write, download};
+});
+
+})(defineAs("filter_ngspice/csv"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Shows values in a table with Tabulator. The table can be sorted, scrolls, and lets a person copy cells to a spreadsheet.
+ *
+ * @module     filter_ngspice/datagrid
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define(['filter_ngspice/csv'], function(Csv) {
+    // The version of vendor/tabulator. Browsers keep the old files if it does not change.
+    const VERSION = '6.7.1';
+    const HEIGHT = 420;
+
+    // Tabulator is loaded for the first table and not with the page.
+    let loading = null;
+    const load = (folder) => {
+        const style = () => new Promise((resolve, reject) => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = `${folder}/tabulator_bootstrap5.min.css?v=${VERSION}`;
+            link.onload = resolve;
+            link.onerror = () => reject(new Error('Tabulator'));
+            document.head.append(link);
+        });
+        const script = () => new Promise((resolve, reject) => {
+            require([`${folder}/tabulator.min.js?v=${VERSION}`], resolve, reject);
+        });
+        loading = loading || Promise.all([script(), style()]).then((loaded) => loaded[0]).catch((error) => {
+            loading = null;
+            throw error;
+        });
+        return loading;
+    };
+
+    // The tables on the page, so that a new run can end them.
+    const tables = new Set();
+
+    // Ends the tables in a place.
+    const clear = (out) => tables.forEach((table) => {
+        if (out.contains(table.element)) {
+            tables.delete(table);
+            table.destroy();
+        }
+    });
+
+    // Tabulator reads a string as HTML. Names come from the netlist, so they are given as text.
+    const plain = (text) => document.createTextNode(text);
+
+    const order = (a, b) => {
+        if (a === null || b === null) {
+            return (a === null ? 0 : 1) - (b === null ? 0 : 1);
+        }
+        return typeof a === 'string' ? a.localeCompare(b) : a - b;
+    };
+
+    /**
+     * Adds a table.
+     *
+     * @param {String} folder The address of vendor/tabulator
+     * @param {Element} out The place for the table
+     * @param {Array} columns [{name, values, show}], where show(value, row) gives the text of a value
+     * @param {Object} texts The texts in the person's language
+     * @param {Boolean} small True for a few results, without the text about copying
+     * @returns {Promise} Done when the table can be seen
+     */
+    const draw = async(folder, out, columns, texts, small) => {
+        const Tabulator = await load(folder);
+        const frame = document.createElement('div');
+        frame.className = 'filter-ngspice-table';
+        const place = document.createElement('div');
+        place.className = 'table-sm';
+        // Tabulator starts to edit a cell on Enter, and fails when the cells cannot be edited.
+        frame.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.target.closest('.tabulator-tableholder')) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
+        frame.append(place);
+        out.append(frame);
+        const wide = columns.length > 2;
+        const table = new Tabulator(place, {
+            data: columns[0].values.map((first, row) => Object.assign({row},
+                ...columns.map((c, i) => ({[`c${i}`]: c.values[row]})))),
+            index: 'row',
+            layout: wide ? 'fitDataFill' : 'fitColumns',
+            // All results of a small table can be seen without scrolling.
+            maxHeight: small ? false : HEIGHT,
+            columnDefaults: {resizable: false, sorter: order},
+            columns: columns.map((c, i) => ({
+                title: c.name,
+                field: `c${i}`,
+                // The time, the frequency or the swept source stays in view.
+                frozen: wide && i === 0,
+                titleFormatter: () => plain(c.name),
+                formatter: (cell) => plain(c.show(cell.getValue(), cell.getData().row)),
+                accessorClipboard: (value) => Csv.cell(value, texts.decsep),
+            })),
+            // Drag over cells, or press a heading for the whole column, then Ctrl+C. The arrows in the heading sort.
+            selectableRange: 1,
+            selectableRangeColumns: true,
+            headerSortClickElement: 'icon',
+            clipboard: 'copy',
+            clipboardCopyStyled: false,
+            clipboardCopyRowRange: 'range',
+            clipboardCopyConfig: {columnHeaders: false, rowHeaders: false},
+        });
+        tables.add(table);
+        await new Promise((resolve) => {
+            table.on('tableBuilt', resolve);
+        });
+        if (small) {
+            return;
+        }
+        const hint = document.createElement('p');
+        hint.className = 'small text-muted mt-1 mb-2';
+        hint.textContent = texts.gridhint;
+        frame.append(hint);
+    };
+
+    return {draw, clear};
+});
+
+})(defineAs("filter_ngspice/datagrid"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * The drawing board for circuits.
+ *
+ * @module     filter_ngspice/editor
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/highlight'], function(S, Logic, Highlight) {
+    const GRID = 20;
+    // How many boxes for extra lines there are in the page: each needs its own id.
+    let areas = 0;
+    const NS = 'http://www.w3.org/2000/svg';
+    const INK = '#1f2937';
+    const PICK = '#0f6cbf';
+    const PALETTE = ['R', 'C', 'L', 'V', 'I', 'GND', 'LABEL', 'AM', 'D', 'LED', 'ZENER', 'NPN', 'PNP', 'NMOS', 'PMOS', 'OPAMP',
+        'IC'];
+
+    // Source shapes: how to read the value, its fields with first values, and how to write it.
+    const SOURCES = {
+        dc: {match: /^(?:dc\s+)?([^\s(]+)$/i, fields: [['level', '5']], write: (f) => f[0]},
+        sine: {match: /^sin\s*\(\s*(\S+)\s+(\S+)\s+(\S+?)\s*\)$/i,
+            fields: [['offset', '0'], ['amplitude', '5'], ['frequency', '1k']],
+            write: (f) => `SIN(${f.join(' ')})`},
+        pulse: {match: /^pulse\s*\(\s*(\S+)\s+(\S+)\s+0\s+\S+\s+\S+\s+(\S+)\s+(\S+?)\s*\)$/i,
+            fields: [['low', '0'], ['high', '5'], ['ontime', '5m'], ['period', '10m']],
+            write: (f) => {
+                const edge = (S.spiceNumber(f[3]) / 1e5 || 1e-9).toExponential(0);
+                return `PULSE(${f[0]} ${f[1]} 0 ${edge} ${edge} ${f[2]} ${f[3]})`;
+            }},
+        ac: {match: /^dc\s+(\S+)\s+ac\s+(\S+)$/i, fields: [['level', '0'], ['acamplitude', '1']],
+            write: (f) => `DC ${f[0]} AC ${f[1]}`},
+        custom: {match: /^(.*)$/, fields: [['spicetext', '']], write: (f) => f[0]},
+    };
+
+    const stepOf = (stop, count) => ((S.spiceNumber(stop) || 1e-3) / count).toExponential(2);
+    const ANALYSES = {
+        op: {match: /^\.op$/i, fields: [], write: () => '.op'},
+        tran: {match: /^\.tran\s+\S+\s+(\S+)(?:\s+0\s+\S+)?(\s+uic)?$/i,
+            fields: [['stoptime', '5m'], ['startempty', ' uic', 'check']],
+            write: (f) => `.tran ${stepOf(f[0], 500)} ${f[0]} 0 ${stepOf(f[0], 500)}${f[1] ? ' uic' : ''}`},
+        acsweep: {match: /^\.ac\s+dec\s+\d+\s+(\S+)\s+(\S+)$/i, fields: [['fromfrequency', '1'], ['tofrequency', '100k']],
+            write: (f) => `.ac dec 40 ${f[0]} ${f[1]}`},
+        dcsweep: {match: /^\.dc\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)$/i,
+            fields: [['source', 'V1', 'source'], ['from', '0'], ['to', '5'], ['step', '0.05']], write: (f) => `.dc ${f.join(' ')}`},
+        custom: {match: /^(.*)$/, fields: [['spicetext', '.op']], write: (f) => (f[0].trim()[0] === '.' ? f[0].trim() : '.op')},
+    };
+
+    const recognise = (forms, text) => {
+        const key = Object.keys(forms).find((k) => forms[k].match.test(text.trim()));
+        return [key, forms[key].match.exec(text.trim()).slice(1)];
+    };
+
+    const svgEl = (tag, attrs, text) => {
+        const node = document.createElementNS(NS, tag);
+        Object.keys(attrs).forEach((k) => node.setAttribute(k, attrs[k]));
+        if (text !== undefined) {
+            node.textContent = text;
+        }
+        return node;
+    };
+
+    const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        node.className = className || '';
+        if (text !== undefined) {
+            node.textContent = text;
+        }
+        return node;
+    };
+
+    const symbol = (part, colour) => {
+        const t = S.shapeOf(part);
+        const g = svgEl('g', {fill: 'none', stroke: colour, 'stroke-width': 2,
+            'stroke-linejoin': 'round', 'stroke-linecap': 'round'});
+        g.append(svgEl('path', {d: t.path}));
+        if (t.fill) {
+            g.append(svgEl('path', {d: t.fill, fill: colour, 'stroke-width': 1}));
+        }
+        return g;
+    };
+
+    // The value as shown beside the part.
+    const caption = (part) => {
+        if (part.type === 'V' || part.type === 'I') {
+            const [key, f] = recognise(SOURCES, part.value);
+            const unit = part.type === 'V' ? 'V' : 'A';
+            return {dc: () => f[0] + unit, sine: () => `${f[1]}${unit} ${f[2]}Hz`, pulse: () => `${f[0]}\u2192${f[1]}${unit}`,
+                ac: () => `AC ${f[1]}${unit}`, custom: () => part.value.slice(0, 18)}[key]();
+        }
+        const unit = {R: '\u03a9', C: 'F', L: 'H', ZENER: 'V'}[part.type] || '';
+        return unit ? S.cleanNumber(S.split(part).value).replace('meg', 'M') + unit : '';
+    };
+
+    // What was copied last. Boards that share it also use the clipboard of the computer; others keep it in this page.
+    const CLIPBOARD = 'filter_ngspice:clipboard';
+    let memory = '';
+
+    // Puts text on the clipboard of the computer. Sites without https have only the old way.
+    const copyText = async(text, near) => {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch (e) {
+            const active = document.activeElement;
+            const area = el('textarea');
+            area.value = text;
+            area.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+            (near || document.body).append(area);
+            area.select();
+            let done = false;
+            try {
+                done = document.execCommand('copy');
+            } catch (error) {
+                done = false;
+            }
+            area.remove();
+            if (active) {
+                active.focus({preventScroll: true});
+            }
+            return done;
+        }
+    };
+
+    // Reads a drawing from text, also from the code for a Moodle page. Null when there is none.
+    const readDrawing = (text) => {
+        const plain = String(text || '').slice(0, 100000).replace(/<[^>]*>/g, '\n').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+            .replace(/&amp;/g, '&').replace(/\u00a0/g, ' ');
+        const drawing = S.parse(plain);
+        drawing.hasAnalysis = /^\s*\.\w/m.test(plain);
+        return drawing.parts.length + drawing.wires.length ? drawing : null;
+    };
+
+    // Moves or turns a group. map() gives the new place of a point. Wires that leave the group stretch.
+    const transform = (circuit, parts, wires, map, orient, swap) => {
+        const moving = [].concat(...parts.map(S.pinsOf), ...wires.map((w) => [w.a, w.b]));
+        const isMoving = (p) => moving.some((q) => S.same(p, q));
+        const still = [].concat(...circuit.parts.filter((p) => !parts.includes(p)).map(S.pinsOf));
+        // Pins that touched without a wire stay connected.
+        const links = still.filter((p, i) => isMoving(p) && still.findIndex((q) => S.same(p, q)) === i)
+            .map((p) => ({a: p, b: map(p), first: 'h'}));
+        const loose = [];
+        circuit.wires.forEach((w) => {
+            const [i, j] = [isMoving(w.a), isMoving(w.b)];
+            w.a = i ? map(w.a) : w.a;
+            w.b = j ? map(w.b) : w.b;
+            if (i && j) {
+                w.first = swap ? {h: 'v', v: 'h'}[w.first] : w.first;
+            } else if (i || j) {
+                loose.push(w);
+            }
+        });
+        parts.forEach((p) => {
+            [p.x, p.y] = map([p.x, p.y]);
+            Object.assign(p, orient ? orient(p) : {});
+        });
+        circuit.wires.push(...links);
+        loose.concat(links).forEach((w) => S.chooseCorner(circuit, w));
+    };
+
+    // Left, top, right and bottom of a group.
+    const bounds = (parts, wires) => {
+        const points = [].concat(...parts.map((p) => [[p.x, p.y], ...S.pinsOf(p)]), ...wires.map(S.wirePath));
+        const [xs, ys] = [points.map((p) => p[0]), points.map((p) => p[1])];
+        return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    };
+
+    // The nearest step to the wanted one that keeps the group on the board.
+    const fit = ([l, t, r, b], dx, dy) => [Math.max(-l, Math.min(S.WIDTH - r, dx)), Math.max(-t, Math.min(S.HEIGHT - b, dy))];
+
+    /**
+     * Builds the board.
+     *
+     * @param {string} original The drawing to start from
+     * @param {string} saved The student's own copy, or an empty string
+     * @param {Object} texts Language strings
+     * @param {Function} onChange Called with the text of the drawing after each change
+     * @param {Object} options {readonly, lock: keep the parts of original, allowed: types that can be added, or null,
+     *     page: part of a page and not of a question, share: use the clipboard of the computer, fixed: only the values
+     *     of the parts and the analysis can change}
+     * @returns {Object} {root, palette, reset, circuit}
+     */
+    const create = (original, saved, texts, onChange, options) => {
+        options = options || {};
+        let circuit = S.parse(saved || original);
+        let tool = 'select';
+        let selected = {parts: [], wires: []};
+        let draft = null;
+        let drag = null;
+        let ghost = null;
+        let marquee = null;
+        let pointer = null;
+        let notice = '';
+        let pasted = {text: '', count: 0};
+        let history = [S.serialize(circuit)];
+        let at = 0;
+
+        const root = el('div');
+        const palette = el('div', 'd-flex flex-wrap mb-2');
+        palette.style.gap = '4px';
+        palette.setAttribute('role', 'group');
+        palette.setAttribute('aria-label', texts.parts);
+        const svg = svgEl('svg', {viewBox: `0 0 ${S.WIDTH * GRID} ${S.HEIGHT * GRID}`, width: '100%', tabindex: 0,
+            role: 'application',
+            'aria-label': texts.board, style: 'background:#fff;border:1px solid #cbd5e1;border-radius:6px;touch-action:none;' +
+            'user-select:none;font:12px sans-serif;display:block'});
+        const patternId = 'ngspice-grid-' + Math.random().toString(36).slice(2);
+        const pattern = svgEl('pattern', {id: patternId, width: GRID, height: GRID, patternUnits: 'userSpaceOnUse',
+            x: -GRID / 2, y: -GRID / 2});
+        pattern.append(svgEl('circle', {cx: GRID / 2, cy: GRID / 2, r: 1, fill: '#cbd5e1'}));
+        const defs = svgEl('defs', {});
+        defs.append(pattern);
+        const layer = svgEl('g', {});
+        svg.append(defs, svgEl('rect', {width: S.WIDTH * GRID, height: S.HEIGHT * GRID, fill: `url(#${patternId})`}), layer);
+        const hint = el('div', 'small text-muted my-1');
+        const inspector = el('div', 'd-flex flex-wrap align-items-start my-2');
+        const analysis = el('div', 'd-flex flex-wrap align-items-end my-2');
+        inspector.style.gap = analysis.style.gap = '8px';
+
+        // The part of the board in view, and how it is being moved.
+        const FULL = S.WIDTH * GRID;
+        const RATIO = S.HEIGHT / S.WIDTH;
+        const MAX_ZOOM = 5;
+        let view = {x: 0, y: 0, w: FULL};
+        let panMode = false;
+        let space = false;
+        let hold = null;
+        const touches = new Map();
+        const zoomed = () => view.w < FULL - 0.5;
+        const drawingCursor = () => {
+            if (panMode) {
+                return 'grab';
+            }
+            return tool === 'select' ? 'default' : 'crosshair';
+        };
+        const hintText = () => {
+            if (options.fixed || notice) {
+                return options.fixed ? texts.hintsim : notice;
+            }
+            if (S.TYPES[tool] || draft) {
+                return S.TYPES[tool] ? texts.hintplace : texts.hintwire;
+            }
+            return circuit.parts.length ? texts.hint : texts.hintempty;
+        };
+
+        const setView = (x, y, w) => {
+            const width = Math.max(FULL / MAX_ZOOM, Math.min(FULL, w));
+            const place = (v, size, all) => Math.max(0, Math.min(all - size, v));
+            view = {x: place(x, width, FULL), y: place(y, width * RATIO, FULL * RATIO), w: width};
+            svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.w * RATIO}`);
+            panMode = panMode && zoomed();
+            wholeButton.textContent = `${Math.round(FULL / view.w * 100)}%`;
+            zoomOutButton.disabled = !zoomed();
+            zoomInButton.disabled = view.w <= FULL / MAX_ZOOM + 0.5;
+            moveButton.disabled = !zoomed();
+            moveButton.setAttribute('aria-pressed', String(panMode));
+            moveButton.style.background = panMode ? '#dbeafe' : '';
+            if (options.fixed || options.readonly) {
+                // At full size a finger scrolls the page; zoomed in, it moves the circuit.
+                svg.style.touchAction = zoomed() ? 'none' : 'pan-x pan-y';
+                svg.style.cursor = zoomed() ? 'grab' : 'default';
+            } else {
+                svg.style.cursor = drawingCursor();
+            }
+        };
+        // Zooms and keeps one point, in drawing units, where it is on the screen.
+        const zoomAt = (factor, point) => {
+            const w = Math.max(FULL / MAX_ZOOM, Math.min(FULL, view.w / factor));
+            const [px, py] = point || [view.x + view.w / 2, view.y + view.w * RATIO / 2];
+            setView(px - (px - view.x) * w / view.w, py - (py - view.y) * w / view.w, w);
+        };
+        const whole = () => setView(0, 0, FULL);
+        const fitCircuit = () => {
+            if (!circuit.parts.length && !circuit.wires.length) {
+                whole();
+                return;
+            }
+            const [l, t, r, b] = bounds(circuit.parts, circuit.wires).map((v) => v * GRID);
+            const space = 3 * GRID;
+            const w = Math.max(r - l + 2 * space, (b - t + 2 * space) / RATIO, FULL / 3);
+            setView((l + r - w) / 2, (t + b - w * RATIO) / 2, w);
+        };
+        const place = (x, y) => {
+            const p = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
+            return [p.x, p.y];
+        };
+
+        // Given parts can be moved and turned, but not changed or deleted.
+        const given = options.lock ? S.parse(original).parts : [];
+        const alike = (list, part) => list.filter((p) =>
+            p.type === part.type && p.name === part.name && p.value === part.value).length;
+        const isGiven = (part) => {
+            const n = alike(given, part);
+            return n > 0 && alike(circuit.parts, part) <= n;
+        };
+        const canAdd = (type) => !options.allowed || ['GND', 'LABEL', 'AM'].includes(type) || options.allowed.includes(type);
+
+        const pick = (parts, wires) => {
+            selected = {parts: parts || [], wires: wires || []};
+        };
+        const count = () => selected.parts.length + selected.wires.length;
+        const selectedPart = () => (count() === 1 && selected.parts[0] || null);
+
+        // The numbers of the pins of a chip, inside its box, with the names of the signals as tooltips.
+        const drawPinNumbers = (part, outer, colour) => {
+            const chip = Logic.find(part.value);
+            if (!chip) {
+                return;
+            }
+            S.pinsOf(part).forEach(([x, y], i) => {
+                const [dx, dy] = [part.x - x, part.y - y];
+                // From the pin into the box: along the row, whichever way the part is turned.
+                const lying = part.turn % 2 === 0;
+                const text = svgEl('text', {x: (x + (lying ? Math.sign(dx) * 1.18 : 0)) * GRID,
+                    y: (y + (lying ? 0 : Math.sign(dy) * 1.18)) * GRID + 3.5,
+                    'text-anchor': 'middle', 'font-size': 10, fill: colour},
+                chip.pins[i].number);
+                text.append(svgEl('title', {}, chip.pins[i].name));
+                outer.append(text);
+            });
+        };
+
+        const drawPart = (part, faint) => {
+            const colour = selected.parts.includes(part) ? PICK : INK;
+            const outer = svgEl('g', {opacity: faint ? 0.4 : 1, 'data-part': part.name});
+            const g = symbol(part, colour);
+            g.setAttribute('transform', `translate(${part.x * GRID} ${part.y * GRID}) rotate(${part.turn * 90})` +
+                (part.mirror ? ' scale(-1 1)' : ''));
+            outer.append(g);
+            const write = (x, y, text, anchor) => outer.append(svgEl('text', {x, y, 'text-anchor': anchor, fill: colour,
+                stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke'}, text));
+            const [cx, cy] = [part.x * GRID, part.y * GRID];
+            if (part.type === 'LABEL') {
+                write(cx + 7, cy - 8, part.value, 'start');
+            } else if (part.type === 'OPAMP') {
+                write(cx, cy + 40, part.name, 'middle');
+            } else if (part.type === 'IC') {
+                drawPinNumbers(part, outer, colour);
+                const [l, t, r, b] = S.boxOf(part).map((v) => v * GRID);
+                const chip = Logic.find(part.value);
+                const value = chip ? chip.chip.name + (chip.gate ? ` (${chip.gate + 1})` : '') : part.value;
+                if (part.turn % 2) {
+                    write(r + 5, (t + b) / 2 - 3, part.name, 'start');
+                    write(r + 5, (t + b) / 2 + 12, value, 'start');
+                } else {
+                    write((l + r) / 2, t - 5, part.name, 'middle');
+                    write((l + r) / 2, b + 14, value, 'middle');
+                }
+            } else if (part.type !== 'GND') {
+                const three = S.TYPES[part.type].pins.length === 3;
+                const pins = S.pinsOf(part);
+                const lying = !three && pins[0][1] === pins[1][1];
+                const value = caption(part);
+                if (lying) {
+                    write(cx, cy - 22, part.name, 'middle');
+                    write(cx, cy + 28, value, 'middle');
+                } else {
+                    const x = cx + (three ? 27 : 21);
+                    write(x, cy + (value ? -3 : 4), part.name, 'start');
+                    write(x, cy + 12, value, 'start');
+                }
+            }
+            return outer;
+        };
+
+        const drawWire = (w, colour, dash) => {
+            const d = 'M' + S.wirePath(w).map((p) => p.map((v) => v * GRID).join(' ')).join('L');
+            return svgEl('path', {d, fill: 'none', stroke: colour, 'stroke-width': 2, 'stroke-linejoin': 'round',
+                'stroke-dasharray': dash || 'none'});
+        };
+
+        const render = () => {
+            layer.replaceChildren();
+            circuit.wires.forEach((w) => layer.append(drawWire(w, selected.wires.includes(w) ? PICK : INK)));
+            circuit.parts.forEach((p) => layer.append(drawPart(p)));
+            // Dots where three or more ends meet, small circles on open pins.
+            const ends = {};
+            const add = (p, pin) => {
+                const k = String(p);
+                ends[k] = ends[k] || {p, n: 0, pin: false};
+                ends[k].n++;
+                ends[k].pin = ends[k].pin || pin;
+            };
+            circuit.parts.forEach((part) => S.pinsOf(part).forEach((p) => add(p, true)));
+            circuit.wires.forEach((w) => [w.a, w.b].forEach((p) => add(p, false)));
+            Object.keys(ends).forEach((k) => {
+                const {p, n} = ends[k];
+                if (n > 2) {
+                    layer.append(svgEl('circle', {cx: p[0] * GRID, cy: p[1] * GRID, r: 4, fill: INK}));
+                } else if (n === 1) {
+                    layer.append(svgEl('circle', {cx: p[0] * GRID, cy: p[1] * GRID, r: 4, fill: '#fff', stroke: '#c2410c',
+                        'stroke-width': 1.5}));
+                }
+            });
+            // The names SPICE will use for the nodes without a label.
+            const {nodes} = S.netlist(circuit);
+            const done = new Set([...nodes.labels, '0']);
+            circuit.wires.forEach((w) => {
+                const name = nodes.name(w.a);
+                if (done.has(name)) {
+                    return;
+                }
+                done.add(name);
+                const [p, q] = S.wirePath(w);
+                const upright = p[0] === q[0];
+                const [x, y] = [(p[0] + q[0]) / 2 * GRID, (p[1] + q[1]) / 2 * GRID];
+                layer.append(svgEl('text', {x: x + (upright ? 5 : 0), y: y - (upright ? 0 : 5),
+                    'text-anchor': upright ? 'start' : 'middle', fill: '#7e22ce', 'font-size': 11,
+                    stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke'}, name));
+            });
+            if (draft && !S.same(draft.a, draft.b)) {
+                layer.append(drawWire(S.chooseCorner(circuit, {a: draft.a, b: draft.b}), PICK, '5 4'));
+            }
+            if (ghost && S.TYPES[tool]) {
+                layer.append(drawPart(Object.assign({type: tool, name: '', turn: 0, mirror: false,
+                    value: tool === 'IC' ? S.TYPES.IC.value : ''}, ghost), true));
+            }
+            if (marquee) {
+                const [p, q] = [marquee.from, marquee.to];
+                layer.append(svgEl('rect', {x: Math.min(p[0], q[0]) * GRID, y: Math.min(p[1], q[1]) * GRID,
+                    width: Math.abs(p[0] - q[0]) * GRID, height: Math.abs(p[1] - q[1]) * GRID, fill: PICK, 'fill-opacity': 0.1,
+                    stroke: PICK, 'stroke-dasharray': '4 3'}));
+            }
+            rotateButton.disabled = mirrorButton.disabled = !selected.parts.length;
+            copyButton.disabled = !count();
+            deleteButton.disabled = cutButton.disabled = !selected.wires.length && selected.parts.every(isGiven);
+            if (!options.fixed && !options.readonly) {
+                svg.style.cursor = drawingCursor();
+            }
+            palette.querySelectorAll('[data-tool]').forEach((b) => {
+                b.setAttribute('aria-pressed', String(b.dataset.tool === tool));
+                b.style.background = b.dataset.tool === tool ? '#dbeafe' : '#fff';
+            });
+            hint.textContent = hintText();
+        };
+
+        const field = (labelText, value, onInput, options) => {
+            const label = el('label', 'small mb-0', labelText);
+            let input;
+            if (Array.isArray(options)) {
+                input = el('select', 'form-select form-control form-select-sm form-control-sm');
+                options.forEach(([key, text]) => {
+                    const o = el('option', '', text);
+                    o.value = key;
+                    input.append(o);
+                });
+            } else {
+                input = el('input', options === 'check' ? 'd-block' : 'form-control form-control-sm');
+                input.type = options === 'check' ? 'checkbox' : 'text';
+                input.size = 9;
+            }
+            if (options === 'check') {
+                input.checked = Boolean(value);
+            } else {
+                input.value = value;
+            }
+            input.addEventListener('change', () => onInput(options === 'check' ? input.checked : input.value.trim(), input));
+            label.append(input);
+            return label;
+        };
+
+        const button = (text, action, className) => {
+            const b = el('button', className || 'btn btn-secondary btn-sm', text);
+            b.type = 'button';
+            b.addEventListener('click', action);
+            return b;
+        };
+
+        // Fields for a source value or an analysis. Changing the kind starts from its first values.
+        const formFields = (box, forms, text, title, save) => {
+            const [key, values] = recognise(forms, text);
+            box.append(field(title, key, (k) => save(forms[k].write(k === 'custom' ? [text] :
+                forms[k].fields.map((f) => (f[2] === 'source' ? sources()[0] || f[1] : f[1])))),
+                Object.keys(forms).map((k) => [k, texts['kind' + k]])));
+            forms[key].fields.forEach(([name, , kind], i) => {
+                const options = kind === 'source' ? sources().map((n) => [n, n]) : kind;
+                box.append(field(texts[name], values[i] || '', (v) => {
+                    const next = values.slice();
+                    next[i] = kind || key === 'custom' ? v : S.cleanNumber(v) || values[i];
+                    save(forms[key].write(next));
+                }, options));
+            });
+        };
+
+        const sources = () => circuit.parts.filter((p) => p.type === 'V' || p.type === 'I').map((p) => p.name);
+
+        // The model and gate of a chip. Where the circuit is fixed, only chips with the same pins can take its place.
+        const chipFields = (part) => {
+            const {chip, gate, pins} = Logic.find(part.value) || Logic.find(S.TYPES.IC.value);
+            const layout = (c) => JSON.stringify([c.ins, c.outs, c.pins]);
+            const list = Object.keys(Logic.CHIPS).filter((name) => !options.fixed || layout(Logic.CHIPS[name]) === layout(chip));
+            const choose = (value) => {
+                const next = Object.assign({}, part, {value});
+                // A larger chip near the edge moves onto the board.
+                S.pinsOf(next).forEach(([x, y]) => {
+                    next.x += Math.max(0, -x) - Math.max(0, x - S.WIDTH);
+                    next.y += Math.max(0, -y) - Math.max(0, y - S.HEIGHT);
+                });
+                S.change(circuit, part, {value, x: next.x, y: next.y});
+                commit();
+            };
+            const models = list.map((name) => [name, `${name} \u2013 ${Logic.CHIPS[name].about}`]);
+            const model = field(texts.chip, chip.name, choose, models);
+            // A closed list is as wide as its longest text otherwise.
+            model.querySelector('select').style.width = '17em';
+            inspector.append(model);
+            if (chip.pins.length > 1 && !options.fixed) {
+                inspector.append(field(texts.gate, String(gate), (v) => choose(chip.name + (v === '0' ? '' : ` ${Number(v) + 1}`)),
+                    chip.pins.map((p, i) => [String(i), String(i + 1)])));
+            }
+            const sorted = pins.slice().sort((a, b) => a.number - b.number);
+            const names = el('span', 'small text-muted align-self-end', `${texts.pins}: ` +
+                sorted.map((p) => `${p.number} ${p.name}`).join(' \u00b7 '));
+            names.style.maxWidth = '26em';
+            inspector.append(names);
+        };
+
+        // The value of a part that is a single number or name.
+        const valueField = (part) => {
+            const title = {LABEL: texts.nodename, NPN: texts.gain, PNP: texts.gain, OPAMP: texts.supply,
+                ZENER: texts.zenervoltage}[part.type] || texts.value;
+            const old = S.split(part);
+            inspector.append(field(title, part.type === 'LABEL' ? part.value : old.value, (v) => {
+                const clean = v.replace(/\|/g, ' ').trim();
+                part.value = part.type === 'LABEL' ? clean : S.join(part, S.cleanNumber(clean), old.model);
+                commit();
+            }));
+        };
+
+        // The extra lines. This box is made once, so that it keeps its size, its place and where it was scrolled to.
+        const extra = el('div', 'filter-ngspice-extra');
+        const area = el('textarea', 'form-control form-control-sm');
+        areas++;
+        area.id = `filter-ngspice-extra-${areas}`;
+        area.spellcheck = false;
+        area.placeholder = '.meas tran vmax MAX v(out)\nplot v(in)-v(out)';
+        const areaLabel = el('label', 'small mb-0', texts.commands);
+        areaLabel.htmlFor = area.id;
+        const code = Highlight.attach(area, false);
+        extra.append(areaLabel, code.root);
+        if (!options.page) {
+            extra.append(el('span', 'small text-muted d-block', texts.commandsungraded));
+        }
+        // It grows while typing: growing afterwards would move the Run button away from under the mouse.
+        const grow = () => {
+            area.rows = Math.max(2, Math.min(12, area.value.split('\n').length));
+        };
+        let shown = null;
+        // Only after a change of the lines: what the person is typing stays when something else changes.
+        const showCommands = () => {
+            const text = circuit.commands.join('\n');
+            if (text !== shown) {
+                shown = text;
+                if (area.value !== text) {
+                    area.value = text;
+                }
+                grow();
+                code.update();
+            }
+        };
+        area.addEventListener('input', grow);
+        area.addEventListener('change', () => {
+            circuit.commands = area.value.split(/\r?\n/).map((c) => c.trim()).filter((c) => c).slice(0, 50);
+            shown = null;
+            commit();
+        });
+
+        const showForms = () => {
+            inspector.replaceChildren();
+            const part = selectedPart();
+            if (count() > 1) {
+                inspector.append(el('span', 'small', texts.selectedcount.replace('%', count())));
+            }
+            if (part && isGiven(part)) {
+                inspector.append(el('span', 'small', texts.givenpart.replace('%', part.name === '-' ? part.value : part.name)));
+            } else if (part) {
+                if (S.TYPES[part.type].prefix && options.fixed) {
+                    inspector.append(el('strong', 'align-self-center', part.name));
+                } else if (S.TYPES[part.type].prefix) {
+                    inspector.append(field(texts.partname, part.name, (v, input) => {
+                        const ok = new RegExp(`^${S.TYPES[part.type].prefix}\\w*$`, 'i').test(v) &&
+                            !circuit.parts.some((p) => p !== part && p.name.toUpperCase() === v.toUpperCase());
+                        if (!ok) {
+                            input.value = part.name;
+                            return;
+                        }
+                        const words = circuit.analysis.split(/\s+/);
+                        const old = part.name.toUpperCase();
+                        circuit.analysis = words.map((w, i) => (i && w.toUpperCase() === old ? v : w)).join(' ');
+                        part.name = v;
+                        commit();
+                    }));
+                }
+                if (part.type === 'V' || part.type === 'I') {
+                    formFields(inspector, SOURCES, part.value, texts.shape, (v) => {
+                        part.value = v;
+                        commit();
+                    });
+                } else if (part.type === 'IC') {
+                    chipFields(part);
+                } else if (S.TYPES[part.type].value && !part.type.endsWith('MOS') && !(options.fixed && part.type === 'LABEL')) {
+                    valueField(part);
+                }
+                const info = S.MODELS[part.type];
+                if (info) {
+                    const old = S.split(part);
+                    const label = field(texts.model, old.model || info.preset, (v) => {
+                        part.value = S.join(part, old.value, v);
+                        commit();
+                    });
+                    const input = label.querySelector('input');
+                    input.size = 34;
+                    input.placeholder = info.example;
+                    label.append(el('span', 'text-muted d-block', texts.modelexample.replace('%', info.example)));
+                    inspector.append(label);
+                }
+            }
+            analysis.replaceChildren();
+            formFields(analysis, ANALYSES, circuit.analysis, texts.analysis, (v) => {
+                circuit.analysis = v;
+                commit();
+            });
+            showCommands();
+        };
+
+        const refresh = () => {
+            render();
+            showForms();
+        };
+
+        const changed = (first) => {
+            undo.disabled = at === 0;
+            redo.disabled = at === history.length - 1;
+            refresh();
+            onChange(history[at], first === true);
+        };
+
+        const commit = () => {
+            S.tidy(circuit);
+            pick(selected.parts.filter((p) => circuit.parts.includes(p)), selected.wires.filter((w) => circuit.wires.includes(w)));
+            const text = S.serialize(circuit);
+            if (text !== history[at]) {
+                history = history.slice(0, at + 1).concat(text);
+                at++;
+            }
+            changed();
+        };
+
+        const go = (n) => {
+            if (n >= 0 && n < history.length) {
+                at = n;
+                circuit = S.parse(history[at]);
+                draft = drag = marquee = null;
+                pick();
+                changed();
+            }
+        };
+
+        const inBoard = (part) => S.pinsOf(part).every(([x, y]) => x >= 0 && y >= 0 && x <= S.WIDTH && y <= S.HEIGHT);
+
+        const alter = (values) => {
+            const part = selectedPart();
+            if (part && inBoard(Object.assign({}, part, values))) {
+                S.change(circuit, part, values);
+                commit();
+            }
+        };
+        // Turns or mirrors a group around its middle.
+        const turnGroup = (map, orient, swap) => {
+            const {parts, wires} = selected;
+            const [l, t, r, b] = bounds(parts, wires);
+            const [cx, cy] = [Math.round((l + r) / 2), Math.round((t + b) / 2)];
+            const move = ([x, y]) => map(x - cx, y - cy).map((v, i) => v + [cx, cy][i]);
+            const corners = [move([l, t]), move([r, b])];
+            const box = [0, 1].map((i) => Math.min(corners[0][i], corners[1][i]))
+                .concat([0, 1].map((i) => Math.max(corners[0][i], corners[1][i])));
+            const [dx, dy] = fit(box, 0, 0);
+            if (box[3] - box[1] <= S.HEIGHT && box[2] - box[0] <= S.WIDTH) {
+                transform(circuit, parts, wires, (p) => move(p).map((v, i) => v + [dx, dy][i]), orient, swap);
+                commit();
+            }
+        };
+        const rotate = () => {
+            if (selectedPart()) {
+                alter({turn: (selectedPart().turn + 1) % 4});
+            } else if (selected.parts.length) {
+                turnGroup((x, y) => [-y, x], (p) => ({turn: (p.turn + 1) % 4}), true);
+            }
+        };
+        const mirror = () => {
+            if (selectedPart()) {
+                alter({mirror: !selectedPart().mirror});
+            } else if (selected.parts.length) {
+                turnGroup((x, y) => [-x, y], (p) => ({turn: (4 - p.turn) % 4, mirror: !p.mirror}), false);
+            }
+        };
+        const nudge = (x, y) => {
+            const [dx, dy] = fit(bounds(selected.parts, selected.wires), x, y);
+            if (dx || dy) {
+                transform(circuit, selected.parts, selected.wires, (p) => [p[0] + dx, p[1] + dy]);
+                commit();
+            }
+        };
+        const remove = () => {
+            selected.parts.forEach((part) => {
+                if (!isGiven(part)) {
+                    circuit.parts = circuit.parts.filter((p) => p !== part);
+                }
+            });
+            circuit.wires = circuit.wires.filter((w) => !selected.wires.includes(w));
+            pick();
+            commit();
+        };
+        const selectAll = () => {
+            tool = 'select';
+            draft = ghost = null;
+            pick(circuit.parts.slice(), circuit.wires.slice());
+            refresh();
+        };
+
+        const copy = () => {
+            if (!count()) {
+                return;
+            }
+            memory = S.serialize({parts: selected.parts, wires: selected.wires, analysis: ''}).trim();
+            pasted = {text: memory, count: 0};
+            if (options.share) {
+                try {
+                    localStorage.setItem(CLIPBOARD, memory);
+                } catch (e) {
+                    // Without storage the copy works in this page and through the clipboard of the computer.
+                }
+                copyText(memory, root);
+            }
+        };
+        const cut = () => {
+            copy();
+            remove();
+        };
+
+        // True when a group at this step would touch or cover something that is already there.
+        const collides = (parts, wires, dx, dy) => {
+            const at = (p) => [p[0] + dx, p[1] + dy];
+            const movedParts = parts.map((p) => Object.assign({}, p, {x: p.x + dx, y: p.y + dy}));
+            const movedWires = wires.map((w) => ({a: at(w.a), b: at(w.b), first: w.first}));
+            const ends = (ps, ws) => [].concat(...ps.map(S.pinsOf), ...ws.map((w) => [w.a, w.b]));
+            const touches = (points, ps, ws) => points.some((p) => ws.some((w) => S.wireDistance(w, p) < 0.01) ||
+                ps.some((q) => S.pinsOf(q).some((pin) => S.same(pin, p))));
+            const overlap = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+            return touches(ends(movedParts, movedWires), circuit.parts, circuit.wires) ||
+                touches(ends(circuit.parts, circuit.wires), movedParts, movedWires) ||
+                movedParts.some((p) => circuit.parts.some((q) => overlap(S.boxOf(p), S.boxOf(q))));
+        };
+
+        const say = (text) => {
+            notice = text;
+            refresh();
+        };
+
+        // Adds a copied drawing: near the mouse, or a little beside the original.
+        const insert = (text, atMouse) => {
+            const drawing = readDrawing(text);
+            if (!drawing) {
+                say(texts.nothingtopaste);
+                return;
+            }
+            const parts = drawing.parts.filter((p) => canAdd(p.type));
+            const skipped = drawing.parts.length - parts.length;
+            const wires = drawing.wires;
+            if (!parts.length && drawing.parts.length) {
+                say(texts.pasteskipped.replace('%', skipped));
+                return;
+            }
+            if (!circuit.parts.length && drawing.hasAnalysis) {
+                circuit.analysis = drawing.analysis;
+                circuit.commands = drawing.commands;
+            }
+            pasted = {text, count: pasted.text === text ? pasted.count + 1 : 1};
+            const box = bounds(parts, wires);
+            const empty = !circuit.parts.length && !circuit.wires.length;
+            let wanted = [2 * pasted.count, 2 * pasted.count];
+            if (empty) {
+                wanted = [0, 0];
+            } else if (atMouse && pointer) {
+                wanted = [pointer[0] - Math.round((box[0] + box[2]) / 2), pointer[1] - Math.round((box[1] + box[3]) / 2)];
+            }
+            const goal = fit(box, ...wanted);
+            // The nearest place where the copy does not connect to anything by accident.
+            let best = null;
+            for (let dx = -box[0]; dx <= S.WIDTH - box[2]; dx++) {
+                for (let dy = -box[1]; dy <= S.HEIGHT - box[3]; dy++) {
+                    const far = Math.hypot(dx - goal[0], dy - goal[1]);
+                    if ((!best || far < best.far) && !collides(parts, wires, dx, dy)) {
+                        best = {far, dx, dy};
+                    }
+                }
+            }
+            const [dx, dy] = best ? [best.dx, best.dy] : goal;
+            parts.forEach((p) => {
+                p.x += dx;
+                p.y += dy;
+                const good = S.TYPES[p.type].prefix && new RegExp(`^${S.TYPES[p.type].prefix}\\w*$`, 'i').test(p.name);
+                if (!good || circuit.parts.some((q) => q.name.toUpperCase() === p.name.toUpperCase())) {
+                    p.name = S.freeName(circuit, p.type);
+                }
+                circuit.parts.push(p);
+            });
+            wires.forEach((w) => {
+                w.a = [w.a[0] + dx, w.a[1] + dy];
+                w.b = [w.b[0] + dx, w.b[1] + dy];
+                circuit.wires.push(w);
+            });
+            tool = 'select';
+            draft = ghost = null;
+            pick(parts, wires);
+            notice = skipped ? texts.pasteskipped.replace('%', skipped) : '';
+            commit();
+        };
+
+        const stored = () => {
+            try {
+                return options.share && localStorage.getItem(CLIPBOARD) || memory;
+            } catch (e) {
+                return memory;
+            }
+        };
+        const paste = async() => {
+            let text = stored();
+            if (!text && options.share) {
+                try {
+                    text = await navigator.clipboard.readText();
+                } catch (e) {
+                    text = '';
+                }
+            }
+            insert(text, false);
+        };
+
+        // What is wrong with the extra lines, as texts. Only dot commands where parts are limited: a line such as
+        // "R9 out 0 1k" would add a part.
+        const commandProblems = () => circuit.commands.map((c) => {
+            const word = c.split(/\s+/)[0].toLowerCase();
+            const limited = options.fixed || !options.page;
+            let key = limited && !/^([.*+]|plot$)/.test(word) ? 'commanddot' : '';
+            if (/^\.(op|tran|ac|dc|noise|tf|pz|disto|sens|sp)$/.test(word)) {
+                key = 'commandanalysis';
+            } else if (/^\.(end|control|endc|include|inc|lib|endl|title)$/.test(word)) {
+                key = 'commandforbidden';
+            }
+            return key ? texts[key].replace('%', () => c) : '';
+        }).filter((t) => t);
+
+        const setTool = (name) => {
+            tool = name;
+            panMode = false;
+            setView(view.x, view.y, view.w);
+            draft = ghost = null;
+            if (name !== 'select') {
+                pick();
+            }
+            refresh();
+        };
+
+        const locate = (e) => {
+            const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+            const exact = [p.x / GRID, p.y / GRID];
+            const clamp = (v, max) => Math.max(0, Math.min(max, Math.round(v)));
+            return {exact, grid: [clamp(exact[0], S.WIDTH), clamp(exact[1], S.HEIGHT)]};
+        };
+
+        const endNear = (exact, reach) => [].concat(...circuit.parts.map(S.pinsOf), ...circuit.wires.map((w) => [w.a, w.b]))
+            .find((p) => Math.hypot(p[0] - exact[0], p[1] - exact[1]) < reach);
+        const partNear = ([x, y]) => circuit.parts.slice().reverse().find((p) => {
+            const [l, t, r, b] = S.boxOf(p);
+            return x >= l && x <= r && y >= t && y <= b;
+        });
+        const wireNear = (exact) => circuit.wires.find((w) => S.wireDistance(w, exact) < 0.4);
+
+        const endWire = (p, stop) => {
+            const from = draft.a;
+            if (S.same(from, p)) {
+                draft = null;
+                render();
+                return;
+            }
+            const joined = endNear(p, 0.1) || wireNear(p);
+            circuit.wires.push(S.chooseCorner(circuit, {a: from, b: p}));
+            draft = stop || joined ? null : {a: p, b: p, moved: false};
+            commit();
+        };
+
+        // Moving and zooming the view comes first: while it runs, the listeners for drawing do not see the pointer.
+        const pinch = () => {
+            const [p, q] = Array.from(touches.values());
+            return {middle: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], size: Math.hypot(p[0] - q[0], p[1] - q[1]) || 1};
+        };
+        svg.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch') {
+                touches.set(e.pointerId, [e.clientX, e.clientY]);
+            }
+            const still = options.readonly || options.fixed && !partNear(place(e.clientX, e.clientY).map((v) => v / GRID));
+            if (touches.size === 2) {
+                // The second finger ends what the first one began.
+                if (drag && drag.moved) {
+                    circuit = S.parse(history[at]);
+                    pick();
+                }
+                draft = drag = marquee = null;
+                refresh();
+                hold = {pinch: pinch()};
+            } else if (zoomed() && (e.button === 1 || !e.button && (space || panMode || still))) {
+                hold = {from: [e.clientX, e.clientY], view, scale: svg.getScreenCTM().a};
+                svg.style.cursor = 'grabbing';
+                if (options.fixed) {
+                    pick();
+                    refresh();
+                }
+            } else {
+                return;
+            }
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            svg.setPointerCapture(e.pointerId);
+        });
+        svg.addEventListener('pointermove', (e) => {
+            if (touches.has(e.pointerId)) {
+                touches.set(e.pointerId, [e.clientX, e.clientY]);
+            }
+            if (!hold) {
+                return;
+            }
+            e.stopImmediatePropagation();
+            if (hold.pinch && touches.size === 2) {
+                const next = pinch();
+                const [p, q] = [place(...hold.pinch.middle), place(...next.middle)];
+                setView(view.x + p[0] - q[0], view.y + p[1] - q[1], view.w);
+                zoomAt(next.size / hold.pinch.size, place(...next.middle));
+                hold.pinch = next;
+            } else if (hold.from) {
+                setView(hold.view.x - (e.clientX - hold.from[0]) / hold.scale,
+                    hold.view.y - (e.clientY - hold.from[1]) / hold.scale, view.w);
+                svg.style.cursor = 'grabbing';
+            }
+        });
+        const release = (e) => {
+            touches.delete(e.pointerId);
+            if (hold) {
+                e.stopImmediatePropagation();
+                // After a pinch the finger that stays does nothing until it is lifted too.
+                hold = touches.size ? {} : null;
+                setView(view.x, view.y, view.w);
+            }
+        };
+        svg.addEventListener('pointerup', release);
+        svg.addEventListener('pointercancel', release);
+        svg.addEventListener('wheel', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                e.preventDefault();
+                zoomAt(Math.exp(-Math.max(-25, Math.min(25, e.deltaY)) * 0.01), place(e.clientX, e.clientY));
+            }
+        }, {passive: false});
+        svg.addEventListener('keyup', (e) => {
+            space = space && e.key !== ' ';
+        });
+        svg.addEventListener('blur', () => {
+            space = false;
+        });
+
+        // eslint-disable-next-line complexity
+        svg.addEventListener('pointerdown', (e) => {
+            if (e.button || options.readonly) {
+                return;
+            }
+            if (options.fixed) {
+                const part = partNear(locate(e).exact);
+                pick(part ? [part] : []);
+                refresh();
+                return;
+            }
+            e.preventDefault();
+            svg.focus({preventScroll: true});
+            svg.setPointerCapture(e.pointerId);
+            notice = '';
+            const {exact, grid} = locate(e);
+            if (S.TYPES[tool]) {
+                const part = {type: tool, name: S.freeName(circuit, tool), x: grid[0], y: grid[1], turn: 0, mirror: false,
+                    value: S.TYPES[tool].value};
+                S.pinsOf(part).forEach(([x, y]) => {
+                    part.x += Math.max(0, -x) - Math.max(0, x - S.WIDTH);
+                    part.y += Math.max(0, -y) - Math.max(0, y - S.HEIGHT);
+                });
+                circuit.parts.push(part);
+                pick([part]);
+                tool = 'select';
+                ghost = null;
+                commit();
+                return;
+            }
+            if (draft) {
+                endWire(endNear(exact, 0.6) || grid, false);
+                return;
+            }
+            const end = e.shiftKey ? null : endNear(exact, 0.5);
+            if (tool === 'wire' || end) {
+                pick();
+                const p = end || grid;
+                draft = {a: p, b: p, moved: false};
+                refresh();
+                return;
+            }
+            const part = partNear(exact);
+            const wire = part ? null : wireNear(exact);
+            const hit = part || wire;
+            const inGroup = selected.parts.includes(hit) || selected.wires.includes(hit);
+            if (e.shiftKey && hit) {
+                // Adds to the selection, or takes away from it.
+                const toggle = (list, item) => (list.includes(item) ? list.filter((x) => x !== item) : list.concat(item || []));
+                pick(toggle(selected.parts, part), toggle(selected.wires, wire));
+            } else if (hit) {
+                const group = inGroup && count() > 1;
+                if (!group) {
+                    pick(part ? [part] : [], wire ? [wire] : []);
+                }
+                if (part || group) {
+                    drag = {parts: selected.parts.map((p) => circuit.parts.indexOf(p)),
+                        wires: selected.wires.map((w) => circuit.wires.indexOf(w)),
+                        from: grid, before: S.serialize(circuit), moved: false, only: group ? [part, wire] : null};
+                }
+            } else {
+                marquee = {from: exact, to: exact, parts: e.shiftKey ? selected.parts : [],
+                    wires: e.shiftKey ? selected.wires : []};
+                pick(marquee.parts, marquee.wires);
+            }
+            refresh();
+        });
+
+        svg.addEventListener('pointermove', (e) => {
+            if (options.readonly) {
+                return;
+            }
+            if (options.fixed) {
+                const free = zoomed() ? 'grab' : 'default';
+                svg.style.cursor = partNear(locate(e).exact) ? 'pointer' : free;
+                return;
+            }
+            const {exact, grid} = locate(e);
+            pointer = grid;
+            if (S.TYPES[tool]) {
+                ghost = {x: grid[0], y: grid[1]};
+                render();
+            } else if (draft) {
+                draft.b = endNear(exact, 0.6) || grid;
+                draft.moved = draft.moved || (e.buttons === 1 && !S.same(draft.a, draft.b));
+                render();
+            } else if (drag) {
+                const [dx, dy] = [grid[0] - drag.from[0], grid[1] - drag.from[1]];
+                if (!dx && !dy && !drag.moved) {
+                    return;
+                }
+                drag.moved = true;
+                const next = S.parse(drag.before);
+                const [parts, wires] = [drag.parts.map((i) => next.parts[i]), drag.wires.map((i) => next.wires[i])];
+                const [x, y] = fit(bounds(parts, wires), dx, dy);
+                transform(next, parts, wires, (p) => [p[0] + x, p[1] + y]);
+                circuit = next;
+                pick(parts, wires);
+                render();
+            } else if (marquee) {
+                marquee.to = exact;
+                const [l, r] = [marquee.from[0], exact[0]].sort((a, b) => a - b);
+                const [t, b] = [marquee.from[1], exact[1]].sort((a, b) => a - b);
+                const inside = ([x, y]) => x >= l && x <= r && y >= t && y <= b;
+                const more = (list, found) => list.concat(found.filter((x) => !list.includes(x)));
+                pick(more(marquee.parts, circuit.parts.filter((p) => {
+                    const box = S.boxOf(p);
+                    return inside([box[0], box[1]]) && inside([box[2], box[3]]);
+                })), more(marquee.wires, circuit.wires.filter((w) => S.wirePath(w).every(inside))));
+                render();
+            }
+        });
+
+        svg.addEventListener('pointerup', () => {
+            if (draft && draft.moved) {
+                endWire(draft.b, true);
+            } else if (drag && drag.moved) {
+                drag = null;
+                commit();
+            } else if (drag && drag.only) {
+                // A click without a move leaves only that item of the group.
+                pick(drag.only[0] ? [drag.only[0]] : [], drag.only[1] ? [drag.only[1]] : []);
+                refresh();
+            } else if (marquee) {
+                marquee = null;
+                refresh();
+            }
+            drag = null;
+        });
+        svg.addEventListener('pointercancel', () => {
+            draft = marquee = null;
+            if (drag) {
+                circuit = S.parse(history[at]);
+                drag = null;
+                pick();
+            }
+            refresh();
+        });
+        svg.addEventListener('pointerleave', () => {
+            pointer = null;
+            if (ghost) {
+                ghost = null;
+                render();
+            }
+        });
+        svg.addEventListener('dblclick', () => {
+            draft = null;
+            render();
+            const input = inspector.querySelectorAll('input')[options.fixed ? 0 : 1];
+            if (input) {
+                input.select();
+            }
+        });
+
+        let waiting = 0;
+        document.addEventListener('paste', (e) => {
+            if (options.share && !options.fixed && document.activeElement === svg) {
+                e.preventDefault();
+                clearTimeout(waiting);
+                insert(e.clipboardData.getData('text/plain') || stored(), true);
+            }
+        });
+
+        // eslint-disable-next-line complexity
+        svg.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            const arrows = {arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1]};
+            let used = true;
+            if (notice) {
+                notice = '';
+                render();
+            }
+            if ((e.ctrlKey || e.metaKey) && (key === 'z' || key === 'y')) {
+                go(at + (key === 'y' || e.shiftKey ? 1 : -1));
+            } else if (!e.ctrlKey && !e.metaKey && !e.altKey && ['+', '=', '-', '0', ' '].includes(key)) {
+                ({'+': () => zoomAt(1.25), '=': () => zoomAt(1.25), '-': () => zoomAt(0.8), '0': whole, ' ': () => {
+                    space = true;
+                }})[key]();
+            } else if (options.fixed) {
+                used = false;
+            } else if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && 'acx'.includes(key)) {
+                ({a: selectAll, c: copy, x: cut})[key]();
+            } else if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && key === 'v') {
+                // Boards that share wait for the paste event, which brings the clipboard of the computer.
+                used = !options.share;
+                if (used) {
+                    insert(memory, true);
+                } else {
+                    clearTimeout(waiting);
+                    waiting = setTimeout(() => insert(stored(), true), 300);
+                }
+            } else if (e.ctrlKey || e.metaKey || e.altKey) {
+                used = false;
+            } else if (key === 'escape') {
+                setTool('select');
+            } else if (key === 'w') {
+                setTool('wire');
+            } else if (count() && (key === 'delete' || key === 'backspace')) {
+                remove();
+            } else if (selected.parts.length && key === 'r') {
+                rotate();
+            } else if (selected.parts.length && key === 'm') {
+                mirror();
+            } else if (selected.parts.length && arrows[key]) {
+                nudge(...arrows[key]);
+            } else {
+                used = false;
+            }
+            if (used) {
+                e.preventDefault();
+            }
+        });
+
+        const toolButton = (name, text, icon) => {
+            const b = button(icon ? '' : text, () => setTool(tool === name ? 'select' : name), 'btn btn-sm border p-1');
+            b.dataset.tool = name;
+            b.title = text;
+            b.style.color = INK;
+            if (icon) {
+                b.setAttribute('aria-label', text);
+                const i = svgEl('svg', {viewBox: '-62 -42 124 84', width: 46, height: 31, 'aria-hidden': 'true'});
+                const g = symbol({type: name, value: ''}, INK);
+                g.setAttribute('stroke-width', 3);
+                if (name === 'GND' || name === 'LABEL') {
+                    g.setAttribute('transform', 'scale(1.6) translate(0 -8)');
+                }
+                i.append(g);
+                if (name === 'LABEL') {
+                    i.append(svgEl('text', {x: 12, y: -12, 'font-size': 28, fill: INK}, 'A'));
+                }
+                b.append(i);
+            }
+            return b;
+        };
+        if (!options.fixed) {
+            palette.append(toolButton('select', texts.select), toolButton('wire', texts.wire));
+            PALETTE.filter(canAdd).forEach((type) => palette.append(toolButton(type, texts['part' + type.toLowerCase()], true)));
+        }
+        const undo = button(texts.undo, () => go(at - 1));
+        const redo = button(texts.redo, () => go(at + 1));
+        // The keys work on the board after a mouse click on a button. Moodle gives the focus back to a clicked button, so wait.
+        const focusBoard = (e) => {
+            if (e.detail) {
+                setTimeout(() => svg.focus({preventScroll: true}), 0);
+            }
+        };
+        palette.addEventListener('click', focusBoard);
+        const rotateButton = button(texts.rotate, rotate);
+        const mirrorButton = button(texts.mirror, mirror);
+        const deleteButton = button(texts.delete, remove, 'btn btn-outline-danger btn-sm');
+        const cutButton = button(texts.cut, cut);
+        const copyButton = button(texts.copy, copy);
+        const pasteButton = button(texts.paste, paste);
+        const editRow = el('div', 'd-flex flex-wrap');
+        editRow.style.gap = '4px';
+        editRow.setAttribute('role', 'group');
+        editRow.setAttribute('aria-label', texts.edit);
+        editRow.append(undo, redo);
+        if (!options.fixed) {
+            editRow.append(rotateButton, mirrorButton, deleteButton, cutButton, copyButton, pasteButton);
+        }
+        const zoomRow = el('div', 'd-flex flex-wrap');
+        zoomRow.style.gap = '4px';
+        zoomRow.setAttribute('role', 'group');
+        zoomRow.setAttribute('aria-label', texts.zoom);
+        const zoomOutButton = button('\u2212', () => zoomAt(0.8));
+        const wholeButton = button('100%', whole);
+        const zoomInButton = button('+', () => zoomAt(1.25));
+        const fitButton = button(texts.zoomfit, fitCircuit);
+        const moveButton = button(texts.moveview, () => {
+            const on = !panMode;
+            if (!options.readonly) {
+                setTool('select');
+            }
+            panMode = on;
+            setView(view.x, view.y, view.w);
+        });
+        [[zoomOutButton, texts.zoomout], [wholeButton, texts.zoomwhole], [zoomInButton, texts.zoomin]].forEach(([b, title]) => {
+            b.title = title;
+            b.setAttribute('aria-label', title);
+        });
+        wholeButton.style.minWidth = '4em';
+        zoomRow.append(zoomOutButton, wholeButton, zoomInButton, fitButton);
+        if (options.readonly) {
+            svg.removeAttribute('tabindex');
+            svg.setAttribute('role', 'img');
+            zoomRow.classList.add('my-2');
+            root.append(svg, zoomRow);
+        } else {
+            if (!options.fixed) {
+                zoomRow.append(moveButton);
+            }
+            // Below the board: editing first, then the zoom.
+            const tools = el('div', 'd-flex flex-wrap my-2');
+            tools.style.gap = '4px 16px';
+            tools.append(editRow, zoomRow);
+            tools.addEventListener('click', focusBoard);
+            // The fields change with the selection and the analysis. The extra lines are beside them, so that they stay in place.
+            const fields = el('div', 'filter-ngspice-fields');
+            fields.append(hint, inspector, analysis);
+            const settings = el('div', 'filter-ngspice-settings');
+            settings.append(fields, extra);
+            root.append(palette, svg, tools, settings);
+        }
+        // Enter in a field must not send the quiz or the form around the board.
+        root.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+                e.preventDefault();
+                e.target.blur();
+            }
+        });
+
+        changed(true);
+        whole();
+        return {
+            root,
+            palette,
+            board: svg,
+            circuit: () => circuit,
+            commandProblems,
+            text: () => history[at],
+            reset: () => {
+                circuit = S.parse(original);
+                draft = drag = marquee = null;
+                pick();
+                commit();
+            },
+        };
+    };
+
+    return {create, copyText};
+});
+
+})(defineAs("filter_ngspice/editor"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Colours a SPICE netlist while it is edited.
+ *
+ * @module     filter_ngspice/highlight
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define([], function() {
+    // What the words after the name of a part are, by the first letter of the name: n node, p other part, m model.
+    const PARTS = {r: 'nn', c: 'nn', l: 'nn', v: 'nn', i: 'nn', b: 'nn', e: 'nnnn', g: 'nnnn', f: 'nnp', h: 'nnp', k: 'pp',
+        d: 'nnm', q: 'nnnm', j: 'nnnm', z: 'nnnm', m: 'nnnnm', s: 'nnnnm', w: 'nnpm', t: 'nnnn', o: 'nnnnm', u: 'nnnm'};
+    // The same for the words after a dot command.
+    const COMMANDS = {'.model': 'mk', '.subckt': 'm' + 'n'.repeat(99), '.ends': 'm', '.global': 'n'.repeat(99), '.dc': 'p'};
+    const ROLES = {n: 'node', p: 'part', m: 'model', k: 'keyword'};
+    const KEYWORDS = /^(ac|dc|tran|op|noise|disto|sp|dec|oct|lin|uic|off|params|poly|table|value|vol|cur|vs)$/i;
+    // In a source such as "E1 out 0 POLY(1) ..." these end the nodes.
+    const NOT_NODES = /^(params:?|poly|table|value|vol|cur|laplace|freq)$/i;
+    // Digital parts of PSpice, as in libraries for 74xx: "U1 NAND(2) DPWR DGND a b y timing io".
+    const DIGITAL = new RegExp('^((inv|and|nand|n?x?or|nxor|buf)(3?a|3)?|aoi?|oai?|jkff|dff|srff|dltch|dlyline|pullup|pulldn|' +
+        'logicexp|pindly)(\\(|$)', 'i');
+    const PROBE = /^((?:v|vm|vp|vr|vi|vdb|i)\()([^()]*)(?=\))/i;
+    const NUMBER = /^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?[a-z\u00b5\u03bc\u03a9%]*(?![\w.])/i;
+    const WORD = /^[\w.$@#:!~]+/;
+
+    // Where the comment of a line begins, by the rules of ngspice: ";", "//", or "$" after a space or comma. $D_HI, $G_DPWR and
+    // the like are nodes of digital PSpice parts.
+    const commentAt = (line) => {
+        if (/^\s*[*#$]/.test(line)) {
+            return 0;
+        }
+        let quoted = false;
+        for (let i = 0; i < line.length; i++) {
+            quoted = line[i] === '"' ? !quoted : quoted;
+            if (!quoted && (line[i] === ';' || line.startsWith('//', i) || line[i] === '$' && /[\s,]/.test(line[i - 1]) &&
+                    !/^\$(?:d_(?:hi|lo|x|nc)|g_\w+)\b/i.test(line.slice(i)))) {
+                return i;
+            }
+        }
+        return line.length;
+    };
+
+    // The words of a part before its parameters, also those on the "+" lines below it.
+    const wordsFrom = (lines, at) => {
+        let text = lines[at].slice(0, commentAt(lines[at]));
+        for (let i = at + 1; i < lines.length; i++) {
+            const code = lines[i].slice(0, commentAt(lines[i]));
+            if (/^\s*\+/.test(code)) {
+                text += ' ' + code.replace('+', '');
+            } else if (code.trim()) {
+                break;
+            }
+        }
+        const words = text.trim().replace(/\s*=\s*/g, '=').split(/\s+/);
+        const end = words.findIndex((word) => /[=]|^params:?$/i.test(word));
+        return end < 0 ? words : words.slice(0, end);
+    };
+
+    const rolesOf = (first, lines, at) => {
+        const letter = first[0].toLowerCase();
+        if (letter === '.') {
+            return COMMANDS[first.toLowerCase()] || '';
+        }
+        if (letter === 'x') {
+            // A subcircuit has any number of nodes; its name is the last word.
+            return 'n'.repeat(Math.max(0, wordsFrom(lines, at).length - 2)) + 'm';
+        }
+        if (letter === 'a') {
+            // An XSPICE part: "A1 [in1 in2] out model".
+            const words = wordsFrom(lines, at).join(' ').split(/[\s[\]]+/).filter((word) => word);
+            return 'n'.repeat(Math.max(0, words.length - 2)) + 'm';
+        }
+        if (letter === 'u' && DIGITAL.test(wordsFrom(lines, at)[1] || '')) {
+            return 'k';
+        }
+        if (letter === 'q') {
+            // The fourth node, the substrate, can be left out. What follows the model is a number or OFF.
+            const fifth = wordsFrom(lines, at)[5];
+            return fifth && !/^([\d.]|off$)/i.test(fifth) ? 'nnnnm' : PARTS.q;
+        }
+        return PARTS[letter] || '';
+    };
+
+    // Values, functions and expressions. Gives the kind and the text of the next piece.
+    const nextPiece = (code) => {
+        const plain = /^\s+|^"[^"]*"?/.exec(code);
+        if (plain) {
+            return [code[0] === '"' ? 'string' : '', plain[0]];
+        }
+        const number = NUMBER.exec(code);
+        if (number) {
+            return ['number', number[0]];
+        }
+        const word = WORD.exec(code);
+        if (!word) {
+            return ['', code[0]];
+        }
+        const rest = code.slice(word[0].length);
+        if (/^\s*=(?!=)/.test(rest)) {
+            return ['param', word[0]];
+        }
+        if (KEYWORDS.test(word[0])) {
+            return ['keyword', word[0]];
+        }
+        return [/^\s*\(/.test(rest) ? 'function' : '', word[0]];
+    };
+
+    /**
+     * Splits a netlist into pieces. Together the pieces are the same text again.
+     *
+     * @param {String} netlist
+     * @param {Boolean} titled False for lines without a title above them, such as the extra lines of a board
+     * @returns {Array} Pieces [kind, text]. The kind is empty for text without a colour
+     */
+    const tokens = (netlist, titled = true) => {
+        const list = [];
+        const add = (kind, text) => text && list.push([kind, text]);
+        const lines = netlist.split('\n');
+        // The words that follow, also on the next "+" line.
+        let roles = '';
+        // The nodes of an XSPICE part can be between [ and ].
+        let xspice = false;
+
+        const addRest = (text) => {
+            let code = text;
+            while (code) {
+                const word = roles && (xspice ? /^[^\s=(),{}'"[\]]+/ : /^[^\s=(),{}'"]+(?!\s*[=(])(?=[\s,)]|$)/).exec(code);
+                const probe = PROBE.exec(code);
+                if (word && !NOT_NODES.test(word[0])) {
+                    add(ROLES[roles[0]], word[0]);
+                    roles = roles.slice(1);
+                    code = code.slice(word[0].length);
+                } else if (probe) {
+                    add('function', probe[1].slice(0, -1));
+                    add('', '(');
+                    probe[2].split(/(\s*,\s*)/).forEach((name, i) =>
+                        add(i % 2 ? '' : /^i/i.test(probe[1]) && 'part' || 'node', name));
+                    code = code.slice(probe[0].length);
+                } else {
+                    const [kind, piece] = nextPiece(code);
+                    // Anything but a space or comma ends the list of nodes.
+                    roles = /^[\s,]+$/.test(piece) || xspice && /^[[\]]$/.test(piece) ? roles : '';
+                    add(kind, piece);
+                    code = code.slice(piece.length);
+                }
+            }
+        };
+
+        // The first line is the title. Empty lines above it are left out before a simulation.
+        const title = titled ? lines.findIndex((line) => line.trim()) : -1;
+        lines.forEach((line, at) => {
+            add('', at ? '\n' : '');
+            if (at <= title) {
+                add('title', line);
+                return;
+            }
+            const end = commentAt(line);
+            const [, space, first, rest] = /^(\s*)(\+|[^\s=(),]*)([^]*)$/.exec(line.slice(0, end));
+            add('', space);
+            if (first === '+') {
+                add('keyword', first);
+            } else if (first) {
+                const command = first[0] === '.' || /^plot$/i.test(first);
+                add(command ? 'command' : 'part', first);
+                roles = first[0] !== '.' && command ? '' : rolesOf(first, lines, at);
+                xspice = /^a/i.test(first);
+            }
+            addRest(rest);
+            add('comment', line.slice(end));
+        });
+        return list;
+    };
+
+    /**
+     * Puts colours and line numbers behind a text area. The text area stays the one that is edited, copied and read aloud:
+     * only its letters are transparent, over a copy with colours.
+     *
+     * @param {HTMLTextAreaElement} area
+     * @param {Boolean} titled See tokens
+     * @returns {Object} {root: the element to put in the page, update: call it after a script changes the text}
+     */
+    const attach = (area, titled = true) => {
+        const root = document.createElement('div');
+        root.className = 'filter-ngspice-code mb-2';
+        // A netlist is read from left to right in every language.
+        root.dir = 'ltr';
+        const back = document.createElement('div');
+        // The same classes give the copy the same size of letters.
+        back.className = `filter-ngspice-code-back ${area.className}`;
+        back.setAttribute('aria-hidden', 'true');
+        const text = document.createElement('div');
+        back.append(text);
+        area.classList.add('filter-ngspice-code-area');
+        root.append(back, area);
+        // A scroll bar makes the lines of the text area shorter, and the copy has to break them at the same places.
+        const align = () => {
+            back.style.paddingRight = '';
+            const bar = area.offsetWidth - area.clientWidth - (back.offsetWidth - back.clientWidth);
+            if (bar > 0) {
+                back.style.paddingRight = `${parseFloat(getComputedStyle(back).paddingRight) + bar}px`;
+            }
+            text.style.transform = `translate(${-area.scrollLeft}px, ${-area.scrollTop}px)`;
+        };
+        const update = () => {
+            const lines = [];
+            const addLine = () => {
+                const line = document.createElement('div');
+                line.className = 'filter-ngspice-code-line';
+                // The style sheet shows the number, so that it is not part of the text.
+                line.dataset.line = lines.push(line);
+            };
+            addLine();
+            tokens(area.value, titled).forEach(([kind, piece]) => {
+                const line = lines[lines.length - 1];
+                if (piece === '\n') {
+                    line.append(piece);
+                    addLine();
+                } else if (kind) {
+                    const span = document.createElement('span');
+                    span.className = `filter-ngspice-${kind}`;
+                    span.textContent = piece;
+                    line.append(span);
+                } else {
+                    line.append(piece);
+                }
+            });
+            // Gives the last line its height when it is empty.
+            lines[lines.length - 1].append('\n');
+            text.replaceChildren(...lines);
+            root.style.setProperty('--filter-ngspice-digits', Math.max(2, String(lines.length).length));
+            align();
+        };
+        area.addEventListener('input', update);
+        area.addEventListener('scroll', align);
+        if (window.ResizeObserver) {
+            new ResizeObserver(align).observe(area);
+        }
+        update();
+        return {root, update};
+    };
+
+    return {tokens, attach};
+});
+
+})(defineAs("filter_ngspice/highlight"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Shows what ngspice wrote during a simulation.
+ *
+ * @module     filter_ngspice/log
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define(['filter_ngspice/csv'], function(Csv) {
+    // Lines about how the plugin works with ngspice, not about the circuit.
+    const INTERNAL = /ngplot\d|^binary raw file|^Note: No compatibility mode|y\/n \?\s*$/;
+
+    /**
+     * The log without the prompts of ngspice and the lines about the plugin itself.
+     *
+     * @param {String} info What ngspice wrote
+     * @param {String} version The version of ngspice
+     * @returns {String}
+     */
+    const tidy = (info, version) => {
+        const lines = info.split(/\r?\n/).map((line) => line.replace(/^(ngspice \d+ -> ?)+/, '').trimEnd())
+            .filter((line) => !INTERNAL.test(line));
+        return `${version || 'ngspice'}\n\n${lines.join('\n')}`.replace(/\n{3,}/g, '\n\n').trim() + '\n';
+    };
+
+    const makeButton = (text, action) => {
+        const button = document.createElement('button');
+        button.className = 'btn btn-secondary btn-sm me-2 mr-2 mb-2';
+        button.type = 'button';
+        button.textContent = text;
+        button.addEventListener('click', action);
+        return button;
+    };
+
+    /**
+     * Adds a button that shows the log and one that downloads it.
+     *
+     * @param {Element} out The place for the buttons and the log
+     * @param {String} text The log
+     * @param {Object} view Its property log tells whether the log can be seen. It is kept for the next run
+     * @param {Object} texts The texts in the person's language
+     */
+    const draw = (out, text, view, texts) => {
+        const box = document.createElement('pre');
+        box.className = 'filter-ngspice-log border rounded p-2 mb-2 small';
+        box.style.cssText = 'max-height:420px;overflow:auto';
+        box.textContent = text;
+        // Can be scrolled with the keyboard. A screen reader does not read it all after each run.
+        box.tabIndex = 0;
+        const place = document.createElement('div');
+        place.className = 'mt-2';
+        place.setAttribute('aria-live', 'off');
+        const update = () => {
+            toggle.textContent = view.log ? texts.hidelog : texts.showlog;
+            toggle.setAttribute('aria-expanded', String(view.log));
+            box.hidden = !view.log;
+        };
+        const toggle = makeButton('', () => {
+            view.log = !view.log;
+            update();
+        });
+        update();
+        place.append(toggle, makeButton(texts.downloadlog, () => Csv.download(text, 'ngspice-log.txt', 'text/plain')), box);
+        out.append(place);
+    };
+
+    return {tidy, draw};
+});
+
+})(defineAs("filter_ngspice/log"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * The digital chips of the board and of netlists: 74HC and 74LS as XSPICE subcircuits.
+ *
+ * A chip is used gate by gate: "74HC00 2" is the second gate of a 74HC00. The ports of a subcircuit are first the inputs and
+ * then the outputs. Supply pins are not used. Outputs with an open collector are modelled as normal outputs.
+ *
+ * @module     filter_ngspice/logic
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define([], function() {
+    // In the lines of a subcircuit remember that SPICE makes no difference between CLK and clk.
+    const CHIPS = {};
+    const LOAD = 'input_load=0.5p';
+
+    // The numbers of the pins of each gate, in the order of the ports.
+    const HEX = [[1, 2], [3, 4], [5, 6], [9, 8], [11, 10], [13, 12]];
+    const QUAD = [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]];
+    // Gates with the output first, as in the 7401 and 7402.
+    const QUADY = [[2, 3, 1], [5, 6, 4], [8, 9, 10], [11, 12, 13]];
+    const TRIPLE = [[1, 2, 13, 12], [3, 4, 5, 6], [9, 10, 11, 8]];
+    const DUAL = [[1, 2, 4, 5, 6], [9, 10, 12, 13, 8]];
+    const EIGHT = [[1, 2, 3, 4, 5, 6, 11, 12, 8]];
+
+    /*
+     * Adds a chip. about: a short text for the list. ins and outs: the names of the ports. pins: see above. body: the lines of
+     * the subcircuit. models: {name in the lines: [XSPICE model, delay when rising, delay when falling, in ns]}.
+     */
+    const add = (name, about, ins, outs, pins, body, models) => {
+        const [inputs, outputs] = [ins.split(' '), outs.split(' ')];
+        CHIPS[name] = {name, about, ins: inputs, outs: outputs, pins,
+            lines: () => [`.subckt ${name} ${ins} ${outs}`, ...body,
+                ...Object.keys(models).map((key) => {
+                    const [kind, rise, fall] = models[key];
+                    // The delays of a flip-flop are added up by ngspice.
+                    const clocked = {'d_dff': 'clk_delay', 'd_jkff': 'clk_delay', 'd_dlatch': 'enable_delay'}[kind];
+                    const delays = clocked ? [`${clocked}=${rise - 1}n set_delay=${rise - 1}n reset_delay=${rise - 1}n ic=0`,
+                        ...(kind === 'd_dlatch' ? [`data_delay=${rise - 1}n`] : []), 'rise_delay=1n fall_delay=1n'].join(' ') :
+                        `rise_delay=${rise}n fall_delay=${fall || rise}n ${LOAD}`;
+                    return `.model ${key} ${kind}(${delays})`;
+                }), '.ends']};
+    };
+
+    const INPUTS = 'A B C D E F G H'.split(' ');
+    const gate = (name, kind, count, pins, rise, fall, note) => {
+        const ins = INPUTS.slice(0, count).join(' ');
+        const about = {inverter: 'NOT', buffer: 'BUF'}[kind] || `${kind.toUpperCase()} ${count}`;
+        add(name, about + (note ? `, ${note}` : ''), ins, 'Y', pins, [`a1 ${count > 1 ? `[${ins}]` : ins} Y gate`],
+            {gate: [`d_${kind}`, rise, fall]});
+    };
+    const OC = 'open collector';
+    const SCHMITT = 'Schmitt';
+    [
+        ['74HC00', 'nand', 2, QUAD, 9, 9], ['74HC01', 'nand', 2, QUADY, 11, 9, OC], ['74HC02', 'nor', 2, QUADY, 9, 9],
+        ['74HC03', 'nand', 2, QUAD, 11, 9, OC], ['74HC04', 'inverter', 1, HEX, 9, 9], ['74HC05', 'inverter', 1, HEX, 11, 9, OC],
+        ['74HC08', 'and', 2, QUAD, 9, 9], ['74HC09', 'and', 2, QUAD, 11, 9, OC], ['74HC10', 'nand', 3, TRIPLE, 10, 10],
+        ['74HC11', 'and', 3, TRIPLE, 10, 10], ['74HC14', 'inverter', 1, HEX, 12, 12, SCHMITT],
+        ['74HC20', 'nand', 4, DUAL, 11, 11], ['74HC21', 'and', 4, DUAL, 11, 11], ['74HC27', 'nor', 3, TRIPLE, 10, 10],
+        ['74HC30', 'nand', 8, EIGHT, 14, 14], ['74HC32', 'or', 2, QUAD, 9, 9], ['74HC36', 'nor', 2, QUAD, 9, 9],
+        ['74HC86', 'xor', 2, QUAD, 11, 11],
+        ['74LS00', 'nand', 2, QUAD, 9, 10], ['74LS01', 'nand', 2, QUADY, 17, 15, OC], ['74LS02', 'nor', 2, QUADY, 10, 10],
+        ['74LS03', 'nand', 2, QUAD, 17, 15, OC], ['74LS04', 'inverter', 1, HEX, 9, 10],
+        ['74LS05', 'inverter', 1, HEX, 17, 15, OC], ['74LS07', 'buffer', 1, HEX, 6, 20, OC], ['74LS08', 'and', 2, QUAD, 8, 10],
+        ['74LS09', 'and', 2, QUAD, 18, 18, OC], ['74LS10', 'nand', 3, TRIPLE, 9, 10], ['74LS11', 'and', 3, TRIPLE, 8, 10],
+        ['74LS12', 'nand', 3, TRIPLE, 17, 15, OC], ['74LS13', 'nand', 4, DUAL, 15, 18, SCHMITT],
+        ['74LS14', 'inverter', 1, HEX, 15, 15, SCHMITT], ['74LS15', 'and', 3, TRIPLE, 20, 17, OC],
+        ['74LS17', 'buffer', 1, HEX, 6, 20, OC], ['74LS18', 'nand', 4, DUAL, 15, 15, SCHMITT],
+        ['74LS20', 'nand', 4, DUAL, 9, 10], ['74LS21', 'and', 4, DUAL, 8, 10], ['74LS22', 'nand', 4, DUAL, 17, 15, OC],
+        ['74LS24', 'nand', 2, QUAD, 13, 25, SCHMITT], ['74LS26', 'nand', 2, QUAD, 17, 15, OC],
+        ['74LS27', 'nor', 3, TRIPLE, 10, 10], ['74LS28', 'nor', 2, QUADY, 12, 12], ['74LS30', 'nand', 8, EIGHT, 8, 13],
+        ['74LS32', 'or', 2, QUAD, 14, 14], ['74LS33', 'nor', 2, QUADY, 20, 18, OC], ['74LS37', 'nand', 2, QUAD, 12, 12],
+        ['74LS38', 'nand', 2, QUAD, 20, 18, OC], ['74LS40', 'nand', 4, DUAL, 12, 12], ['74LS86', 'xor', 2, QUAD, 14, 12],
+    ].forEach((row) => gate(...row));
+
+    // One of the two elements of 47 ns. The chip also has inverters of 28 ns and NAND gates.
+    add('74LS31', 'BUF, delay', 'A', 'Y', [[3, 4], [13, 12]], ['a1 A Y gate'], {gate: ['d_buffer', 47, 47]});
+
+    // AND gates into one OR or NOR gate.
+    const wide = (name, about, last, groups, pins, delay) => {
+        const ins = groups.join(' ');
+        add(name, about, ins, 'Y', [pins], [...groups.map((g, i) => `a${i} [${g}] n${i} both`),
+            `a9 [${groups.map((g, i) => `n${i}`).join(' ')}] Y last`], {both: ['d_and', delay], last: [last, delay]});
+    };
+    ['74HC51', '74LS51'].forEach((name) => wide(name, 'AND-NOR 2-2', 'd_nor', ['A B', 'C D'], [2, 3, 4, 5, 6], 6));
+    wide('74HC58', 'AND-OR 2-2', 'd_or', ['A B', 'C D'], [2, 3, 4, 5, 6], 6);
+    wide('74LS54', 'AND-NOR 2-3-3-2', 'd_nor', ['A B', 'C D E', 'F G H', 'I J'], [1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 6], 6);
+    wide('74LS55', 'AND-NOR 4-4', 'd_nor', ['A B C D', 'E F G H'], [1, 2, 3, 4, 10, 11, 12, 13, 8], 6);
+
+    const bits = (n) => ['A', 'B', 'C', 'D'].map((x, i) => (Math.floor(n / 2 ** i) % 2 ? x : 'n' + x)).join(' ');
+    const INVERT = ['aa A nA inv', 'ab B nB inv', 'ac C nC inv', 'ad D nD inv'];
+    [['74HC42', 12], ['74LS42', 14]].forEach(([name, delay]) => add(name, 'BCD to decimal', 'A B C D',
+        'Y0 Y1 Y2 Y3 Y4 Y5 Y6 Y7 Y8 Y9', [[15, 14, 13, 12, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]],
+        [...INVERT, ...Array.from({length: 10}, (_, n) => `a${n} [${bits(n)}] Y${n} nand`)],
+        {inv: ['d_inverter', 4], nand: ['d_nand', delay]}));
+
+    // SPICE makes no difference between a and A, so the segments are OA to OG. The products that
+    // switch a segment off are those of the data sheet: 6 has no top bar, 9 no bottom bar.
+    const SEGMENTS = [['A nB nC nD', 'C nA', 'B D'], ['A nB C', 'nA B C', 'B D'], ['nA B nC', 'C D'],
+        ['A nB nC', 'nA nB C', 'A B C'], ['A', 'nB C'], ['A B', 'B nC', 'A nC nD'], ['A B C', 'nB nC nD']];
+    // The node blank switches all segments off, and the input test switches all of them on when it is low.
+    const segments = (low, blank, test) => [].concat(...SEGMENTS.map((products, i) => {
+        const names = products.map((p, k) => (p.includes(' ') ? `p${i}${k}` : p));
+        return [...products.map((p, k) => (p.includes(' ') ? `ap${i}${k} [${p}] p${i}${k} and` : '')).filter((l) => l),
+            // The node off is 1 for a dark segment, before the blanking and lamp test.
+            `af${i} [${names.join(' ')}] off${i} or`,
+            test ? `at${i} [off${i} ${test}] dark${i} and` : `at${i} off${i} dark${i} buf`,
+            `as${i} [dark${i} ${blank}] O${'ABCDEFG'[i]} ${low ? 'or' : 'nor'}`];
+    }));
+    const DECODER = {inv: ['d_inverter', 4], and: ['d_and', 6], or: ['d_or', 6], nor: ['d_nor', 6], buf: ['d_buffer', 6]};
+    ['74LS47', '74LS48'].forEach((name, i) => add(name, `BCD to 7 segments, ${i ? 'active high' : `active low, ${OC}`}`,
+        'A B C D LT RBI BI', 'OA OB OC OD OE OF OG', [[7, 1, 2, 6, 3, 5, 4, 13, 12, 11, 10, 9, 15, 14]],
+        // A zero stays dark while RBI is low. BI is only an input here: the chip also uses that pin as an output.
+        [...INVERT, 'ar RBI nRBI inv', 'ai BI nBI inv', 'az [nA nB nC nD nRBI LT] zero and', 'abl [nBI zero] blank or',
+            ...segments(!i, 'blank', 'LT')], DECODER));
+    add('74LS49', `BCD to 7 segments, active high, ${OC}`, 'A B C D BI', 'OA OB OC OD OE OF OG',
+        [[5, 1, 2, 4, 3, 11, 10, 9, 8, 6, 13, 12]],
+        [...INVERT, 'ai BI nBI inv', ...segments(false, 'nBI', '')], DECODER);
+
+    // Flip-flops. Those of the 73, 76 and 78 change on the falling edge.
+    add('74HC73', 'JK flip-flop', 'CLK J K CLR', 'Q QN', [[1, 14, 3, 2, 12, 13], [5, 7, 10, 6, 9, 8]],
+        ['a1 CLK fall inv', 'a2 CLR reset inv', 'a3 J K fall null reset Q QN ff'], {inv: ['d_inverter', 1], ff: ['d_jkff', 16]});
+    [['74HC76', [[1, 2, 3, 4, 16, 15, 14], [6, 7, 8, 9, 12, 11, 10]]],
+        ['74HC78', [[1, 2, 5, 3, 14, 13, 12], [1, 6, 5, 10, 7, 9, 8]]]].forEach(([name, pins]) =>
+        add(name, 'JK flip-flop', 'CLK PRE CLR J K', 'Q QN', pins, ['a1 CLK fall inv', 'a2 PRE set inv', 'a3 CLR reset inv',
+            'a4 J K fall set reset Q QN ff'], {inv: ['d_inverter', 1], ff: ['d_jkff', 16]}));
+    add('74HC74', 'D flip-flop', 'CLR D CLK PRE', 'Q QN', [[1, 2, 3, 4, 5, 6], [13, 12, 11, 10, 9, 8]],
+        ['a1 PRE set inv', 'a2 CLR reset inv', 'a3 D CLK set reset Q QN ff'], {inv: ['d_inverter', 1], ff: ['d_dff', 14]});
+    ['74HC75', '74LS75'].forEach((name) => add(name, '2 D latches', 'D1 D2 C', 'Q1 QN1 Q2 QN2',
+        [[2, 3, 13, 16, 1, 15, 14], [6, 7, 4, 10, 11, 9, 8]],
+        ['a1 D1 C null null Q1 QN1 ff', 'a2 D2 C null null Q2 QN2 ff'], {ff: ['d_dlatch', 14]}));
+    ['74HC77', '74LS77'].forEach((name) => add(name, '2 D latches', 'D1 D2 C', 'Q1 Q2', [[1, 2, 12, 14, 13], [5, 6, 3, 9, 8]],
+        ['a1 D1 C null null Q1 null ff', 'a2 D2 C null null Q2 null ff'], {ff: ['d_dlatch', 14]}));
+
+    // Compares A and B. The cascade inputs count only when they are equal.
+    const equal = [0, 1, 2, 3].map((i) => `eq${i}`);
+    const more = (x, y, out) => [3, 2, 1, 0].map((i) =>
+        `a${out}${i} [${equal.slice(i + 1).concat(`${x}${i}`, `n${y}${i}`).join(' ')}] ${out}${i} and`);
+    ['74HC85', '74LS85'].forEach((name) => add(name, 'comparator 4 bits', 'A0 A1 A2 A3 B0 B1 B2 B3 ILT IEQ IGT', 'OLT OEQ OGT',
+        [[10, 12, 13, 15, 9, 11, 14, 1, 2, 3, 4, 7, 6, 5]],
+        [...[].concat(...[0, 1, 2, 3].map((i) => [`ax${i} [A${i} B${i}] eq${i} xnor`, `am${i} A${i} nA${i} inv`,
+            `an${i} B${i} nB${i} inv`])), `aall [${equal.join(' ')}] all and`, ...more('A', 'B', 'gt'), ...more('B', 'A', 'lt'),
+        'ail ILT nILT inv', 'aie IEQ nIEQ inv', 'aig IGT nIGT inv', 'ag [all nILT nIEQ] gt and', 'al [all nIGT nIEQ] lt and',
+        'aeq [all IEQ] OEQ and', 'aogt [gt3 gt2 gt1 gt0 gt] OGT or', 'aolt [lt3 lt2 lt1 lt0 lt] OLT or'],
+        {xnor: ['d_xnor', 6], inv: ['d_inverter', 2], and: ['d_and', 6], or: ['d_or', 6]}));
+
+    // Counters change on the falling edge. FF: a flip-flop that toggles when its clock falls. Five counts 0 to 4 in B, C and D.
+    const toggle = (q, clock, set, reset) => [`ai${q} ${clock} c${q} inv`, `at${q} n${q} c${q} ${set} ${reset} ${q} n${q} ff`];
+    const five = (clock, [b, c, d], reset, set) => [`aif ${clock} cf inv`, `aj [n${b} n${d}] j${b} and`, `ak [${b} ${c}] j${d} and`,
+        `afb j${b} cf null ${reset} ${b} n${b} ff`, ...toggle(c, b, 'null', reset),
+        `afd j${d} cf ${set} ${set === 'null' ? reset : 'z'} ${d} n${d} ff`];
+    const counterModels = (delay) => ({inv: ['d_inverter', 2], and: ['d_and', 3], or: ['d_or', 3], ff: ['d_dff', delay]});
+    [['74HC93', 14], ['74LS93', 12]].forEach(([name, delay]) => add(name, 'counter 2 and 8', 'CKA CKB R01 R02', 'QA QB QC QD',
+        [[14, 1, 2, 3, 12, 9, 8, 11]],
+        ['a1 [R01 R02] r and', ...toggle('QA', 'CKA', 'null', 'r'), ...toggle('QB', 'CKB', 'null', 'r'),
+            ...toggle('QC', 'QB', 'null', 'r'), ...toggle('QD', 'QC', 'null', 'r')], counterModels(delay)));
+    // Setting to 9 is stronger than clearing.
+    add('74LS90', 'counter 2 and 5', 'CKA CKB R01 R02 R91 R92', 'QA QB QC QD', [[14, 1, 2, 3, 6, 7, 12, 9, 8, 11]],
+        ['a1 [R01 R02] r0 and', 'a2 [R91 R92] s and', 'a3 s ns inv', 'a4 [r0 ns] z and', 'a5 [r0 s] r or',
+            ...toggle('QA', 'CKA', 's', 'z'), ...five('CKB', ['QB', 'QC', 'QD'], 'r', 's')], counterModels(12));
+    // B and C count 0, 1, 2 and D changes after that, so that the outputs go from 0 to 5 and from 8 to 13.
+    add('74LS92', 'counter 2 and 6', 'CKA CKB R01 R02', 'QA QB QC QD', [[14, 1, 6, 7, 12, 11, 9, 8]],
+        ['a1 [R01 R02] r and', ...toggle('QA', 'CKA', 'null', 'r'), 'a2 CKB cf inv', 'a3 [nQB nQC] jb and',
+            'a4 jb cf null r QB nQB ff', 'a5 QB cf null r QC nQC ff', ...toggle('QD', 'QC', 'null', 'r')], counterModels(12));
+    // The first counter of the chip. The second has only one clock.
+    add('74LS68', 'counter 2 and 5', 'CKA CKB CLR', 'QA QB QC QD', [[1, 15, 4, 14, 2, 13, 3]],
+        ['a1 CLR r inv', ...toggle('QA', 'CKA', 'null', 'r'), ...five('CKB', ['QB', 'QC', 'QD'], 'r', 'null')], counterModels(12));
+    add('74LS69', 'counter 2 and 8', 'CKA CKB CLR', 'QA QB QC QD', [[1, 15, 4, 14, 2, 13, 3]],
+        ['a1 CLR r inv', ...toggle('QA', 'CKA', 'null', 'r'), ...toggle('QB', 'CKB', 'null', 'r'),
+            ...toggle('QC', 'QB', 'null', 'r'), ...toggle('QD', 'QC', 'null', 'r')], counterModels(12));
+    // Dividers for clocks from the mains, 50 Hz or 60 Hz. C is B divided by two.
+    add('74LS56', 'divider 5, 5 and 10', 'CKA CKB CLR', 'QA QB QC', [[5, 1, 6, 3, 7, 8]],
+        ['a0 CKA ca inv', 'a1 [nx nQA] jx and', 'a2 [x y] ja and', 'a3 jx ca null CLR x nx ff', ...toggle('y', 'x', 'null', 'CLR'),
+            'a5 ja ca null CLR QA nQA ff', ...five('CKB', ['u', 'v', 'QB'], 'CLR', 'null'), ...toggle('QC', 'QB', 'null', 'CLR')],
+        counterModels(12));
+    add('74LS57', 'divider 6, 5 and 10', 'CKA CKB CLR', 'QA QB QC', [[5, 1, 6, 3, 7, 8]],
+        ['a0 CKA ca inv', 'a1 [nx ny] jx and', 'a3 jx ca null CLR x nx ff', 'a4 x ca null CLR y ny ff',
+            ...toggle('QA', 'y', 'null', 'CLR'), ...five('CKB', ['u', 'v', 'QB'], 'CLR', 'null'),
+            ...toggle('QC', 'QB', 'null', 'CLR')], counterModels(12));
+
+    // Shift registers change on the rising edge.
+    add('74LS91', 'shift register 8 bits', 'A B CLK', 'Q QN', [[12, 11, 9, 13, 14]],
+        ['a0 [A B] s0 and', ...[1, 2, 3, 4, 5, 6, 7].map((i) => `a${i} s${i - 1} CLK null null s${i} null ff`),
+            'a8 s7 CLK null null Q QN ff'], {and: ['d_and', 3], ff: ['d_dff', 12]});
+    add('74LS96', 'shift register 5 bits', 'CLR SER PE A B C D E CLK', 'QA QB QC QD QE',
+        [[16, 9, 8, 2, 3, 4, 6, 7, 1, 15, 14, 13, 11, 10]],
+        ['a0 CLR r inv', ...['A', 'B', 'C', 'D', 'E'].reduce((lines, x, i) => lines.concat(`ap${i} [PE ${x}] load${x} and`,
+            `af${i} ${i ? `Q${'ABCDE'[i - 1]}` : 'SER'} CLK load${x} r Q${x} null ff`), [])],
+        {inv: ['d_inverter', 2], and: ['d_and', 3], ff: ['d_dff', 12]});
+
+    /**
+     * Reads the value of a chip on the board: "74HC00" or "74HC00 2".
+     *
+     * @param {String} value
+     * @returns {Object|null} {chip, gate: 0 for the first, pins: [{name, number, input}]}, or null for an unknown one
+     */
+    const find = (value) => {
+        const m = /^\s*(74\w+)(?:\s+(\d))?\s*$/.exec(String(value).toUpperCase());
+        const chip = m && Object.prototype.hasOwnProperty.call(CHIPS, m[1]) ? CHIPS[m[1]] : null;
+        const at = m && m[2] ? m[2] - 1 : 0;
+        if (!chip || !chip.pins[at]) {
+            return null;
+        }
+        return {chip, gate: at, pins: chip.ins.concat(chip.outs).map((name, i) =>
+            ({name, number: chip.pins[at][i], input: i < chip.ins.length}))};
+    };
+
+    /**
+     * Adds the subcircuits of the chips that a netlist uses and does not define: "X1 a b y 74HC00".
+     * They go to the end, so that the lines keep their numbers.
+     *
+     * @param {String} netlist
+     * @returns {String}
+     */
+    const complete = (netlist) => {
+        // Lines that begin with + belong to the line before.
+        const lines = netlist.replace(/\r/g, '').replace(/\n[ \t]*\+/g, ' ').split('\n').slice(1);
+        const own = new Set();
+        const used = new Set();
+        lines.forEach((line) => {
+            const words = line.replace(/\s*=\s*/g, '=').split(/[;$]/)[0].trim().toUpperCase().split(/\s+/);
+            if (words[0] === '.SUBCKT') {
+                own.add(words[1]);
+            } else if (words[0][0] === 'X') {
+                const end = words.findIndex((word) => word.includes('=') || word === 'PARAMS:');
+                used.add(words[(end < 0 ? words.length : end) - 1]);
+            }
+        });
+        const missing = Object.keys(CHIPS).filter((name) => used.has(name) && !own.has(name));
+        if (!missing.length) {
+            return netlist;
+        }
+        const added = [].concat(...missing.map((name) => CHIPS[name].lines())).join('\n');
+        const end = /\n[ \t]*\.end[ \t]*(?:\r?\n\s*)*$/i.exec(netlist);
+        return end ? `${netlist.slice(0, end.index)}\n${added}${end[0]}` : `${netlist.trimEnd()}\n${added}\n`;
+    };
+
+    return {CHIPS, find, complete};
+});
+
+})(defineAs("filter_ngspice/logic"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Writes numbers with SI prefixes, in the way of the person's language.
+ *
+ * @module     filter_ngspice/numbers
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define([], function() {
+    const PREFIXES = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, '\u00b5'], [1e-9, 'n'], [1e-12, 'p'],
+        [1e-15, 'f']];
+
+    // The decimal separator of the person's language: 1.5 or 1,5.
+    let decimal = '.';
+
+    // The SI prefix that suits a value: 0.002 gives [1e-3, 'm'].
+    const prefix = (v) => {
+        const size = Math.abs(v) * (1 + 1e-9);
+        return PREFIXES.find((p) => size >= p[0]) || [1, ''];
+    };
+
+    const round = (v, digits) => Number(v.toPrecision(digits || 4)).toString().replace('.', decimal);
+
+    const withUnit = (v, unit, digits) => {
+        const p = prefix(v);
+        return `${round(v / p[0], digits)} ${p[1]}${unit}`.trim();
+    };
+
+    // The same, but dB, degrees and numbers without a unit get no prefix.
+    const full = (v, unit, digits) => (unit === 'dB' || unit === '\u00b0' || !unit ? `${round(v, digits)} ${unit}`.trim() :
+        withUnit(v, unit, digits));
+
+    return {
+        prefix,
+        round,
+        withUnit,
+        full,
+        setDecimal: (separator) => {
+            decimal = separator || '.';
+        },
+    };
+});
+
+})(defineAs("filter_ngspice/numbers"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Reads plot commands: plot v(in)-v(out) i(v1) vs v(in) title "Input" xlimit 0 1m ylimit 0 5
+ *
+ * @module     filter_ngspice/plots
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define([], function() {
+    const WORDS = {title: 1, xlabel: 1, ylabel: 1, xlimit: 2, xl: 2, ylimit: 2, yl: 2};
+    const JOINS = /^(gt|lt|ge|le|eq|ne|and|or|mod)$/i;
+
+    // Text for ngspice, which knows only plain letters: a title such as "Divisor de tens\u00e3o" would stop it for ever.
+    const plain = (text) => text.replace(/[\u00b5\u03bc]/g, 'u').replace(/[\u03a9\u2126]/g, 'ohm').normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').replace(/[^\t\r\n -~]/g, '_');
+
+    // Splits at spaces, but not inside brackets or quotes. Null when a bracket or quote is not closed.
+    const split = (text) => {
+        const list = [];
+        let word = '';
+        let depth = 0;
+        let quote = '';
+        for (const c of text) {
+            if (quote) {
+                quote = c === quote ? '' : quote;
+            } else if (c === '"' || c === "'") {
+                quote = c;
+            } else if (c === '(' || c === '[') {
+                depth++;
+            } else if (c === ')' || c === ']') {
+                depth--;
+            }
+            if (/\s/.test(c) && !quote && depth === 0) {
+                if (word) {
+                    list.push(word);
+                }
+                word = '';
+            } else {
+                word += c;
+            }
+            if (depth < 0) {
+                return null;
+            }
+        }
+        return depth || quote ? null : list.concat(word || []);
+    };
+
+    // The unit of an expression, where it is clear. Empty otherwise.
+    // eslint-disable-next-line complexity
+    const unitOf = (expression) => {
+        const e = expression.toLowerCase().replace(/\s+/g, '');
+        if (/\b(gt|lt|ge|le|eq|ne|and|or|not|mod)\b/i.test(expression)) {
+            return '';
+        }
+        if (/^(db\(.*\)|[vi]db\([\w,]+\))$/.test(e)) {
+            return 'dB';
+        }
+        if (/^-?(c?ph|phase|[vi]p)\(.*\)$/.test(e)) {
+            return '\u00b0';
+        }
+        if (e === 'onoise_spectrum') {
+            return 'V/\u221aHz';
+        }
+        if (/^(time|frequency)$/.test(e)) {
+            return e === 'time' ? 's' : 'Hz';
+        }
+        if (/\b(?!abs|mag|real|imag|re|im|mean|avg|v|i|vm|im)[a-z_]\w*\(|\^/.test(e)) {
+            return '';
+        }
+        const volts = (e.match(/\bvm?\(/g) || []).length;
+        const amps = (e.match(/\bi\(|@\w+\[i\w?\]/g) || []).length;
+        const [times, over] = [e.includes('*'), e.includes('/')];
+        if (volts && !amps) {
+            return volts > 1 && (times || over) || /\/.*v\(/.test(e) ? '' : 'V';
+        }
+        if (amps && !volts) {
+            return amps > 1 && (times || over) || /\/.*(i\(|@)/.test(e) ? '' : 'A';
+        }
+        if (volts === 1 && amps === 1) {
+            if (times && !over) {
+                return 'W';
+            }
+            if (over && !times) {
+                return /v\(.*\/.*(i\(|@)/.test(e) ? '\u03a9' : 'S';
+            }
+        }
+        return '';
+    };
+
+    // eslint-disable-next-line complexity
+    const readPlot = (text) => {
+        // The program ngspice takes > and < for files, but knows the words gt and lt.
+        const swap = {'>=': ' ge ', '<=': ' le ', '<>': ' ne ', '>': ' gt ', '<': ' lt '};
+        const words = split(text.replace(/("[^"]*"|'[^']*')|>=|<=|<>|>|</g, (m, quoted) => quoted || swap[m])
+            .replace(/("[^"]*"|'[^']*')|[^"']+/g, (m, quoted) => quoted || plain(m)));
+        if (!words) {
+            return null;
+        }
+        if (/^(tran|ac|dc|op|noise)$/i.test(words[0] || '')) {
+            words.shift();
+        }
+        const plot = {expressions: [], vs: ''};
+        const lists = [[], []];
+        let side = 0;
+        while (words.length) {
+            const word = words.shift();
+            const key = word.toLowerCase();
+            if (WORDS[key]) {
+                const values = words.splice(0, WORDS[key]).map((v) => v.replace(/^["']|["']$/g, ''));
+                if (values.length < WORDS[key]) {
+                    return null;
+                }
+                plot[{xl: 'xlimit', yl: 'ylimit'}[key] || key] = WORDS[key] === 2 ? values : values[0];
+            } else if (key === 'vs') {
+                side = 1;
+            } else if (!/^\([-+\d.,e\s]*\)$/i.test(word) || JOINS.test(lists[side].slice(-1)[0] || '')) {
+                // "v(a) - v(b)" is one expression, as in ngspice.
+                const list = lists[side];
+                const last = list[list.length - 1];
+                if (last !== undefined && (/[-+*/^,]$/.test(last) || /^[-+*/^,]/.test(word) || JOINS.test(word) ||
+                        JOINS.test(last.split(' ').pop()))) {
+                    list[list.length - 1] = `${last} ${word}`;
+                } else {
+                    list.push(word);
+                }
+            }
+        }
+        plot.expressions = lists[0];
+        plot.vs = lists[1][0] || '';
+        // Only what an expression needs: each one becomes part of a command of ngspice.
+        const good = lists[0].concat(lists[1]).every((e) => /^[\w\s.()+\-*/^,@#[\]]+$/.test(e));
+        return good && lists[0].length && lists[0].length <= 12 && lists[1].length === side ? plot : null;
+    };
+
+    // Takes the plot commands out of a netlist. The first line of a netlist is its title.
+    const read = (netlist) => {
+        const plots = [];
+        const wrong = [];
+        // An empty comment takes the place of a plot command, so that ngspice counts the lines as the person sees them.
+        const rest = netlist.split(/\r?\n/).map((line, i) => {
+            const m = i ? /^\s*\.?plot(?:\s+(.*))?$/i.exec(line) : null;
+            if (m) {
+                const plot = readPlot((m[1] || '').trim());
+                if (plot && plots.length < 10) {
+                    plots.push(plot);
+                } else {
+                    wrong.push(line.trim());
+                }
+            }
+            return m ? '*' : line;
+        });
+        return {netlist: plain(rest.join('\n')), plots, wrong};
+    };
+
+    return {read, unitOf};
+});
+
+})(defineAs("filter_ngspice/plots"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Circuits as drawings: reading and writing them, finding the nodes and writing the SPICE netlist. No page code here.
+ *
+ * A drawing is text, one item per line, with grid coordinates:
+ *   part TYPE NAME X Y TURN VALUE     TURN is 0 to 3 quarter turns, followed by m when mirrored.
+ *                                     VALUE can end in | and model values: 200 | IS=1e-14 VAF=100
+ *                                     The VALUE of an IC is its model and gate: 74HC00 2
+ *   wire X1 Y1 X2 Y2 h|v              h: horizontal first, v: vertical first
+ *   .tran 10u 5m                      the analysis
+ *   spice .meas tran top MAX v(out)   an extra line for the simulation in the browser. Never used for grading.
+ *
+ * @module     filter_ngspice/schematic
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define(['filter_ngspice/logic'], function(Logic) {
+    const WIDTH = 40;
+    const HEIGHT = 22;
+
+    // Pins are in SPICE order. Boxes are the area to grab: left, top, right, bottom.
+    const LINE = [[-2, 0], [2, 0]];
+    const BAR = [-1.4, -0.8, 1.4, 0.8];
+    const ROUND = [-1, -1.4, 1, 1.4];
+    const THREE = [-1.3, -1.4, 1.4, 1.4];
+    const TYPES = {
+        R: {prefix: 'R', value: '1k', pins: LINE, box: BAR,
+            path: 'M-40 0H-18L-15 -8L-9 8L-3 -8L3 8L9 -8L15 8L18 0H40'},
+        C: {prefix: 'C', value: '1u', pins: LINE, box: BAR, path: 'M-40 0H-5M5 0H40M-5 -14V14M5 -14V14'},
+        L: {prefix: 'L', value: '10m', pins: LINE, box: BAR,
+            path: 'M-40 0H-24a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0a6 8 0 0 1 12 0H40'},
+        V: {prefix: 'V', value: '5', pins: [[0, -2], [0, 2]], box: ROUND,
+            path: 'M0 -40V-16M0 16V40M-16 0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M-4 -7H4M0 -11V-3M-4 7H4'},
+        I: {prefix: 'I', value: '1m', pins: [[0, 2], [0, -2]], box: ROUND,
+            path: 'M0 -40V-16M0 16V40M-16 0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M0 9V-9M-5 -3L0 -9L5 -3'},
+        GND: {prefix: '', value: '', pins: [[0, 0]], box: [-0.6, 0.2, 0.6, 1.1], path: 'M0 0V10M-12 10H12M-8 15H8M-3 20H3'},
+        LABEL: {prefix: '', value: 'out', pins: [[0, 0]], box: [0.2, -1.1, 2.2, -0.2], path: 'M0 0L6 -6'},
+        AM: {prefix: 'VA', value: '', pins: LINE, box: [-1, -1, 1, 1],
+            path: 'M-40 0H-14M14 0H40M-14 0a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M-5 6L0 -7L5 6M-3 2H3'},
+        D: {prefix: 'D', value: '', pins: LINE, box: BAR, path: 'M-40 0H-10M10 0H40M-10 -10V10L10 0ZM10 -10V10'},
+        LED: {prefix: 'D', value: '', pins: LINE, box: BAR,
+            path: 'M-40 0H-10M10 0H40M-10 -10V10L10 0ZM10 -10V10M-2 -12L6 -20M2 -20H6V-16M6 -9L14 -17M10 -17H14V-13'},
+        ZENER: {prefix: 'D', value: '5.1', pins: LINE, box: BAR,
+            path: 'M-40 0H-10M10 0H40M-10 -10V10L10 0ZM5 -13L10 -10V10L15 13'},
+        NPN: {prefix: 'Q', value: '200', pins: [[1, -2], [-2, 0], [1, 2]], box: THREE,
+            path: 'M-40 0H-8M-8 -14V14M-8 -6L20 -20V-40M-8 6L20 20V40', fill: 'M15 17.5L5.2 17.1L8.7 9.9Z'},
+        PNP: {prefix: 'Q', value: '200', pins: [[1, -2], [-2, 0], [1, 2]], box: THREE,
+            path: 'M-40 0H-8M-8 -14V14M-8 -6L20 -20V-40M-8 6L20 20V40', fill: 'M-5 7.5L1.2 15.1L4.8 7.9Z'},
+        NMOS: {prefix: 'M', value: 'VTO=1 KP=2m', pins: [[1, -2], [-2, 0], [1, 2]], box: THREE,
+            path: 'M-40 0H-12M-12 -12V12M-6 -16V16M-6 -12H20V-40M-6 12H20V40', fill: 'M12 12L3 8V16Z'},
+        PMOS: {prefix: 'M', value: 'VTO=-1 KP=2m', pins: [[1, -2], [-2, 0], [1, 2]], box: THREE,
+            path: 'M-40 0H-12M-12 -12V12M-6 -16V16M-6 -12H20V-40M-6 12H20V40', fill: 'M-4 12L5 8V16Z'},
+        OPAMP: {prefix: 'XU', value: '15', pins: [[-3, 1], [-3, -1], [3, 0]], box: [-1.9, -1.9, 1.4, 1.9],
+            path: 'M-40 -40V40L40 0ZM-60 -20H-40M-60 20H-40M40 0H60M-34 -20H-24M-34 20H-24M-29 15V25'},
+        // One gate of a digital chip. shapeOf() gives the real pins; these are for the button.
+        IC: {prefix: 'XIC', value: '74HC00', pins: [[-2, -1], [-2, 1], [2, 0]], box: [-1.2, -1.6, 1.2, 1.6],
+            path: 'M-24 -32H24V32H-24ZM-40 -20H-24M-40 20H-24M24 0H40'},
+    };
+
+    // Model values used when a part has none of its own, and what else can be set.
+    const MODELS = {
+        R: {preset: '', example: 'TC1=0.001 TC2=0'},
+        C: {preset: '', example: 'IC=2'},
+        L: {preset: '', example: 'IC=1m'},
+        D: {preset: 'IS=1e-14 N=1 RS=0.5', example: 'IS=2.5n N=1.75 RS=0.6 CJO=4p TT=20n BV=100'},
+        LED: {preset: 'IS=1e-19 N=1.8 RS=2', example: 'IS=1e-22 N=2 RS=5 CJO=20p'},
+        ZENER: {preset: 'IS=1e-14 N=1 RS=1 IBV=5m', example: 'RS=5 IBV=1m CJO=100p'},
+        NPN: {preset: 'IS=1e-14 VAF=100', example: 'IS=1e-14 VAF=75 IKF=0.3 RB=10 CJE=25p CJC=8p TF=0.4n'},
+        PNP: {preset: 'IS=1e-14 VAF=100', example: 'IS=1e-14 VAF=75 IKF=0.3 RB=10 CJE=25p CJC=8p TF=0.4n'},
+        NMOS: {preset: 'VTO=1 KP=2m', example: 'VTO=1 KP=100u W=10u L=1u LAMBDA=0.02 CGSO=1n'},
+        PMOS: {preset: 'VTO=-1 KP=2m', example: 'VTO=-1 KP=40u W=20u L=1u LAMBDA=0.02 CGSO=1n'},
+        OPAMP: {preset: 'GAIN=1e5', example: 'GAIN=2e5 GBW=1meg SR=5e5 RIN=2meg ROUT=75 VOS=1m'},
+    };
+
+    // The two halves of a value: "200 | VAF=100". The value of a MOSFET is only its model.
+    const split = (part) => {
+        const [value, ...model] = part.value.split('|');
+        return part.type.endsWith('MOS') ? {value: '', model: part.value.replace('|', ' ').trim()} :
+            {value: value.trim(), model: model.join(' ').trim()};
+    };
+
+    const join = (part, value, model) => {
+        const m = model.replace(/(\d),(\d)/g, '$1.$2').replace(/[\u00b5\u03bc]/g, 'u')
+            .replace(/\s*=\s*/g, '=').replace(/[\s,;|]+/g, ' ').trim();
+        if (part.type.endsWith('MOS')) {
+            return m || MODELS[part.type].preset;
+        }
+        return !m || MODELS[part.type] && m === MODELS[part.type].preset ? value : `${value} | ${m}`.trim();
+    };
+
+    // Reads NAME=NUMBER pairs into an object with upper case names. Null when there is anything else.
+    const readModel = (text) => {
+        const values = {};
+        const good = text.split(/\s+/).filter((w) => w).every((w) => {
+            const m = /^([a-z]\w*)=([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?[a-z]*)$/i.exec(w);
+            if (m) {
+                values[m[1].toUpperCase()] = m[2];
+            }
+            return m;
+        });
+        return good ? values : null;
+    };
+
+    // A SPICE number: 10u, 4.7k, 1meg.
+    const spiceNumber = (text) => {
+        const m = /^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(meg|mil|[tgkmunpf])?/i.exec(text || '');
+        const scale = {t: 1e12, g: 1e9, meg: 1e6, k: 1e3, mil: 25.4e-6, m: 1e-3, u: 1e-6, n: 1e-9, p: 1e-12, f: 1e-15};
+        return m ? Number(m[1]) * (m[2] ? scale[m[2].toLowerCase()] : 1) : NaN;
+    };
+
+    // What people write by hand, as SPICE reads it: 4,7k, 10 µF, 1 MΩ. In SPICE 1M is a milli and 1F a femto.
+    const cleanNumber = (text) => {
+        let t = String(text).trim().replace(/(\d),(\d)/g, '$1.$2').replace(/[\u00b5\u03bc]/g, 'u')
+            .replace(/\s*(ohms?|[\u03a9\u2126]|hz)$/i, '');
+        t = t.replace(/^([\d.eE+-]+)\s+(?=[a-z])/i, '$1').replace(/^([\d.]+(?:e[+-]?\d+)?[tgkmunp]?)[FHVAs]$/i, '$1');
+        return t.replace(/^([\d.]+)M$/, '$1meg');
+    };
+
+    const turn = (part, point) => {
+        let [x, y] = point;
+        x = part.mirror ? -x : x;
+        for (let i = 0; i < part.turn; i++) {
+            [x, y] = [-y, x];
+        }
+        return [part.x + x, part.y + y];
+    };
+
+    // The rows of pins on one side of a chip. Two pins leave a row free between them.
+    const rows = (count) => Array.from({length: count}, (_, i) => (count === 2 ? 2 * i - 1 : i - Math.floor(count / 2)));
+
+    // The pins and outline of a part. A chip is a box with the inputs on the left and the outputs on the right, by pin number.
+    const shapes = {};
+    const shapeOf = (part) => {
+        const found = part.type === 'IC' ? Logic.find(part.value) : null;
+        if (!found) {
+            return TYPES[part.type];
+        }
+        const key = `${found.chip.name} ${found.gate}`;
+        if (!shapes[key]) {
+            const places = {};
+            [true, false].forEach((input) => {
+                const side = found.pins.filter((p) => p.input === input).sort((a, b) => a.number - b.number);
+                const ys = rows(side.length);
+                side.forEach((p, i) => {
+                    places[p.name] = [input ? -2 : 2, ys[i]];
+                });
+            });
+            const pins = found.pins.map((p) => places[p.name]);
+            const ys = pins.map((p) => p[1]);
+            const [top, bottom] = [Math.min(...ys) - 0.6, Math.max(...ys) + 0.6];
+            shapes[key] = {prefix: TYPES.IC.prefix, value: TYPES.IC.value, pins, box: [-1.2, top, 1.2, bottom],
+                path: `M-24 ${top * 20}H24V${bottom * 20}H-24Z` + pins.map(([x, y]) => `M${x * 20} ${y * 20}H${x * 12}`).join('')};
+        }
+        return shapes[key];
+    };
+
+    const pinsOf = (part) => shapeOf(part).pins.map((p) => turn(part, p));
+
+    const boxOf = (part) => {
+        const b = shapeOf(part).box;
+        const [p, q] = [turn(part, [b[0], b[1]]), turn(part, [b[2], b[3]])];
+        return [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])];
+    };
+
+    const same = (p, q) => p[0] === q[0] && p[1] === q[1];
+
+    // The points of a wire, with its corner.
+    const wirePath = (w) => {
+        const corner = w.first === 'v' ? [w.a[0], w.b[1]] : [w.b[0], w.a[1]];
+        return same(corner, w.a) || same(corner, w.b) ? [w.a, w.b] : [w.a, corner, w.b];
+    };
+
+    const distance = (p, a, b) => {
+        const length = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2;
+        const t = length ? Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / length)) : 0;
+        return Math.hypot(p[0] - a[0] - t * (b[0] - a[0]), p[1] - a[1] - t * (b[1] - a[1]));
+    };
+
+    const wireDistance = (w, p) => {
+        const path = wirePath(w);
+        return Math.min(...path.slice(1).map((b, i) => distance(p, path[i], b)));
+    };
+
+    // The corner that stays clear of the pins and parts in the way.
+    const chooseCorner = (circuit, w) => {
+        const cost = (first) => {
+            const wire = {a: w.a, b: w.b, first};
+            let sum = 0;
+            circuit.parts.forEach((part) => {
+                pinsOf(part).forEach((p) => {
+                    sum += !same(p, w.a) && !same(p, w.b) && wireDistance(wire, p) < 0.01 ? 20 : 0;
+                });
+                const [l, t, r, b] = boxOf(part);
+                const path = wirePath(wire);
+                path.slice(1).forEach((q, i) => {
+                    const p = path[i];
+                    if (Math.max(p[0], q[0]) > l && Math.min(p[0], q[0]) < r &&
+                            Math.max(p[1], q[1]) > t && Math.min(p[1], q[1]) < b) {
+                        sum += 5;
+                    }
+                });
+            });
+            return sum;
+        };
+        w.first = cost('v') < cost('h') ? 'v' : 'h';
+        return w;
+    };
+
+    // Splits wires where a pin or another wire ends on them, and drops empty, double and shorting wires.
+    const tidy = (circuit) => {
+        const points = [].concat(...circuit.parts.map(pinsOf), ...circuit.wires.map((w) => [w.a, w.b]));
+        let wires = circuit.wires;
+        points.forEach((p) => {
+            wires = [].concat(...wires.map((w) => (same(p, w.a) || same(p, w.b) || wireDistance(w, p) > 0.01 ? [w] :
+                [{a: w.a, b: p, first: w.first}, {a: p, b: w.b, first: w.first}])));
+        });
+        const seen = new Set();
+        circuit.wires = wires.filter((w) => {
+            const path = wirePath(w);
+            const key = [String(w.a), String(w.b)].sort().join(' ') + (path.length > 2 ? ' ' + path[1] : '');
+            // A straight wire from one pin of a part to its other pin runs through the part.
+            const through = path.length === 2 && circuit.parts.some((part) => {
+                const pins = pinsOf(part);
+                return pins.length === 2 && pins.some((p) => same(p, w.a)) && pins.some((p) => same(p, w.b));
+            });
+            if (same(w.a, w.b) || seen.has(key) || through) {
+                return false;
+            }
+            seen.add(key);
+            return true;
+        });
+        return circuit;
+    };
+
+    // The places of the pins of a part after a change, in the old order. Of another chip the first input takes the place of the
+    // first input, and the first output that of the first output.
+    const samePins = (old, part) => {
+        const pins = pinsOf(part);
+        const [a, b] = [old, part].map((p) => (p.type === 'IC' ? Logic.find(p.value) : null));
+        if (!a || !b) {
+            return pins;
+        }
+        const [from, to] = [a, b].map((f) => f.chip.ins.length);
+        const inputs = pins.slice(0, to);
+        return a.pins.map((p, i) => (p.input ? inputs[i] : pins[to + i - from]));
+    };
+
+    // Moves or turns a part, or gives it another value. The wires on its pins follow. Another chip can have fewer pins.
+    const change = (circuit, part, values) => {
+        const old = Object.assign({}, part);
+        const before = pinsOf(part);
+        const others = [].concat(...circuit.parts.filter((p) => p !== part).map(pinsOf));
+        before.forEach((p) => {
+            if (others.some((q) => same(p, q))) {
+                circuit.wires.push({a: p, b: p, first: 'h', fixed: true});
+            }
+        });
+        Object.assign(part, values);
+        const after = samePins(old, part);
+        circuit.wires.forEach((w) => {
+            const [i, j] = [w.a, w.b].map((p) => before.findIndex((q) => same(p, q)));
+            if (i >= 0 && after[i] && !w.fixed) {
+                w.a = after[i];
+            }
+            if (j >= 0 && after[j]) {
+                w.b = after[j];
+            }
+            delete w.fixed;
+            if (i >= 0 || j >= 0) {
+                w.moved = true;
+            }
+        });
+        circuit.wires.filter((w) => w.moved).forEach((w) => {
+            delete w.moved;
+            chooseCorner(circuit, w);
+        });
+        return circuit;
+    };
+
+    const parse = (text) => {
+        const circuit = {parts: [], wires: [], analysis: '.op', commands: []};
+        const inside = (x, y) => Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x <= WIDTH && y <= HEIGHT;
+        String(text).split(/\r?\n/).forEach((raw) => {
+            const line = raw.trim();
+            const words = line.split(/\s+/);
+            if (line[0] === '.') {
+                circuit.analysis = line;
+            } else if (words[0] === 'spice' && words.length > 1) {
+                circuit.commands.push(line.slice(5).trim());
+            } else if (words[0] === 'part' && Object.keys(TYPES).includes(words[1]) && inside(+words[3], +words[4])) {
+                circuit.parts.push({type: words[1], name: words[2], x: +words[3], y: +words[4],
+                    turn: Math.abs(parseInt(words[5], 10) || 0) % 4, mirror: /m/.test(words[5] || ''),
+                    value: words.slice(6).join(' ')});
+            } else if (words[0] === 'wire' && inside(+words[1], +words[2]) && inside(+words[3], +words[4])) {
+                circuit.wires.push({a: [+words[1], +words[2]], b: [+words[3], +words[4]], first: words[5] === 'v' ? 'v' : 'h'});
+            }
+        });
+        return tidy(circuit);
+    };
+
+    const serialize = (circuit) => [
+        ...circuit.parts.map((p) =>
+            `part ${p.type} ${p.name || '-'} ${p.x} ${p.y} ${p.turn}${p.mirror ? 'm' : ''} ${p.value}`.trim()),
+        ...circuit.wires.map((w) => `wire ${w.a.join(' ')} ${w.b.join(' ')} ${w.first}`),
+        ...(circuit.commands || []).map((c) => `spice ${c}`),
+        circuit.analysis,
+    ].join('\n');
+
+    const freeName = (circuit, type) => {
+        const prefix = TYPES[type].prefix;
+        if (!prefix) {
+            return '-';
+        }
+        const used = circuit.parts.map((p) => p.name.toUpperCase());
+        let n = 1;
+        while (used.includes(prefix + n)) {
+            n++;
+        }
+        return prefix + n;
+    };
+
+    // Joins pins and wires into nodes. Returns name(point) and the list of nets with their points.
+    const findNodes = (circuit) => {
+        const parent = {};
+        const find = (k) => {
+            parent[k] = parent[k] || k;
+            while (parent[k] !== k) {
+                k = parent[k];
+            }
+            return k;
+        };
+        const connect = (p, q) => {
+            parent[find(String(p))] = find(String(q));
+        };
+        circuit.wires.forEach((w) => connect(w.a, w.b));
+        const names = {};
+        const labelName = (value) => {
+            const name = value.trim().replace(/[^A-Za-z0-9_]/g, '_').toLowerCase();
+            return name === 'gnd' ? '0' : name;
+        };
+        circuit.parts.forEach((part) => {
+            pinsOf(part).forEach((p) => find(String(p)));
+            const name = {GND: () => '0', LABEL: () => labelName(part.value)}[part.type] || (() => '');
+            if (name()) {
+                connect(pinsOf(part)[0], 'name ' + name());
+            }
+        });
+        const labels = circuit.parts.filter((p) => p.type === 'LABEL').map((p) => labelName(p.value)).filter((n) => n);
+        // Ground wins over a label on the same net; otherwise the first label names the net.
+        labels.reverse().forEach((n) => {
+            names[find('name ' + n)] = n;
+        });
+        names[find('name 0')] = '0';
+        let count = 0;
+        const name = (p) => {
+            const root = find(String(p));
+            while (!names[root]) {
+                count++;
+                names[root] = labels.includes('n' + count) ? '' : 'n' + count;
+            }
+            return names[root];
+        };
+        return {name, labels};
+    };
+
+    // Writes the .model line of a semiconductor. extra: values from other fields, unless the model sets them.
+    const modelLine = (part, model, extra) => {
+        const kind = {D: 'D', LED: 'D', ZENER: 'D'}[part.type] || part.type;
+        const values = Object.assign({}, extra, model);
+        return `${kind}(${Object.keys(values).map((k) => `${k}=${values[k]}`).join(' ')})`;
+    };
+
+    // An op-amp as a subcircuit. Without GBW it is fast and only limited in voltage. With GBW it has one pole and a slew rate.
+    const opampLines = (name, limit, model) => {
+        const get = (key, preset) => (model[key] === undefined ? preset : spiceNumber(model[key]));
+        const [gain, offset, rout] = [get('GAIN', 1e5), get('VOS', 0) + 1e-5, get('ROUT', 0)];
+        const input = `(V(plus)-V(minus)+${offset})`;
+        const lines = [`.subckt ${name} plus minus out`];
+        if (model.RIN !== undefined) {
+            lines.push(`RIN plus minus ${get('RIN')}`);
+        }
+        if (model.GBW !== undefined) {
+            const speed = 2 * Math.PI * get('GBW');
+            const slew = get('SR', speed * limit * 10);
+            lines.push(`B1 0 y I=${slew * 1e-9}*tanh(${speed / slew}*${input})`, 'C1 y 0 1n', `R1 y 0 ${gain / speed / 1e-9}`,
+                'D1 y high CLAMP', `V1 high 0 ${limit}`, 'D2 low y CLAMP', `V2 low 0 ${-limit}`, '.model CLAMP D(IS=1e-12 N=0.05)');
+        } else {
+            // The function tanh bends well below the limit, which matters only when the gain is low: then a sharper corner is used.
+            const x = `${gain}*${input}/${limit}`;
+            const output = gain < 1e4 ? `${gain}*${input}/(1+abs(${x})^20)^0.05` : `${limit}*tanh(${x})`;
+            lines.push(`B1 x 0 V=${output}`, 'R1 x y 1', 'C1 y 0 10n');
+        }
+        lines.push(`E1 ${rout > 0 ? 'z' : 'out'} 0 y 0 1`);
+        if (rout > 0) {
+            lines.push(`ROUT z out ${rout}`);
+        }
+        return lines.concat('.ends');
+    };
+
+    // A chip as a line of a netlist. Between chips a node is digital, and a bridge gives its voltage under the usual name.
+    // That keeps a chain of chips digital, and shows a node that has no other part on it.
+    const chipLines = (chips, nodes, isAnalog, isUsed) => {
+        const found = chips.map((p) => ({part: p, chip: Logic.find(p.value), nodes: pinsOf(p).map(nodes.name)}));
+        const driven = new Set();
+        found.forEach(({chip, nodes: n}) => n.forEach((name, i) => {
+            if (!chip.pins[i].input && !isAnalog(name)) {
+                driven.add(name);
+            }
+        }));
+        const lines = found.map(({part, chip, nodes: n}) =>
+            `${part.name} ${n.map((name) => (driven.has(name) ? `${name}#` : name)).join(' ')} ${chip.chip.name}`);
+        const shown = Array.from(driven).filter(isUsed);
+        if (shown.length) {
+            // The bridges that ngspice adds by itself have names with auto_ too.
+            lines.push(...shown.map((name) => `auto_${name} [${name}#] [${name}] BRIDGE74`),
+                '.model BRIDGE74 dac_bridge(out_low=0 out_high={vcc} out_undef={vcc/2} t_rise=1n t_fall=1n)');
+        }
+        const names = Array.from(new Set(found.map((f) => f.chip.chip.name)));
+        return lines.concat(...names.map((name) => Logic.CHIPS[name].lines()));
+    };
+
+    // Returns {netlist, problems}. A problem is [text key, part name]. The extra lines are included only when asked for,
+    // so that the grading service can never run them.
+    const netlist = (circuit, withCommands) => {
+        const nodes = findNodes(circuit);
+        const real = circuit.parts.filter((p) => p.type !== 'GND' && p.type !== 'LABEL');
+        const problems = [];
+        const pinCount = {};
+        const analog = new Set(['0']);
+        real.forEach((p) => pinsOf(p).forEach((q) => {
+            const n = nodes.name(q);
+            pinCount[n] = (pinCount[n] || 0) + 1;
+            if (p.type !== 'IC') {
+                analog.add(n);
+            }
+        }));
+        const isUsed = (node) => pinCount[node] > 1 || nodes.labels.includes(node);
+        const chips = [];
+        if (!real.length) {
+            problems.push(['noparts', '']);
+        } else if (!pinCount['0']) {
+            problems.push(['noground', '']);
+        }
+        const lines = [];
+        const models = {};
+        const seen = new Set();
+        // eslint-disable-next-line complexity
+        real.forEach((p) => {
+            // A drawing sent to a server can be forged: a resistor called V9 would be a source in SPICE.
+            if (!new RegExp(`^${TYPES[p.type].prefix}\\w*$`, 'i').test(p.name) || seen.has(p.name.toUpperCase())) {
+                problems.push(['badname', p.name]);
+                return;
+            }
+            seen.add(p.name.toUpperCase());
+            const n = pinsOf(p).map(nodes.name);
+            const chip = p.type === 'IC' ? Logic.find(p.value) : null;
+            if (p.type === 'IC' && !chip) {
+                problems.push(['badvalue', p.name]);
+                return;
+            }
+            // An output of a chip can stay open.
+            if (n.some((node, i) => node !== '0' && !isUsed(node) && !(chip && !chip.pins[i].input))) {
+                problems.push(['openpin', p.name]);
+            }
+            if (chip) {
+                chips.push(p);
+                return;
+            }
+            const {value, model: modelText} = split(p);
+            const number = cleanNumber(value);
+            const model = readModel(modelText || (MODELS[p.type] ? MODELS[p.type].preset : ''));
+            if (!model) {
+                problems.push(['badmodel', p.name]);
+                return;
+            }
+            const plain = /^\d*\.?\d*(e[+-]?\d+)?[a-z]*$/i.test(number) && spiceNumber(number) > 0;
+            const text = /^[\w\s().,=+-]*$/.test(p.value);
+            if (('RCL'.includes(p.type) || ['ZENER', 'NPN', 'PNP', 'OPAMP'].includes(p.type)) && !plain ||
+                    'VI'.includes(p.type) && !(text && p.value.trim())) {
+                problems.push(['badvalue', p.name]);
+                return;
+            }
+            if ('RCL'.includes(p.type)) {
+                lines.push([p.name, ...n, number, ...Object.keys(model).map((k) => `${k}=${model[k]}`)].join(' '));
+            } else if (p.type === 'OPAMP') {
+                const rail = spiceNumber(number);
+                const name = modelText ? `OPAMP_${p.name}` : 'OPAMP' + String(rail).replace(/\W/g, '_');
+                models[name] = opampLines(name, rail, model);
+                lines.push(`${p.name} ${n.join(' ')} ${name}`);
+            } else if (p.type === 'AM') {
+                lines.push(`${p.name} ${n.join(' ')} 0`);
+            } else if (p.type === 'V' || p.type === 'I') {
+                lines.push(`${p.name} ${n.join(' ')} ${p.value}`);
+            } else {
+                const mos = p.type.endsWith('MOS');
+                const extra = {ZENER: {BV: number}, NPN: {BF: number}, PNP: {BF: number}}[p.type] || (mos ? {LAMBDA: '0.01'} : {});
+                // The size of a MOSFET belongs to the transistor, not to its model.
+                const sizes = mos ? ['W', 'L'].filter((k) => model[k]).map((k) => {
+                    const text = ` ${k}=${model[k]}`;
+                    delete model[k];
+                    return text;
+                }).join('') : '';
+                const shared = {D: 'DSILICON', LED: 'DLED'}[p.type];
+                const name = shared && !modelText ? shared : `${p.type}_${p.name}`;
+                models[name] = [`.model ${name} ${modelLine(p, model, extra)}`];
+                lines.push(`${p.name} ${n.join(' ')}${mos ? ' ' + n[2] : ''} ${name}${sizes}`);
+            }
+        });
+        Object.keys(models).forEach((m) => lines.push(...models[m]));
+        if (/^\.ac\b/i.test(circuit.analysis) && !real.some((p) => 'VI'.includes(p.type) && /\bac\b/i.test(p.value))) {
+            problems.push(['noacsource', '']);
+        }
+        if (/^\.dc\b/i.test(circuit.analysis)) {
+            const source = circuit.analysis.split(/\s+/)[1] || '';
+            if (!real.some((p) => p.name.toUpperCase() === source.toUpperCase())) {
+                problems.push(['nosweepsource', source]);
+            }
+        }
+        const commands = withCommands ? (circuit.commands || []).map((c) => c.replace(/^plot\b/i, '.plot')) : [];
+        if (chips.length) {
+            lines.push(...chipLines(chips, nodes, (node) => analog.has(node), isUsed));
+            // The supply of the chips. An extra line ".param vcc=3.3" changes it.
+            if (!commands.some((c) => /^\.param\b.*\bvcc\s*=/i.test(c))) {
+                lines.push('.param vcc=5');
+            }
+        }
+        return {netlist: ['Circuit from drawing', ...lines, ...commands, circuit.analysis, '.end'].join('\n'), problems, nodes};
+    };
+
+    return {WIDTH, HEIGHT, TYPES, MODELS, shapeOf, split, join, spiceNumber, cleanNumber, pinsOf, boxOf, same, wirePath,
+        wireDistance, chooseCorner, tidy, change, parse, serialize, freeName, netlist};
+});
+
+})(defineAs("filter_ngspice/schematic"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Reads the results of .noise, .tf, .sens, .pz, .disto and .sp, which ngspice gives with names and types of their own.
+ * No page code here.
+ *
+ * @module     filter_ngspice/special
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define([], function() {
+    const UNITS = {v: 'V', i: 'A', r: '\u03a9', c: 'F', l: 'H'};
+    const PER_HERTZ = {'voltage-density': 'V/\u221aHz', 'current-density': 'A/\u221aHz'};
+
+    // The words of an analysis line, without the first. Null when the netlist does not have it.
+    const line = (netlist, name) => {
+        const m = new RegExp(`^[ \\t]*\\.${name}[ \\t]+(.+)$`, 'im').exec(netlist);
+        return m ? m[1].replace(/[;$].*$/, '').trim().replace(/\s*([(,])\s*/g, '$1').replace(/\s+\)/g, ')').split(/\s+/) : null;
+    };
+
+    const kindOf = (netlist) => ['noise', 'tf', 'pz', 'disto', 'sens', 'sp'].find((name) => line(netlist, name)) || '';
+
+    // The unit of one quantity divided by another.
+    const ratio = (over, under) => {
+        if (over === under) {
+            return '';
+        }
+        return {'V/A': '\u03a9', 'A/V': 'S'}[`${over}/${under}`] || (over && under ? `${over}/${under}` : '');
+    };
+
+    // The name in v(r1) is r1.
+    const bare = (name) => name.replace(/^[vi]\((.*)\)$/i, '$1');
+
+    // What else ngspice has to calculate. The total noise is in a set of results of its own.
+    const totals = (netlist) => (kindOf(netlist) === 'noise' ? ['noise2.onoise_total', 'noise2.inoise_total'] : []);
+
+    // The products of a .disto analysis: harmonics, or with a second signal the sums and differences of the frequencies.
+    const products = (netlist) => ((line(netlist, 'disto') || []).length > 4 ? ['F1 + F2', 'F1 \u2212 F2', '2 F1 \u2212 F2'] :
+        ['secondharmonic', 'thirdharmonic']);
+
+    // Each product has a set of results, and ngspice gives only the last one. The others need the names of the nodes.
+    const harmonics = (netlist, data) => {
+        const nodes = data.filter((d) => d.type === 'voltage' && !/[#.]|ngplot\d/.test(d.name)).map((d) => d.name);
+        return products(netlist).map((title, i) => ({
+            title,
+            signals: nodes.map((name) => ({name, expression: `disto${i + 1}.${name}`})),
+        }));
+    };
+
+    // Rows of .tf: {key or name, value, unit}. A key is a text in the person's language.
+    const transfer = (netlist, data) => {
+        const [output, source] = line(netlist, 'tf');
+        const [over, under] = [output, source].map((name) => UNITS[name[0].toLowerCase()] || '');
+        const find = (pattern) => (data.find((d) => pattern.test(d.name)) || {values: [NaN]}).values[0];
+        return [
+            {name: `${output}/${source}`, value: find(/transfer_function/i), unit: ratio(over, under)},
+            {key: 'inputresistance', value: find(/input_impedance/i), unit: '\u03a9'},
+            {key: 'outputresistance', value: find(/output_impedance/i), unit: '\u03a9'},
+        ];
+    };
+
+    // Signals of .sens: the parts, and the values of their models that have an effect. Multipliers and the like are left out.
+    const sensitivities = (netlist, data) => {
+        const output = UNITS[line(netlist, 'sens')[0][0].toLowerCase()] || '';
+        const size = (v) => (typeof v === 'object' ? Math.hypot(v.real, v.img) : Math.abs(v));
+        return data.filter((d) => d.type !== 'frequency').map((d) => {
+            const name = bare(d.name);
+            const main = !/[:_]/.test(name);
+            return {name, main, values: d.values, unit: main ? ratio(output, UNITS[name[0].toLowerCase()]) : '',
+                effect: Array.from(d.values).some((v) => size(v) > 0)};
+        }).filter((s) => s.main || s.effect && !/_(m|scale|d?temp|acmag|acphase)$|:tnom$/.test(s.name))
+            .sort((a, b) => b.main - a.main || (a.name < b.name ? -1 : 1));
+    };
+
+    // Rows of .pz: {name, real, imag, hertz}.
+    const poles = (data) => data.filter((d) => /^v\((pole|zero)\(\d+\)\)$/i.test(d.name)).map((d) => {
+        const v = d.values[0];
+        const [real, imag] = typeof v === 'object' ? [v.real, v.img] : [v, 0];
+        return {name: bare(d.name), real, imag, hertz: Math.hypot(real, imag) / 2 / Math.PI};
+    });
+
+    return {PER_HERTZ, kindOf, totals, harmonics, transfer, sensitivities, poles};
+});
+
+})(defineAs("filter_ngspice/special"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Editable ngspice circuits.
+ *
+ * @module     filter_ngspice/viewer
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define(['core/str', 'filter_ngspice/schematic', 'filter_ngspice/editor', 'filter_ngspice/plots',
+    'filter_ngspice/chart', 'filter_ngspice/numbers', 'filter_ngspice/datagrid', 'filter_ngspice/csv',
+    'filter_ngspice/log', 'filter_ngspice/special', 'filter_ngspice/highlight', 'filter_ngspice/logic'],
+function(Str, Schematic, Editor, Plots, Chart, Numbers, DataGrid, Csv, Log, Special, Highlight, Logic) {
+    const withUnit = Numbers.withUnit;
+    const spiceNumber = Schematic.spiceNumber;
+    const TIMEOUT = 30000;
+    const COLOURS = ['#0f6cbf', '#c2410c', '#15803d', '#7e22ce', '#b91c1c', '#0e7490'];
+    const STRINGS = [
+        'acamplitude', 'amplitude', 'analysis', 'axisfrequency', 'axistime', 'badmodel', 'badname', 'badplot',
+        'badvalue', 'board', 'chip', 'commandanalysis', 'commanddot', 'commandforbidden', 'commands', 'commandsungraded',
+        'copied', 'copy', 'copyfailed', 'copynetlist', 'copypagecode', 'current', 'cut', 'delete', 'details',
+        'downloadcsv', 'downloadlog', 'edit', 'exitfullscreen', 'frequency', 'from', 'fromfrequency', 'fullscreen',
+        'gain', 'gate', 'givenpart', 'gridhint', 'hidelog', 'hidepoints', 'high', 'hint', 'hintempty', 'hintplace', 'hintsim',
+        'hintwire', 'imaginarypart', 'inputnoise', 'inputresistance', 'kindac', 'kindacsweep', 'kindcustom', 'kinddc',
+        'kinddcsweep', 'kindop', 'kindpulse', 'kindsine', 'kindtran', 'level', 'low', 'measurements', 'mirror', 'model',
+        'modelexample', 'moveview', 'netlist', 'noacsource', 'nodata', 'nodename', 'nodistortion', 'noground',
+        'noparts', 'nopoles', 'nosweepsource', 'nothingtopaste', 'offset', 'ontime', 'openpin', 'outputnoise',
+        'outputresistance', 'partam', 'partc', 'partd', 'partgnd', 'parti', 'partic', 'partl', 'partlabel', 'partled', 'partname',
+        'partnmos', 'partnpn', 'partopamp', 'partpmos', 'partpnp', 'partr', 'parts', 'partv', 'partzener', 'paste',
+        'pasteskipped', 'period', 'pins', 'plotfailed', 'realpart', 'redo', 'reset', 'rotate', 'run', 'running',
+        'secondharmonic', 'select', 'selectedcount', 'sensitivity', 'shape', 'showlog', 'showpoints', 'signal',
+        'source', 'sparameters', 'spicetext', 'startempty', 'step', 'stoptime', 'supply', 'thirdharmonic', 'timeout',
+        'to', 'tofrequency', 'totalnoise', 'undo', 'unit', 'value', 'voltage', 'wire', 'zenervoltage', 'zoom',
+        'zoomfit', 'zoomin', 'zoomout', 'zoomwhole',
+    ];
+    // Raise this when vendor/worker.js changes: browsers keep the old file otherwise.
+    const WORKER_VERSION = 7;
+    let workerUrl = '';
+    let worker = null;
+    let chain = Promise.resolve();
+
+    // One circuit at a time: they share one engine. The worker is dropped after a timeout or crash.
+    const simulate = (netlist, expressions) => {
+        const run = () => new Promise((resolve, reject) => {
+            worker = worker || new Worker(`${workerUrl}?v=${WORKER_VERSION}`, {type: 'module'});
+            const drop = (reason) => {
+                clearTimeout(timer);
+                worker.terminate();
+                worker = null;
+                reject(reason);
+            };
+            const timer = setTimeout(() => drop('timeout'), TIMEOUT);
+            worker.onmessage = (e) => {
+                clearTimeout(timer);
+                if (e.data.restart) {
+                    worker.terminate();
+                    worker = null;
+                }
+                resolve(e.data);
+            };
+            worker.onerror = (e) => drop(e.message || 'worker error');
+            worker.postMessage({netlist, expressions});
+        });
+        const result = chain.then(run);
+        chain = result.catch(() => null);
+        return result;
+    };
+
+    const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        node.className = className || '';
+        if (text !== undefined) {
+            node.textContent = text;
+        }
+        return node;
+    };
+
+    const sourceUnit = (name) => ({v: 'V', i: 'A', r: '\u03a9', t: '\u00b0C'}[name[0].toLowerCase()] || '');
+
+    // Reads the .dc line: the swept source and, in a nested sweep, the second source and its values.
+    const readSweep = (netlist) => {
+        const words = (/^[ \t]*\.dc[ \t]+(.+)$/im.exec(netlist) || ['', ''])[1].replace(/[;$].*$/, '').trim().split(/\s+/);
+        if (words.length < 4) {
+            return null;
+        }
+        return {name: words[0], outer: words.length >= 8 ? words[4] : '', start: spiceNumber(words[5]),
+            step: spiceNumber(words[7])};
+    };
+
+    // Empties the results of the last run.
+    const clear = (out) => {
+        DataGrid.clear(out);
+        Chart.clear(out);
+    };
+
+    const gridFolder = () => workerUrl.replace(/[^/]*$/, 'tabulator');
+
+    const csvButton = (columns, texts) => {
+        const button = el('button', 'btn btn-secondary btn-sm mb-2', texts.downloadcsv);
+        button.type = 'button';
+        button.addEventListener('click', () => Csv.download(Csv.write(columns, texts.decsep, texts.listsep), 'ngspice-data.csv'));
+        return button;
+    };
+
+    // A button that shows the numbers behind the plots. The choice is kept in view for the next run.
+    const pointsButton = async(out, columns, view, texts) => {
+        const button = el('button', 'btn btn-secondary btn-sm me-2 mr-2 mb-2');
+        button.type = 'button';
+        const place = el('div');
+        // A screen reader would read the whole table again after each change of page.
+        place.setAttribute('aria-live', 'off');
+        const update = async() => {
+            button.textContent = view.points ? texts.hidepoints : texts.showpoints;
+            button.setAttribute('aria-expanded', String(view.points));
+            place.hidden = !view.points;
+            if (view.points && !place.firstChild) {
+                await DataGrid.draw(gridFolder(), place, columns, texts);
+            }
+        };
+        button.addEventListener('click', () => {
+            view.points = !view.points;
+            return update();
+        });
+        out.append(button, csvButton(columns, texts), place);
+        await update();
+    };
+
+    // A complex value is shown by its size, but one without an imaginary part keeps its sign.
+    const single = (v) => (typeof v === 'object' ? v.img && Math.hypot(v.real, v.img) || v.real : v);
+
+    // A small table of results: measurements or the total noise. rows: [{name, value, unit, details}].
+    const showSummary = async(out, title, rows, texts) => {
+        const columns = [{name: title, values: rows.map((r) => r.name), show: (v) => v},
+            {name: texts.value, values: rows.map((r) => r.value), show: (v, row) => withUnit(v, rows[row].unit)}];
+        if (rows.some((r) => r.details)) {
+            columns.push({name: texts.details, values: rows.map((r) => r.details), show: (v) => v});
+        }
+        const place = el('div', 'mb-3');
+        place.style.maxWidth = columns.length > 2 ? '640px' : '420px';
+        out.append(place);
+        await DataGrid.draw(gridFolder(), place, columns, texts, true);
+    };
+
+    // Results of one point, as a table: an operating point, .tf, .sens or .pz. items: the results of plot commands.
+    const showValues = async(out, kind, result, netlist, items, texts) => {
+        const extra = items.filter((item) => item.data)
+            .map((item) => ({name: item.name, value: single(item.data.values[0]), unit: Plots.unitOf(item.name)}));
+        const units = {voltage: 'V', current: 'A'};
+        // The program ngspice writes 1e20 for a resistance without end.
+        const show = (v, unit) => (v >= 1e19 ? '\u221e' : withUnit(v, unit));
+        const place = el('div');
+        out.append(place);
+        let columns = [];
+        if (kind === 'pz') {
+            const rows = Special.poles(result.data)
+                .concat(extra.map((e) => ({name: e.name, real: e.value, imag: null, hertz: null})));
+            if (!rows.length) {
+                place.append(el('p', 'alert alert-info', texts.nopoles));
+                return;
+            }
+            place.style.maxWidth = '640px';
+            const column = (key, name, unit) => ({name: `${name} (${unit})`, values: rows.map((r) => r[key]),
+                show: (v) => (v === null ? '' : withUnit(v, ''))});
+            columns = [{name: texts.signal, values: rows.map((r) => r.name), show: (v) => v},
+                column('real', texts.realpart, 'rad/s'), column('imag', texts.imaginarypart, 'rad/s'),
+                column('hertz', texts.axisfrequency, 'Hz')];
+        } else {
+            let rows = result.data.map((d) => ({name: d.name, value: single(d.values[0]), unit: units[d.type] || ''}));
+            if (kind === 'tf') {
+                rows = Special.transfer(netlist, result.data).map((r) => Object.assign(r, {name: r.name || texts[r.key]}));
+            } else if (kind === 'sens') {
+                rows = Special.sensitivities(netlist, result.data).map((s) => ({name: s.name, value: s.values[0], unit: s.unit}));
+            }
+            rows = rows.concat(extra);
+            place.style.maxWidth = '420px';
+            // The rows hold numbers, so that sorting puts 5 mV before 1 V.
+            columns = [{name: texts.signal, values: rows.map((r) => r.name), show: (v) => v},
+                {name: kind === 'sens' ? texts.sensitivity : texts.value, values: rows.map((r) => r.value),
+                    show: (v, row) => show(v, rows[row].unit)},
+                {name: texts.unit, values: rows.map((r) => r.unit)}];
+        }
+        await DataGrid.draw(gridFolder(), place, columns.filter((c) => c.show), texts);
+        const download = csvButton(columns, texts);
+        download.classList.add('mt-2');
+        out.append(download);
+    };
+
+    const show = async(out, raw, netlist, view, texts, plots) => {
+        const hidden = view.hidden;
+        // The results of plot commands, in the order of their expressions.
+        const custom = {};
+        raw.data.forEach((d) => {
+            const m = /ngplot(\d+)/.exec(d.name);
+            if (m) {
+                custom[m[1]] = d;
+            }
+        });
+        let next = 0;
+        const wanted = plots.map((p) => Object.assign({}, p, {items: p.expressions.map((name) => ({name, data: custom[next++]})),
+            across: p.vs ? {name: p.vs, data: custom[next++]} : null}));
+        // Nodes inside a model or subcircuit are not part of the circuit the student sees.
+        const result = Object.assign({}, raw, {data: raw.data.filter((d) => !/[#.]|ngplot\d/.test(d.name))});
+        const units = {voltage: 'V', current: 'A'};
+        const kind = Special.kindOf(netlist);
+        if (result.numPoints === 1) {
+            // The names of .tf have a # too, such as v1#input_impedance.
+            await showValues(out, kind, kind === 'tf' ? raw : result, netlist, [].concat(...wanted.map((p) => p.items)), texts);
+            return;
+        }
+        const ChartJs = await Chart.load();
+        const complex = result.dataType === 'complex';
+        const first = result.data[0];
+        const xs = Array.from(first.values).map((v) => (complex ? v.real : v));
+        const x = {name: {time: texts.axistime, frequency: texts.axisfrequency}[first.type] || first.name,
+            unit: {time: 's', frequency: 'Hz'}[first.type] || '', log: first.type === 'frequency' && xs[0] > 0};
+        const sweep = /sweep/i.test(first.name) ? readSweep(netlist) : null;
+        const starts = [0];
+        if (sweep) {
+            x.name = sweep.name;
+            x.unit = sourceUnit(sweep.name);
+            if (sweep.outer) {
+                // The inner sweep starts again for each value of the second source.
+                for (let i = 1; i < xs.length; i++) {
+                    if (Math.abs(xs[i] - xs[0]) < Math.abs(xs[1] - xs[0]) * 1e-3) {
+                        starts.push(i);
+                    }
+                }
+            }
+        }
+        const cut = (list) => starts.map((from, i) => list.slice(from, starts[i + 1]));
+        const parts = cut(xs);
+        const toSignal = (name, values, n, across) => {
+            const colour = COLOURS[n % COLOURS.length];
+            let curves = cut(values).map((part, i) => ({xs: (across || parts)[i], values: part, colour,
+                label: starts.length > 1 ?
+                    `${sweep.outer}=${withUnit(sweep.start + i * sweep.step, sourceUnit(sweep.outer))}` : ''}));
+            // A signal that the second source does not change is one curve without a label.
+            if (!across && curves.every((c) => c.values.every((v, i) => Math.abs(v - curves[0].values[i]) <= 1e-9 * Math.abs(v)))) {
+                curves = [Object.assign(curves[0], {label: ''})];
+            }
+            return {name, colour, curves};
+        };
+        // The columns of the table with data points: the axis, the second source of a nested sweep, and all that is plotted.
+        const columns = [];
+        const addColumn = (name, values, unit) => {
+            if (!columns.some((c) => c.name === name)) {
+                columns.push({name, unit, values: values.map((v) => (isFinite(v) ? v : null)),
+                    show: (v) => (v === null ? '\u2013' : Numbers.full(v, unit, 6))});
+            }
+        };
+        addColumn(x.name, xs, x.unit);
+        if (starts.length > 1) {
+            let turn = -1;
+            addColumn(sweep.outer, xs.map((v, i) => {
+                turn += starts[turn + 1] === i ? 1 : 0;
+                return sweep.start + turn * sweep.step;
+            }), sourceUnit(sweep.outer));
+        }
+        const decibels = (values) => Array.from(values).map((v) => (complex ? 20 * Math.log10(Math.hypot(v.real, v.img)) : v));
+        // One plot. Complex results are in dB. The names in the table are the ones that plot commands understand.
+        const drawGroup = (title, unit, found) => {
+            const signals = found.map((d, n) => {
+                const values = decibels(d.values);
+                const name = d.full || d.name;
+                addColumn(complex ? `${name} (dB)` : name, values, complex ? 'dB' : unit);
+                return Object.assign(toSignal(d.name, values, n), {key: name});
+            });
+            if (signals.length) {
+                Chart.draw(ChartJs, out, {title, unit: complex ? 'dB' : unit, x, signals}, hidden);
+            }
+        };
+        const others = result.data.slice(1);
+        if (kind === 'noise') {
+            await showTotals(out, raw.totals, others, texts);
+            ['onoise_spectrum', 'inoise_spectrum'].forEach((name) => {
+                const found = others.filter((d) => d.name === name);
+                drawGroup(name[0] === 'o' ? texts.outputnoise : texts.inputnoise,
+                    found[0] ? Special.PER_HERTZ[found[0].type] : '', found);
+            });
+        } else if (kind === 'disto' && raw.harmonics) {
+            raw.harmonics.forEach((h) => drawGroup(texts[h.title] || h.title, '', h.signals));
+            if (raw.harmonics.every((h) => !h.signals.length)) {
+                out.append(el('p', 'alert alert-info', texts.nodistortion));
+            }
+        } else if (kind === 'sens') {
+            drawGroup(texts.sensitivity, '', Special.sensitivities(netlist, others).filter((s) => s.main && s.effect));
+        } else {
+            drawGroup(texts.sparameters, '', others.filter((d) => d.type === 's-param'));
+            ['voltage', 'current'].forEach((type) => drawGroup(texts[type], units[type], others.filter((d) => d.type === type)));
+        }
+
+        // Then the plots of plot commands. Complex results, such as v(out) in a frequency sweep, are shown by their size.
+        const numbers = (item) => {
+            const values = Array.from(item.data.values);
+            if (complex) {
+                return values.every((v) => !v.img) ? values.map((v) => v.real) : values.map((v) => Math.hypot(v.real, v.img));
+            }
+            // The function mean() and its like give one value, which ngspice fills up with zeros.
+            const single = /\b(mean|avg|vecmax|vecmin|maximum|minimum|length)\s*\(/i.test(item.name) &&
+                values.slice(1).every((v) => v === 0);
+            return single ? values.map(() => values[0]) : values;
+        };
+        wanted.forEach((p, number) => {
+            const missing = p.items.concat(p.across || []).filter((item) => !item.data).map((item) => item.name);
+            if (missing.length) {
+                out.append(el('p', 'alert alert-warning', texts.plotfailed.replace('%', () => missing.join(', '))));
+            }
+            const items = p.items.filter((item) => item.data);
+            if (!items.length || p.across && !p.across.data) {
+                return;
+            }
+            const across = p.across ? cut(numbers(p.across)) : null;
+            const signals = items.map((item, n) => Object.assign(toSignal(item.name, numbers(item), n, across),
+                {key: `${number}:${item.name}`}));
+            const found = items.map((item) => Plots.unitOf(item.name));
+            (p.across ? [p.across] : []).concat(items)
+                .forEach((item) => addColumn(item.name, numbers(item), Plots.unitOf(item.name)));
+            const axis = Object.assign({}, x, across ? {name: p.vs, unit: Plots.unitOf(p.vs), log: false} : {});
+            axis.name = p.xlabel || axis.name;
+            const limit = (values) => {
+                const [a, b] = (values || []).map(Schematic.spiceNumber);
+                return a < b ? [a, b] : null;
+            };
+            const [horizontal, vertical] = [limit(p.xlimit), limit(p.ylimit)];
+            axis.limit = horizontal && axis.log ? horizontal.map((v) => Math.max(v, xs[0])) : horizontal;
+            axis.ylimit = vertical;
+            const title = p.title || p.ylabel || items.map((item) => item.name).join(', ');
+            Chart.draw(ChartJs, out, {
+                title: title.length > 70 ? `${title.slice(0, 69)}\u2026` : title,
+                unit: found.every((u) => u === found[0]) ? found[0] : '',
+                x: axis,
+                across: Boolean(across),
+                signals,
+            }, hidden);
+        });
+        await pointsButton(out, columns, view, texts);
+    };
+
+    // The results of .meas lines, which ngspice prints as "name = value at= value".
+    const showMeasurements = async(out, info, texts) => {
+        const start = info.search(/^\s*Measurements for/m);
+        const found = start < 0 ? [] : info.slice(start).split('\n')
+            .map((line) => /^(\w[\w.#]*)\s+=\s+([+-]?[\d.]+(?:e[+-]?\d+)?)(.*)$/i.exec(line.trim())).filter((m) => m);
+        if (!found.length) {
+            return;
+        }
+        const rows = found.map((m) => ({
+            name: m[1],
+            value: Number(m[2]),
+            unit: '',
+            details: m[3].trim().replace(/[=]\s*/g, ' = ').replace(/[+-]?\d[\d.]*(?:e[+-]?\d+)?/gi, (v) => withUnit(Number(v), '')),
+        }));
+        await showSummary(out, texts.measurements, rows, texts);
+    };
+
+    // The noise over the whole range of frequencies.
+    const showTotals = async(out, totals, data, texts) => {
+        const input = data.some((d) => d.type === 'current-density') ? 'A' : 'V';
+        const rows = (totals || []).map((value, i) => (
+            {name: i ? texts.inputnoise : texts.outputnoise, value, unit: i ? input : 'V', details: ''}));
+        if (rows.length) {
+            await showSummary(out, texts.totalnoise, rows, texts);
+        }
+    };
+
+    // Runs a netlist. Some analyses have results that ngspice gives only when they are asked for by name.
+    const simulateAll = async(netlist, wanted) => {
+        const values = (answer, i) => (answer.result.data.find((d) => new RegExp(`ngplot${i}\\b`).test(d.name)) || {}).values;
+        const totals = Special.totals(netlist);
+        let answer = await simulate(netlist, wanted.concat(totals));
+        if (!answer.result || !answer.result.numPoints) {
+            return answer;
+        }
+        const found = totals.map((name, i) => values(answer, wanted.length + i)).filter((v) => v).map((v) => v[0]);
+        if (Special.kindOf(netlist) === 'disto') {
+            const harmonics = Special.harmonics(netlist, answer.result.data);
+            const signals = [].concat(...harmonics.map((h) => h.signals));
+            const second = await simulate(netlist, wanted.concat(signals.map((s) => s.expression)));
+            if (second.result && second.result.numPoints) {
+                answer = second;
+                signals.forEach((s, i) => Object.assign(s, {full: s.expression, values: values(answer, wanted.length + i)}));
+                harmonics.forEach((h) => {
+                    // The nodes of a supply have no distortion.
+                    h.signals = h.signals.filter((s) => s.values && s.values.some((v) => single(v)));
+                });
+                answer.result.harmonics = harmonics;
+            }
+        }
+        answer.result.totals = found;
+        return answer;
+    };
+
+    // The Run button. source() gives the netlist, or throws an Error with a text for the student.
+    const runner = (out, texts, source) => {
+        // What the person chose to see, kept between runs.
+        const view = {hidden: new Set(), points: false, log: false};
+        const run = el('button', 'btn btn-primary btn-sm me-2 mr-2', texts.run);
+        run.type = 'button';
+        out.setAttribute('aria-live', 'polite');
+        run.addEventListener('click', async() => {
+            run.disabled = true;
+            clear(out);
+            out.append(el('p', 'text-muted', texts.running));
+            try {
+                const {netlist, plots, wrong} = Plots.read(Logic.complete(source().trim() + '\n'));
+                if (wrong.length) {
+                    throw new Error(wrong.map((line) => texts.badplot.replace('%', () => line)).join('\n'));
+                }
+                const answer = await simulateAll(netlist, [].concat(...plots.map((p) => p.expressions.concat(p.vs || []))));
+                clear(out);
+                const messages = answer.messages.filter((m) => !/ngplot\d/.test(m));
+                if (messages.length) {
+                    out.append(el('pre', 'alert alert-warning', messages.join('\n')));
+                }
+                if (answer.result && answer.result.numPoints) {
+                    await showMeasurements(out, answer.info || '', texts);
+                    await show(out, answer.result, netlist, view, texts, plots);
+                } else {
+                    out.append(el('p', 'alert alert-danger', texts.nodata));
+                }
+                if (answer.info) {
+                    Log.draw(out, Log.tidy(answer.info, answer.version), view, texts);
+                }
+            } catch (reason) {
+                const text = reason === 'timeout' ? texts.timeout : reason.message || String(reason);
+                const box = el('p', 'alert alert-danger', text);
+                box.style.whiteSpace = 'pre-line';
+                clear(out);
+                out.append(box);
+            }
+            run.disabled = false;
+        });
+        return run;
+    };
+
+    const resetButton = (texts, action) => {
+        const reset = el('button', 'btn btn-secondary btn-sm', texts.reset);
+        reset.type = 'button';
+        reset.addEventListener('click', action);
+        return reset;
+    };
+
+    // Copies a text and says so on the button for a moment.
+    const copyButton = (title, texts, source) => {
+        const copy = el('button', 'btn btn-secondary btn-sm ms-2 ml-2', title);
+        copy.type = 'button';
+        copy.addEventListener('click', async() => {
+            const done = await Editor.copyText(source(), copy.parentNode);
+            copy.textContent = done ? texts.copied : texts.copyfailed;
+            setTimeout(() => {
+                copy.textContent = title;
+            }, 1800);
+        });
+        return copy;
+    };
+
+    // Shows a box on the whole screen. Where the browser does not allow that (iPhone, some frames) it fills the window.
+    const fullScreenButton = (box, board, texts) => {
+        const button = el('button', 'btn btn-secondary btn-sm', texts.fullscreen);
+        button.type = 'button';
+        let fills = false;
+        const update = () => {
+            const on = fills || document.fullscreenElement === box;
+            button.textContent = on ? texts.exitfullscreen : texts.fullscreen;
+            Object.assign(box.style, {background: on ? '#fff' : '', overflow: on ? 'auto' : '', margin: on ? '0' : ''});
+            Object.assign(box.style, fills ? {position: 'fixed', inset: '0', zIndex: 10000} :
+                {position: '', inset: '', zIndex: ''});
+            document.body.style.overflow = fills ? 'hidden' : '';
+            // Leaves room for the parts above and the fields below.
+            Object.assign(board.style, {height: on ? 'calc(100vh - 400px)' : '', minHeight: on ? '280px' : ''});
+        };
+        button.addEventListener('click', async() => {
+            if (document.fullscreenElement === box) {
+                await document.exitFullscreen();
+            } else if (fills) {
+                fills = false;
+            } else {
+                try {
+                    await box.requestFullscreen();
+                } catch (e) {
+                    fills = true;
+                }
+            }
+            update();
+        });
+        document.addEventListener('fullscreenchange', update);
+        return button;
+    };
+
+    const build = (pre, texts) => {
+        const original = pre.innerText.replace(/\u00a0/g, ' ').trim();
+        const box = el('div', 'filter-ngspice border rounded p-2 mb-3');
+        const area = el('textarea', 'form-control');
+        area.rows = original.split('\n').length + 1;
+        area.spellcheck = false;
+        area.setAttribute('aria-label', texts.netlist);
+        area.value = original;
+        const code = Highlight.attach(area);
+        const out = el('div', 'mt-2');
+        box.append(code.root, runner(out, texts, () => area.value), resetButton(texts, () => {
+            area.value = original;
+            code.update();
+            clear(out);
+        }), copyButton(texts.copynetlist, texts, () => area.value), out);
+        pre.replaceWith(box);
+    };
+
+    // The student's own copy of a drawing, in this browser only.
+    const store = (index, original) => {
+        let hash = 0;
+        for (let i = 0; i < original.length; i++) {
+            hash = (hash * 31 + original.charCodeAt(i)) | 0; // eslint-disable-line no-bitwise
+        }
+        const user = window.M && window.M.cfg && window.M.cfg.userId || 0;
+        const key = `filter_ngspice:${user}:${location.pathname}${location.search}:${index}:${hash}`;
+        return {
+            read: () => {
+                try {
+                    return localStorage.getItem(key) || '';
+                } catch (e) {
+                    return '';
+                }
+            },
+            write: (text) => {
+                try {
+                    if (text === Schematic.serialize(Schematic.parse(original))) {
+                        localStorage.removeItem(key);
+                    } else {
+                        localStorage.setItem(key, text);
+                    }
+                } catch (e) {
+                    // Private windows can refuse storage: the drawing then lasts as long as the page.
+                }
+            },
+        };
+    };
+
+    /**
+     * Puts a drawing board in place of an element.
+     *
+     * @param {Element} element The element to replace
+     * @param {Object} texts Language strings
+     * @param {Object} options {original, saved, onChange, readonly, lock, allowed, norun, fixed, code: the class for the code
+     *     for a page, which can be copied only then,
+     *     share: copy and paste also between pages}
+     */
+    const mount = (element, texts, options) => {
+        const box = el('div', 'filter-ngspice filter-ngspice-draw border rounded p-2 mb-3');
+        const out = el('div', 'mt-2');
+        const editor = Editor.create(options.original, options.saved, texts, (text, first) => {
+            if (!first && options.onChange) {
+                options.onChange(text);
+            }
+        }, options);
+        box.append(editor.root);
+        if (!options.norun) {
+            box.append(runner(out, texts, () => {
+                const {netlist, problems} = Schematic.netlist(editor.circuit(), true);
+                const wrong = problems.map(([key, name]) => texts[key].replace('%', name)).concat(editor.commandProblems());
+                if (wrong.length) {
+                    throw new Error(wrong.join('\n'));
+                }
+                return netlist;
+            }));
+        }
+        if (!options.readonly) {
+            box.append(resetButton(texts, () => {
+                editor.reset();
+                clear(out);
+            }));
+        }
+        if (!options.readonly) {
+            box.append(copyButton(texts.copynetlist, texts, () => Schematic.netlist(editor.circuit(), true).netlist));
+        }
+        if (options.code) {
+            box.append(copyButton(texts.copypagecode, texts, () =>
+                `<pre class="${options.code}">${editor.text().replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>`));
+        }
+        const full = fullScreenButton(box, editor.board, texts);
+        if (options.readonly) {
+            full.classList.add('mt-2');
+            box.append(full);
+        } else {
+            editor.palette.append(full);
+        }
+        box.append(out);
+        element.replaceWith(box);
+    };
+
+    let loading = null;
+    const loadTexts = () => {
+        loading = loading || Str.get_strings(STRINGS.map((key) => ({key, component: 'filter_ngspice'})).concat(
+            {key: 'decsep', component: 'langconfig'}, {key: 'listsep', component: 'langconfig'})).then((values) => {
+            Numbers.setDecimal(values[STRINGS.length]);
+            const texts = {decsep: values[STRINGS.length], listsep: values[STRINGS.length + 1]};
+            STRINGS.forEach((key, i) => {
+                texts[key] = values[i];
+            });
+            return texts;
+        });
+        return loading;
+    };
+
+    return {
+        init: async(url) => {
+            workerUrl = url;
+            const texts = await loadTexts();
+            const board = (pre, key, options) => {
+                const original = pre.innerText.replace(/\u00a0/g, ' ').trim();
+                const own = store(key, original);
+                mount(pre, texts, Object.assign({original, saved: own.read(), onChange: own.write, page: true}, options));
+            };
+            document.querySelectorAll('pre.ngspice-draw').forEach((pre, i) => board(pre, i,
+                {code: pre.dataset.ngspiceCode ? 'ngspice-draw' : '', share: true}));
+            // The server marks the boards by what this person can do: see text_filter.php.
+            document.querySelectorAll('pre.ngspice-sim').forEach((pre, i) => (pre.dataset.ngspiceEdit ?
+                board(pre, `sim${i}`, {code: pre.dataset.ngspiceCode ? 'ngspice-sim' : '', share: true}) :
+                board(pre, `values${i}`, {fixed: true})));
+            document.querySelectorAll('pre.ngspice-netlist').forEach((pre) => build(pre, texts));
+        },
+        // For other plugins, such as qtype_ngspice.
+        mount: async(element, url, options) => {
+            workerUrl = url;
+            mount(element, await loadTexts(), options);
+        },
+    };
+});
+
+})(defineAs("filter_ngspice/viewer"));
+window.filterNgspice = {init: () => load("filter_ngspice/viewer").init(base + "worker.js")};
+})();
