@@ -56,6 +56,10 @@ node scripts/shared/generate-emojis.js
 node scripts/shared/download-katex.js
 ```
 
+```bash
+node scripts/shared/get-ngspice.mjs --samples docs/ngspice
+```
+
 # Template LABs (IIOT)
 
 - Empty
@@ -65,26 +69,25 @@ node scripts/shared/download-katex.js
 ```
 
 - PIO init
-  
+
 ```bash
 ./scripts/shared/iiot/create-lab-pio-template.sh
 ```
 
 - Inicializa repo pro grupo
-  
+
 ```bash
 ./scripts/shared/iiot/create-lab-from-template.sh
 ```
 
-
 - Inicializa template do projeto
-  
+
 ```bash
 ./scripts/shared/iiot/create-pjt-pio-template.sh
 ```
 
 - Inicializa template do projeto
-  
+
 ```bash
 ./scripts/shared/iiot/create-pjt-from-template.sh
 ```
@@ -98,13 +101,13 @@ node scripts/shared/download-katex.js
 ```
 
 - PIO init
-  
+
 ```bash
 ./scripts/shared/mic/create-lab-pio-template.sh
 ```
 
 - Inicializa repo pro grupo
-  
+
 ```bash
 ./scripts/shared/mic/create-lab-from-template.sh
 ```
@@ -132,7 +135,6 @@ Primeiro, descubra o commit base, ou seja, o último commit do template antes da
 TMPDIR=$(mktemp -d) && gh repo clone ELT73A-S22-2026-2/lab07-template "$TMPDIR" && git -C "$TMPDIR" log --oneline
 ```
 
-
 ```bash
 (TMPDIR=$(mktemp -d) && trap 'rm -rf "$TMPDIR"' EXIT && gh repo clone ELT73A-S22-2026-2/lab05-template "$TMPDIR" && git -C "$TMPDIR" log --oneline)
 ```
@@ -156,6 +158,7 @@ Depois rode o script com esse commit:
 Se nenhum grupo mexeu nos repositórios ainda, a opção mais simples é apagar os repositórios dos grupos (`gh repo delete`) e rodar de novo o `create-lab-from-template.sh`.
 
 ## Componentes utilizados
+
 O que ele mostra:
 
 - Usados nas páginas: quantas páginas usam cada componente, com a marca [global] nos que vêm do MDXComponents.
