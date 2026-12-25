@@ -75,7 +75,7 @@ const navbarItems: NavbarItem[] = [
   },
   // { to: "/blog", label: "Blog", position: "left" },
   {
-    to: "/pdf/CT2026.pdf",
+    to: "/pdf/CT2027.pdf",
     label: "Calendário",
     position: "right",
     target: "_blank",
