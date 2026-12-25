@@ -1,7 +1,7 @@
 // Made by scripts/get-ngspice.mjs from https://github.com/AdrianoRuseler/moodle-filter_ngspice (GPL 3 or later). Do not edit.
 (() => {
 const base = new URL(".", document.currentScript.src).href;
-const STRINGS = {"en":{"acamplitude":"AC amplitude","amplitude":"Amplitude","analysis":"Analysis","axisfrequency":"frequency","axistime":"time","badmodel":"The model values of % must look like IS=1e-14 N=1.","badname":"The name \"%\" cannot be used, or is used twice.","badplot":"This plot command cannot be read: \"%\". Example: plot v(in)-v(out) i(v1)","badvalue":"% needs a value, for example 1k, 10u or 100n.","board":"Circuit drawing board","chip":"Model","commandanalysis":"Extra SPICE lines: choose the analysis in the fields above instead of writing \"%\".","commanddot":"Extra SPICE lines: only plot and commands that begin with a dot can be used here, not \"%\".","commandforbidden":"Extra SPICE lines: \"%\" cannot be used.","commands":"Extra SPICE lines (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Only for the simulation here. These lines are not used for the grade.","copied":"Copied","copy":"Copy","copyfailed":"Could not copy","copynetlist":"Copy SPICE netlist","copypagecode":"Copy code for a Moodle page","current":"Current","cut":"Cut","delete":"Delete","details":"Details","downloadcsv":"Download CSV","downloadlog":"Download log","edit":"Edit","exitfullscreen":"Exit full screen","filtername":"ngspice circuits","frequency":"Frequency (Hz)","from":"From","fromfrequency":"From (Hz)","fullscreen":"Full screen","gain":"Current gain (BF)","gate":"Gate","givenpart":"% is part of the task: you can move it, but not change or delete it.","gridhint":"To copy to a spreadsheet, drag over cells or click a heading, then press Ctrl+C. The arrows in a heading sort the table.","hidelog":"Hide log","hidepoints":"Hide data points","high":"High level","hint":"Drag from a pin to draw a wire. Select a part to change it; to select several, drag over them or use Shift+click. Keys: R rotate, M mirror, Delete, W wire, Esc, Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+A select all, Ctrl+Z undo. Ctrl+mouse wheel zooms.","hintempty":"Pick a part above, then click the board to place it. Drag from pin to pin to wire. Every circuit needs a ground.","hintplace":"Click the board to place the part. Esc cancels.","hintsim":"Click a part to change its values, then run the simulation. The circuit itself cannot be changed. Ctrl+mouse wheel zooms.","hintwire":"Release or click on a pin or wire to connect. Click an empty spot for a corner. Esc cancels.","imaginarypart":"Imaginary part","inputnoise":"Noise referred to the input","inputresistance":"Input resistance","kindac":"AC (for a frequency sweep)","kindacsweep":"Frequency sweep (AC)","kindcustom":"SPICE text","kinddc":"Constant (DC)","kinddcsweep":"DC sweep","kindop":"Operating point (DC)","kindpulse":"Square wave","kindsine":"Sine","kindtran":"Over time (transient)","level":"DC level","low":"Low level","measurements":"Measurements","mirror":"Mirror","model":"Model values","modelexample":"Example: %","moveview":"Move view","netlist":"SPICE netlist","noacsource":"A frequency sweep needs a source of the shape \"AC\". Select your source and change its shape.","nodata":"The simulation gave no result. Check the netlist and its analysis line (.op, .dc, .ac or .tran).","nodename":"Node name","nodistortion":"There is no distortion to show. The input source needs DISTOF1 and an amplitude, and the circuit a part such as a diode or a transistor.","noground":"The circuit has no ground. Add the ground symbol and connect it.","noparts":"The board is empty. Pick a part above and place it.","nopoles":"This circuit has no poles or zeros that ngspice can find.","nosweepsource":"The DC sweep needs a source in the circuit. Choose one in the analysis settings.","nothingtopaste":"There is no circuit to paste. Select parts and copy them first.","offset":"Offset","ontime":"Time high (s)","openpin":"% has a pin that is not connected.","outputnoise":"Noise at the output","outputresistance":"Output resistance","partam":"Ammeter","partc":"Capacitor","partd":"Diode","partgnd":"Ground","parti":"Current source","partic":"Digital chip (74HC, 74LS)","partl":"Inductor","partlabel":"Node name","partled":"LED","partname":"Name","partnmos":"NMOS transistor","partnpn":"NPN transistor","partopamp":"Op-amp","partpmos":"PMOS transistor","partpnp":"PNP transistor","partr":"Resistor","parts":"Parts","partv":"Voltage source","partzener":"Zener diode","paste":"Paste","pasteskipped":"% parts were not pasted, because this task does not allow them.","period":"Period (s)","pins":"Pins","plotfailed":"Not plotted: %. Check the names of the nodes and sources.","pluginname":"ngspice circuits","privacy:metadata":"The ngspice filter stores no personal data on the server. Circuits run in the browser, and a copy of a student's own drawing is kept in that browser.","realpart":"Real part","redo":"Redo","reset":"Reset","rotate":"Rotate","run":"Run simulation","running":"Running...","secondharmonic":"Second harmonic","select":"Select","selectedcount":"% items selected","sensitivity":"Sensitivity","shape":"Shape","showlog":"Show log","showpoints":"Show data points","signal":"Signal","source":"Source","sparameters":"S-parameters","spicetext":"SPICE text","startempty":"Start with empty capacitors","step":"Step","stoptime":"Stop time (s)","supply":"Output limit (V)","thirdharmonic":"Third harmonic","timeout":"The simulation took too long and was stopped.","to":"To","tofrequency":"To (Hz)","totalnoise":"Total noise (RMS)","undo":"Undo","unit":"Unit","value":"Value","voltage":"Voltage","wire":"Wire","zenervoltage":"Zener voltage (V)","zoom":"Zoom","zoomfit":"Fit circuit","zoomin":"Zoom in","zoomout":"Zoom out","zoomwhole":"Show the whole board","decsep":".","listsep":","},"pt":{"acamplitude":"Amplitude CA","amplitude":"Amplitude","analysis":"Análise","axisfrequency":"frequência","axistime":"tempo","badmodel":"Os valores do modelo de % devem ter a forma IS=1e-14 N=1.","badname":"O nome \"%\" não pode ser usado ou está repetido.","badplot":"Não foi possível ler este comando de gráfico: \"%\". Exemplo: plot v(in)-v(out) i(v1)","badvalue":"% precisa de um valor, por exemplo 1k, 10u ou 100n.","board":"Área de desenho do circuito","chip":"Modelo","commandanalysis":"Linhas SPICE extras: escolha a análise nos campos acima em vez de escrever \"%\".","commanddot":"Linhas SPICE extras: aqui só podem ser usados plot e comandos que começam com ponto, e não \"%\".","commandforbidden":"Linhas SPICE extras: \"%\" não pode ser usado.","commands":"Linhas SPICE extras (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Apenas para a simulação aqui. Estas linhas não são usadas na nota.","copied":"Copiado","copy":"Copiar","copyfailed":"Não foi possível copiar","copynetlist":"Copiar netlist SPICE","copypagecode":"Copiar código para uma página do Moodle","current":"Corrente","cut":"Recortar","delete":"Excluir","details":"Detalhes","downloadcsv":"Baixar CSV","downloadlog":"Baixar o log","edit":"Editar","exitfullscreen":"Sair da tela cheia","filtername":"Circuitos ngspice","frequency":"Frequência (Hz)","from":"De","fromfrequency":"De (Hz)","fullscreen":"Tela cheia","gain":"Ganho de corrente (BF)","gate":"Porta","givenpart":"% faz parte da tarefa: você pode mover, mas não alterar nem excluir.","gridhint":"Para copiar para uma planilha, arraste sobre as células ou clique em um título e pressione Ctrl+C. As setas no título ordenam a tabela.","hidelog":"Ocultar o log","hidepoints":"Ocultar os pontos de dados","high":"Nível alto","hint":"Arraste a partir de um terminal para desenhar um fio. Selecione um componente para alterá-lo; para selecionar vários, arraste sobre eles ou use Shift+clique. Teclas: R girar, M espelhar, Delete excluir, W fio, Esc cancelar, Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+A selecionar tudo, Ctrl+Z desfazer. Ctrl+roda do mouse altera o zoom.","hintempty":"Escolha um componente acima e clique na área de desenho para posicioná-lo. Arraste de um terminal a outro para ligar com um fio. Todo circuito precisa de um terra.","hintplace":"Clique na área de desenho para posicionar o componente. Esc cancela.","hintsim":"Clique em um componente para alterar seus valores e execute a simulação. O circuito em si não pode ser alterado. Ctrl+roda do mouse altera o zoom.","hintwire":"Solte ou clique em um terminal ou fio para conectar. Clique em um ponto vazio para fazer um canto. Esc cancela.","imaginarypart":"Parte imaginária","inputnoise":"Ruído referido à entrada","inputresistance":"Resistência de entrada","kindac":"CA (para varredura de frequência)","kindacsweep":"Varredura de frequência (CA)","kindcustom":"Texto SPICE","kinddc":"Constante (CC)","kinddcsweep":"Varredura CC","kindop":"Ponto de operação (CC)","kindpulse":"Onda quadrada","kindsine":"Senoidal","kindtran":"No tempo (transitório)","level":"Nível CC","low":"Nível baixo","measurements":"Medições","mirror":"Espelhar","model":"Valores do modelo","modelexample":"Exemplo: %","moveview":"Mover vista","netlist":"Netlist SPICE","noacsource":"A varredura de frequência precisa de uma fonte com a forma \"CA\". Selecione a fonte e mude a forma.","nodata":"A simulação não gerou resultado. Confira a netlist e a linha de análise (.op, .dc, .ac ou .tran).","nodename":"Nome do nó","nodistortion":"Não há distorção para mostrar. A fonte de entrada precisa de DISTOF1 com uma amplitude, e o circuito, de um componente como um diodo ou transistor.","noground":"O circuito não tem terra. Adicione o símbolo de terra e conecte-o.","noparts":"A área de desenho está vazia. Escolha um componente acima e posicione-o.","nopoles":"O ngspice não encontrou polos nem zeros neste circuito.","nosweepsource":"A varredura CC precisa de uma fonte do circuito. Escolha uma nas configurações da análise.","nothingtopaste":"Não há circuito para colar. Selecione componentes e copie-os primeiro.","offset":"Deslocamento (offset)","ontime":"Tempo em nível alto (s)","openpin":"% tem um terminal não conectado.","outputnoise":"Ruído na saída","outputresistance":"Resistência de saída","partam":"Amperímetro","partc":"Capacitor","partd":"Diodo","partgnd":"Terra","parti":"Fonte de corrente","partic":"Chip digital (74HC, 74LS)","partl":"Indutor","partlabel":"Nome do nó","partled":"LED","partname":"Nome","partnmos":"Transistor NMOS","partnpn":"Transistor NPN","partopamp":"Amplificador operacional","partpmos":"Transistor PMOS","partpnp":"Transistor PNP","partr":"Resistor","parts":"Componentes","partv":"Fonte de tensão","partzener":"Diodo Zener","paste":"Colar","pasteskipped":"% componentes não foram colados, porque esta tarefa não os permite.","period":"Período (s)","pins":"Pinos","plotfailed":"Gráfico não gerado: %. Confira os nomes dos nós e das fontes.","pluginname":"Circuitos ngspice","privacy:metadata":"O filtro ngspice não armazena dados pessoais no servidor. Os circuitos são simulados no navegador, e uma cópia do desenho do estudante fica guardada nesse navegador.","realpart":"Parte real","redo":"Refazer","reset":"Restaurar","rotate":"Girar","run":"Executar simulação","running":"Simulando...","secondharmonic":"Segundo harmônico","select":"Selecionar","selectedcount":"% itens selecionados","sensitivity":"Sensibilidade","shape":"Forma","showlog":"Mostrar o log","showpoints":"Mostrar os pontos de dados","signal":"Sinal","source":"Fonte","sparameters":"Parâmetros S","spicetext":"Texto SPICE","startempty":"Iniciar com capacitores descarregados","step":"Passo","stoptime":"Tempo final (s)","supply":"Limite da saída (V)","thirdharmonic":"Terceiro harmônico","timeout":"A simulação demorou demais e foi interrompida.","to":"Até","tofrequency":"Até (Hz)","totalnoise":"Ruído total (RMS)","undo":"Desfazer","unit":"Unidade","value":"Valor","voltage":"Tensão","wire":"Fio","zenervoltage":"Tensão Zener (V)","zoom":"Zoom","zoomfit":"Ajustar ao circuito","zoomin":"Ampliar","zoomout":"Reduzir","zoomwhole":"Mostrar a área de desenho inteira","decsep":",","listsep":";"}};
+const STRINGS = {"en":{"acamplitude":"AC amplitude","amplitude":"Amplitude","analysis":"Analysis","axisfrequency":"frequency","axistime":"time","badmodel":"The model values of % must look like IS=1e-14 N=1.","badname":"The name \"%\" cannot be used, or is used twice.","badplot":"This plot command cannot be read: \"%\". Example: plot v(in)-v(out) i(v1)","badvalue":"% needs a value, for example 1k, 10u or 100n.","block":"Block","blockaswitch":"analog switch","blockcapacitoric":"capacitor with a starting voltage","blockclimit":"limiter with controlled limits","blockcmeter":"capacitance meter","blockcore":"magnetic core","blockcpline":"coupled lines","blockcpmlin":"coupled microstrip lines","blockd_and":"AND gate","blockd_buffer":"buffer","blockd_dff":"D flip-flop","blockd_dlatch":"D latch","blockd_dt":"differentiator","blockd_fdiv":"frequency divider","blockd_genlut":"truth table, two outputs","blockd_inverter":"inverter","blockd_jkff":"JK flip-flop","blockd_lut":"truth table, one output","blockd_nand":"NAND gate","blockd_nor":"NOR gate","blockd_open_c":"open collector","blockd_open_e":"open emitter","blockd_or":"OR gate","blockd_osc":"digital oscillator controlled by a voltage","blockd_pulldown":"pull-down resistor","blockd_pullup":"pull-up resistor","blockd_pwm":"pulse width controlled by a voltage","blockd_ram":"memory of 4 bits","blockd_srff":"SR flip-flop","blockd_srlatch":"SR latch","blockd_tff":"T flip-flop","blockd_to_real":"digital to real number","blockd_tristate":"tristate buffer","blockd_xnor":"XNOR gate","blockd_xor":"XOR gate","blockdelay":"delay","blockdivide":"quotient of two signals","blockgain":"gain","blockhyst":"step with hysteresis","blockilimit":"limiter of voltage and current","blockinductoric":"inductor with a starting current","blockint":"integrator","blocklcouple":"winding on a core","blocklimit":"limiter","blocklmeter":"inductance meter","blockmemristor":"memristor","blockmlin":"microstrip line","blockmsopen":"open end of a microstrip","blockmult":"product of two signals","blockmulti_input_pwl":"smallest input, then a curve","blockoneshot":"monostable","blockota":"transconductance amplifier","blockpotentiometer":"potentiometer","blockpswitch":"smooth switch","blockpwl":"curve from points","blockreal_delay":"clocked delay for real numbers","blockreal_gain":"gain for real numbers","blockreal_to_v":"real number to voltage","blocks_xfer":"transfer function in s","blocksanalog":"Analog","blocksdevices":"Devices","blocksdigital":"Digital","blockseegen":"current pulse of a particle","blocksidiode":"ideal diode","blocksine":"sine oscillator controlled by a voltage","blockslew":"limited slew rate","blockslines":"High-frequency lines","blocksquare":"square wave oscillator controlled by a voltage","blocksummer":"sum of two signals","blocktline":"transmission line","blocktriangle":"triangle oscillator controlled by a voltage","blockxfer":"transfer function from a table","blockzener":"Zener diode","board":"Circuit drawing board","chip":"Model","commandanalysis":"Extra SPICE lines: choose the analysis in the fields above instead of writing \"%\".","commanddot":"Extra SPICE lines: only plot and commands that begin with a dot can be used here, not \"%\".","commandforbidden":"Extra SPICE lines: \"%\" cannot be used.","commands":"Extra SPICE lines (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Only for the simulation here. These lines are not used for the grade.","copied":"Copied","copy":"Copy","copyfailed":"Could not copy","copynetlist":"Copy SPICE netlist","copypagecode":"Copy code for a Moodle page","current":"Current","cut":"Cut","delete":"Delete","details":"Details","downloadcsv":"Download CSV","downloadlog":"Download log","edit":"Edit","exitfullscreen":"Exit full screen","fewerparts":"Fewer parts","filtername":"ngspice circuits","formula":"Formula, such as V=2*v(in) or I=v(a)/1k","frequency":"Frequency (Hz)","from":"From","fromfrequency":"From (Hz)","fullscreen":"Full screen","gain":"Current gain (BF)","gainratio":"Gain","gate":"Gate","givenpart":"% is part of the task: you can move it, but not change or delete it.","gridhint":"To copy to a spreadsheet, drag over cells or click a heading, then press Ctrl+C. The arrows in a heading sort the table.","hidelog":"Hide log","hidepoints":"Hide data points","high":"High level","hint":"Drag from a pin to draw a wire. Select a part to change it; to select several, drag over them or use Shift+click. Keys: R rotate, M mirror, Delete, W wire, Esc, Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+A select all, Ctrl+Z undo. Ctrl+mouse wheel zooms.","hintempty":"Pick a part above, then click the board to place it. Drag from pin to pin to wire. Every circuit needs a ground.","hintplace":"Click the board to place the part. Esc cancels.","hintsim":"Click a part to change its values, then run the simulation. The circuit itself cannot be changed. Ctrl+mouse wheel zooms.","hintwire":"Release or click on a pin or wire to connect. Click an empty spot for a corner. Esc cancels.","imaginarypart":"Imaginary part","inputnoise":"Noise referred to the input","inputresistance":"Input resistance","kindac":"AC (for a frequency sweep)","kindacsweep":"Frequency sweep (AC)","kindcustom":"SPICE text","kinddc":"Constant (DC)","kinddcsweep":"DC sweep","kindop":"Operating point (DC)","kindpulse":"Square wave","kindsine":"Sine","kindtran":"Over time (transient)","level":"DC level","low":"Low level","measurements":"Measurements","mirror":"Mirror","model":"Model values","modelexample":"Example: %","modeltype":"Model","moreparts":"More parts","moveview":"Move view","netlist":"SPICE netlist","noacsource":"A frequency sweep needs a source of the shape \"AC\". Select your source and change its shape.","nodata":"The simulation gave no result. Check the netlist and its analysis line (.op, .dc, .ac or .tran).","nodename":"Node name","nodistortion":"There is no distortion to show. The input source needs DISTOF1 and an amplitude, and the circuit a part such as a diode or a transistor.","noground":"The circuit has no ground. Add the ground symbol and connect it.","noparts":"The board is empty. Pick a part above and place it.","nopoles":"This circuit has no poles or zeros that ngspice can find.","nosweepsource":"The DC sweep needs a source in the circuit. Choose one in the analysis settings.","nothingtopaste":"There is no circuit to paste. Select parts and copy them first.","offset":"Offset","ontime":"Time high (s)","openpin":"% has a pin that is not connected.","optionalpins":"These pins can stay open: %","outputnoise":"Noise at the output","outputresistance":"Output resistance","partam":"Ammeter","partb":"Source with a formula","partc":"Capacitor","partcpl":"Two coupled lines (CPL)","partcsw":"Current-controlled switch","partd":"Diode","parte":"Voltage source controlled by a voltage","partf":"Current source controlled by a current","partg":"Current source controlled by a voltage","partgnd":"Ground","parth":"Voltage source controlled by a current","parti":"Current source","partic":"Digital chip (74HC, 74LS)","partk":"Transformer (coupled inductors)","partl":"Inductor","partlabel":"Node name","partled":"LED","partltra":"Transmission line with losses (LTRA)","partname":"Name","partnjf":"N-channel JFET","partnmf":"N-channel MESFET","partnmos":"NMOS transistor","partnmos4":"NMOS transistor with substrate","partnpn":"NPN transistor","partnvdmos":"N-channel power MOSFET (VDMOS)","partopamp":"Op-amp","partpjf":"P-channel JFET","partpmf":"P-channel MESFET","partpmos":"PMOS transistor","partpmos4":"PMOS transistor with substrate","partpnp":"PNP transistor","partpvdmos":"P-channel power MOSFET (VDMOS)","partr":"Resistor","parts":"Parts","partsw":"Voltage-controlled switch","partt":"Transmission line, lossless","parttxl":"Transmission line with losses (TXL)","parturc":"Distributed RC line (URC)","partv":"Voltage source","partxs":"XSPICE block","partzener":"Zener diode","paste":"Paste","pasteskipped":"% parts were not pasted, because this task does not allow them.","period":"Period (s)","pins":"Pins","plotfailed":"Not plotted: %. Check the names of the nodes and sources.","pluginname":"ngspice circuits","privacy:metadata":"The ngspice filter stores no personal data on the server. Circuits run in the browser, and a copy of a student's own drawing is kept in that browser.","realpart":"Real part","redo":"Redo","reset":"Reset","rotate":"Rotate","run":"Run simulation","running":"Running...","secondharmonic":"Second harmonic","select":"Select","selectedcount":"% items selected","sensitivity":"Sensitivity","shape":"Shape","showlog":"Show log","showpoints":"Show data points","signal":"Signal","source":"Source","sparameters":"S-parameters","spicetext":"SPICE text","startempty":"Start with empty capacitors","step":"Step","stoptime":"Stop time (s)","supply":"Output limit (V)","thirdharmonic":"Third harmonic","timeout":"The simulation took too long and was stopped.","to":"To","tofrequency":"To (Hz)","totalnoise":"Total noise (RMS)","transconductance":"Transconductance (S)","transresistance":"Transresistance (Ω)","undo":"Undo","unit":"Unit","value":"Value","voltage":"Voltage","wire":"Wire","zenervoltage":"Zener voltage (V)","zoom":"Zoom","zoomfit":"Fit circuit","zoomin":"Zoom in","zoomout":"Zoom out","zoomwhole":"Show the whole board","decsep":".","listsep":","},"pt":{"acamplitude":"Amplitude CA","amplitude":"Amplitude","analysis":"Análise","axisfrequency":"frequência","axistime":"tempo","badmodel":"Os valores do modelo de % devem ter a forma IS=1e-14 N=1.","badname":"O nome \"%\" não pode ser usado ou está repetido.","badplot":"Não foi possível ler este comando de gráfico: \"%\". Exemplo: plot v(in)-v(out) i(v1)","badvalue":"% precisa de um valor, por exemplo 1k, 10u ou 100n.","block":"Bloco","blockaswitch":"chave analógica","blockcapacitoric":"capacitor com tensão inicial","blockclimit":"limitador com limites controlados","blockcmeter":"medidor de capacitância","blockcore":"núcleo magnético","blockcpline":"linhas acopladas","blockcpmlin":"linhas de microfita acopladas","blockd_and":"porta E (AND)","blockd_buffer":"buffer","blockd_dff":"flip-flop D","blockd_dlatch":"latch D","blockd_dt":"diferenciador","blockd_fdiv":"divisor de frequência","blockd_genlut":"tabela-verdade, duas saídas","blockd_inverter":"inversor","blockd_jkff":"flip-flop JK","blockd_lut":"tabela-verdade, uma saída","blockd_nand":"porta NÃO-E (NAND)","blockd_nor":"porta NÃO-OU (NOR)","blockd_open_c":"coletor aberto","blockd_open_e":"emissor aberto","blockd_or":"porta OU (OR)","blockd_osc":"oscilador digital controlado por tensão","blockd_pulldown":"resistor de pull-down","blockd_pullup":"resistor de pull-up","blockd_pwm":"largura de pulso controlada por tensão","blockd_ram":"memória de 4 bits","blockd_srff":"flip-flop SR","blockd_srlatch":"latch SR","blockd_tff":"flip-flop T","blockd_to_real":"digital para número real","blockd_tristate":"buffer tristate","blockd_xnor":"porta NÃO-OU exclusivo (XNOR)","blockd_xor":"porta OU exclusivo (XOR)","blockdelay":"atraso","blockdivide":"quociente de dois sinais","blockgain":"ganho","blockhyst":"degrau com histerese","blockilimit":"limitador de tensão e corrente","blockinductoric":"indutor com corrente inicial","blockint":"integrador","blocklcouple":"enrolamento em um núcleo","blocklimit":"limitador","blocklmeter":"medidor de indutância","blockmemristor":"memristor","blockmlin":"linha de microfita","blockmsopen":"extremidade aberta de microfita","blockmult":"produto de dois sinais","blockmulti_input_pwl":"menor entrada, depois uma curva","blockoneshot":"monoestável","blockota":"amplificador de transcondutância","blockpotentiometer":"potenciômetro","blockpswitch":"chave suave","blockpwl":"curva por pontos","blockreal_delay":"atraso com clock para números reais","blockreal_gain":"ganho para números reais","blockreal_to_v":"número real para tensão","blocks_xfer":"função de transferência em s","blocksanalog":"Analógicos","blocksdevices":"Dispositivos","blocksdigital":"Digitais","blockseegen":"pulso de corrente de uma partícula","blocksidiode":"diodo ideal","blocksine":"oscilador senoidal controlado por tensão","blockslew":"taxa de variação limitada","blockslines":"Linhas de alta frequência","blocksquare":"oscilador de onda quadrada controlado por tensão","blocksummer":"soma de dois sinais","blocktline":"linha de transmissão","blocktriangle":"oscilador triangular controlado por tensão","blockxfer":"função de transferência por tabela","blockzener":"diodo Zener","board":"Área de desenho do circuito","chip":"Modelo","commandanalysis":"Linhas SPICE extras: escolha a análise nos campos acima em vez de escrever \"%\".","commanddot":"Linhas SPICE extras: aqui só podem ser usados plot e comandos que começam com ponto, e não \"%\".","commandforbidden":"Linhas SPICE extras: \"%\" não pode ser usado.","commands":"Linhas SPICE extras (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Apenas para a simulação aqui. Estas linhas não são usadas na nota.","copied":"Copiado","copy":"Copiar","copyfailed":"Não foi possível copiar","copynetlist":"Copiar netlist SPICE","copypagecode":"Copiar código para uma página do Moodle","current":"Corrente","cut":"Recortar","delete":"Excluir","details":"Detalhes","downloadcsv":"Baixar CSV","downloadlog":"Baixar o log","edit":"Editar","exitfullscreen":"Sair da tela cheia","fewerparts":"Menos componentes","filtername":"Circuitos ngspice","formula":"Fórmula, como V=2*v(in) ou I=v(a)/1k","frequency":"Frequência (Hz)","from":"De","fromfrequency":"De (Hz)","fullscreen":"Tela cheia","gain":"Ganho de corrente (BF)","gainratio":"Ganho","gate":"Porta","givenpart":"% faz parte da tarefa: você pode mover, mas não alterar nem excluir.","gridhint":"Para copiar para uma planilha, arraste sobre as células ou clique em um título e pressione Ctrl+C. As setas no título ordenam a tabela.","hidelog":"Ocultar o log","hidepoints":"Ocultar os pontos de dados","high":"Nível alto","hint":"Arraste a partir de um terminal para desenhar um fio. Selecione um componente para alterá-lo; para selecionar vários, arraste sobre eles ou use Shift+clique. Teclas: R girar, M espelhar, Delete excluir, W fio, Esc cancelar, Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+A selecionar tudo, Ctrl+Z desfazer. Ctrl+roda do mouse altera o zoom.","hintempty":"Escolha um componente acima e clique na área de desenho para posicioná-lo. Arraste de um terminal a outro para ligar com um fio. Todo circuito precisa de um terra.","hintplace":"Clique na área de desenho para posicionar o componente. Esc cancela.","hintsim":"Clique em um componente para alterar seus valores e execute a simulação. O circuito em si não pode ser alterado. Ctrl+roda do mouse altera o zoom.","hintwire":"Solte ou clique em um terminal ou fio para conectar. Clique em um ponto vazio para fazer um canto. Esc cancela.","imaginarypart":"Parte imaginária","inputnoise":"Ruído referido à entrada","inputresistance":"Resistência de entrada","kindac":"CA (para varredura de frequência)","kindacsweep":"Varredura de frequência (CA)","kindcustom":"Texto SPICE","kinddc":"Constante (CC)","kinddcsweep":"Varredura CC","kindop":"Ponto de operação (CC)","kindpulse":"Onda quadrada","kindsine":"Senoidal","kindtran":"No tempo (transitório)","level":"Nível CC","low":"Nível baixo","measurements":"Medições","mirror":"Espelhar","model":"Valores do modelo","modelexample":"Exemplo: %","modeltype":"Modelo","moreparts":"Mais componentes","moveview":"Mover vista","netlist":"Netlist SPICE","noacsource":"A varredura de frequência precisa de uma fonte com a forma \"CA\". Selecione a fonte e mude a forma.","nodata":"A simulação não gerou resultado. Confira a netlist e a linha de análise (.op, .dc, .ac ou .tran).","nodename":"Nome do nó","nodistortion":"Não há distorção para mostrar. A fonte de entrada precisa de DISTOF1 com uma amplitude, e o circuito, de um componente como um diodo ou transistor.","noground":"O circuito não tem terra. Adicione o símbolo de terra e conecte-o.","noparts":"A área de desenho está vazia. Escolha um componente acima e posicione-o.","nopoles":"O ngspice não encontrou polos nem zeros neste circuito.","nosweepsource":"A varredura CC precisa de uma fonte do circuito. Escolha uma nas configurações da análise.","nothingtopaste":"Não há circuito para colar. Selecione componentes e copie-os primeiro.","offset":"Deslocamento (offset)","ontime":"Tempo em nível alto (s)","openpin":"% tem um terminal não conectado.","optionalpins":"Estes pinos podem ficar abertos: %","outputnoise":"Ruído na saída","outputresistance":"Resistência de saída","partam":"Amperímetro","partb":"Fonte com fórmula","partc":"Capacitor","partcpl":"Duas linhas acopladas (CPL)","partcsw":"Chave controlada por corrente","partd":"Diodo","parte":"Fonte de tensão controlada por tensão","partf":"Fonte de corrente controlada por corrente","partg":"Fonte de corrente controlada por tensão","partgnd":"Terra","parth":"Fonte de tensão controlada por corrente","parti":"Fonte de corrente","partic":"Chip digital (74HC, 74LS)","partk":"Transformador (indutores acoplados)","partl":"Indutor","partlabel":"Nome do nó","partled":"LED","partltra":"Linha de transmissão com perdas (LTRA)","partname":"Nome","partnjf":"JFET canal N","partnmf":"MESFET canal N","partnmos":"Transistor NMOS","partnmos4":"Transistor NMOS com substrato","partnpn":"Transistor NPN","partnvdmos":"MOSFET de potência canal N (VDMOS)","partopamp":"Amplificador operacional","partpjf":"JFET canal P","partpmf":"MESFET canal P","partpmos":"Transistor PMOS","partpmos4":"Transistor PMOS com substrato","partpnp":"Transistor PNP","partpvdmos":"MOSFET de potência canal P (VDMOS)","partr":"Resistor","parts":"Componentes","partsw":"Chave controlada por tensão","partt":"Linha de transmissão sem perdas","parttxl":"Linha de transmissão com perdas (TXL)","parturc":"Linha RC distribuída (URC)","partv":"Fonte de tensão","partxs":"Bloco XSPICE","partzener":"Diodo Zener","paste":"Colar","pasteskipped":"% componentes não foram colados, porque esta tarefa não os permite.","period":"Período (s)","pins":"Pinos","plotfailed":"Gráfico não gerado: %. Confira os nomes dos nós e das fontes.","pluginname":"Circuitos ngspice","privacy:metadata":"O filtro ngspice não armazena dados pessoais no servidor. Os circuitos são simulados no navegador, e uma cópia do desenho do estudante fica guardada nesse navegador.","realpart":"Parte real","redo":"Refazer","reset":"Restaurar","rotate":"Girar","run":"Executar simulação","running":"Simulando...","secondharmonic":"Segundo harmônico","select":"Selecionar","selectedcount":"% itens selecionados","sensitivity":"Sensibilidade","shape":"Forma","showlog":"Mostrar o log","showpoints":"Mostrar os pontos de dados","signal":"Sinal","source":"Fonte","sparameters":"Parâmetros S","spicetext":"Texto SPICE","startempty":"Iniciar com capacitores descarregados","step":"Passo","stoptime":"Tempo final (s)","supply":"Limite da saída (V)","thirdharmonic":"Terceiro harmônico","timeout":"A simulação demorou demais e foi interrompida.","to":"Até","tofrequency":"Até (Hz)","totalnoise":"Ruído total (RMS)","transconductance":"Transcondutância (S)","transresistance":"Transresistência (Ω)","undo":"Desfazer","unit":"Unidade","value":"Valor","voltage":"Tensão","wire":"Fio","zenervoltage":"Tensão Zener (V)","zoom":"Zoom","zoomfit":"Ajustar ao circuito","zoomin":"Ampliar","zoomout":"Reduzir","zoomwhole":"Mostrar a área de desenho inteira","decsep":",","listsep":";"}};
 const made = {};
 const waiting = {};
 const defineAs = (name) => (needs, make) => { waiting[name] = {needs, make}; };
@@ -505,13 +505,338 @@ define(['filter_ngspice/csv'], function(Csv) {
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * The parts of the board that come from tables: transistors with several models, switches, controlled sources, lines, and the
+ * XSPICE blocks. No page code here: the grading service uses this file too.
+ *
+ * @module     filter_ngspice/devices
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define([], function() {
+    // Pins are in SPICE order. Boxes are the area to grab: left, top, right, bottom.
+    const FET = [[1, -2], [-2, 0], [1, 2]];
+    const OUT = [[1, -2], [1, 2]];
+    const CONTROL = [[-2, -1], [-2, 1]];
+    const FOUR = [-1.2, -1.5, 1.8, 1.5];
+    const LINE = [[-3, -1], [-3, 1], [3, -1], [3, 1]];
+    const LINEBOX = [-1.9, -1.5, 1.9, 1.5];
+    const DIAMOND = 'M20 -40V-16L34 0L20 16V40M20 16L6 0L20 -16';
+    const PLUSMINUS = 'M16 -6H24M20 -10V-2M16 6H24';
+    const ARROW = 'M20 9V-9M15 -3L20 -9L25 -3';
+    const VOLTAGE = 'M-40 -20H-24M-40 20H-24M-20 -20H-12M-16 -24V-16M-20 20H-12';
+    const CURRENT = 'M-40 -20H-14V20H-40';
+    const DOWN = 'M-14 6L-18 -3H-10Z';
+    const JFET = 'M-40 0H-6M-6 -14V14M-6 -10H20V-40M-6 10H20V40';
+    const MESFET = 'M-40 0H-6M-6 -14V14M-6 -14H-11V-10M-6 14H-1V10M-6 -8H20V-40M-6 8H20V40';
+    const MOS4 = 'M-40 0H-12M-12 -12V12M-6 -16V16M-6 -12H20V-40M-6 12H20V40M-6 0H40';
+    const POWER = 'M-40 0H-12M-12 -12V12M-6 -16V16M-6 -12H20V-40M-6 12H20V40M20 -28H34V28H20';
+    const LINES = 'M-60 -20H-36M36 -20H60M-60 20H-36M36 20H60M-36 -26H36V-14H-36ZM-36 14H36V26H-36Z';
+    const TYPES = {
+        NMOS4: {prefix: 'M', value: 'VTO=1 KP=2m', pins: FET.concat([[2, 0]]), box: [-1.3, -1.4, 1.4, 1.4], path: MOS4,
+            fill: 'M-4 0L6 -4V4Z'},
+        PMOS4: {prefix: 'M', value: 'VTO=-1 KP=2m', pins: FET.concat([[2, 0]]), box: [-1.3, -1.4, 1.4, 1.4], path: MOS4,
+            fill: 'M7 0L-3 -4V4Z'},
+        NVDMOS: {prefix: 'M', value: 'VTO=3 KP=5', pins: FET, box: [-1.3, -1.4, 2, 1.4], path: `${POWER}M28 -5H40`,
+            fill: 'M34 -5L28 6H40Z'},
+        PVDMOS: {prefix: 'M', value: 'VTO=-3 KP=5', pins: FET, box: [-1.3, -1.4, 2, 1.4], path: `${POWER}M28 6H40`,
+            fill: 'M34 6L28 -5H40Z'},
+        NJF: {prefix: 'J', value: 'VTO=-2 BETA=1m', pins: FET, box: [-1.3, -1.4, 1.4, 1.4], path: JFET, fill: 'M-7 0L-17 -4V4Z'},
+        PJF: {prefix: 'J', value: 'VTO=-2 BETA=1m', pins: FET, box: [-1.3, -1.4, 1.4, 1.4], path: JFET, fill: 'M-18 0L-8 -4V4Z'},
+        NMF: {prefix: 'Z', value: 'VTO=-2 BETA=2.5m', pins: FET, box: [-1.3, -1.4, 1.4, 1.4], path: MESFET,
+            fill: 'M-7 0L-17 -4V4Z'},
+        PMF: {prefix: 'Z', value: 'VTO=-2 BETA=2.5m', pins: FET, box: [-1.3, -1.4, 1.4, 1.4], path: MESFET,
+            fill: 'M-18 0L-8 -4V4Z'},
+        SW: {prefix: 'S', value: '', pins: OUT.concat(CONTROL), box: FOUR, path: `M20 -40V-14M20 40V14M20 14L8 -12${VOLTAGE}`},
+        CSW: {prefix: 'W', value: '', pins: OUT.concat(CONTROL), box: FOUR, path: `M20 -40V-14M20 40V14M20 14L8 -12${CURRENT}`,
+            fill: DOWN},
+        E: {prefix: 'E', value: '10', pins: OUT.concat(CONTROL), box: FOUR, path: DIAMOND + PLUSMINUS + VOLTAGE},
+        H: {prefix: 'H', value: '1k', pins: OUT.concat(CONTROL), box: FOUR, path: DIAMOND + PLUSMINUS + CURRENT, fill: DOWN},
+        // In SPICE a current flows through the source from the first node to the second. Here it leaves at the top.
+        G: {prefix: 'G', value: '1m', pins: [[1, 2], [1, -2]].concat(CONTROL), box: FOUR, path: DIAMOND + ARROW + VOLTAGE},
+        F: {prefix: 'F', value: '10', pins: [[1, 2], [1, -2]].concat(CONTROL), box: FOUR, path: DIAMOND + ARROW + CURRENT,
+            fill: DOWN},
+        B: {prefix: 'B', value: 'V=2*v(in)', pins: [[0, -2], [0, 2]], box: [-1, -1.4, 1, 1.4],
+            path: 'M0 -40V-18L16 0L0 18V40M0 18L-16 0L0 -18M-4 -7V7H1a3.5 3.5 0 0 0 0 -7H-4M1 0a3.5 3.5 0 0 0 0 -7H-4'},
+        K: {prefix: 'K', value: '', pins: [[-2, -2], [-2, 2], [2, -2], [2, 2]], box: [-1.2, -1.8, 1.2, 1.8],
+            path: 'M-40 -40H-14V-24a7 6 0 0 1 0 12a7 6 0 0 1 0 12a7 6 0 0 1 0 12a7 6 0 0 1 0 12V40H-40' +
+                'M40 -40H14V-24a7 6 0 0 0 0 12a7 6 0 0 0 0 12a7 6 0 0 0 0 12a7 6 0 0 0 0 12V40H40M-2.5 -26V26M2.5 -26V26',
+            fill: 'M-22 -28a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M17 -28a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0'},
+        T: {prefix: 'T', value: '', pins: LINE, box: LINEBOX, path: LINES},
+        LTRA: {prefix: 'O', value: '', pins: LINE, box: LINEBOX,
+            path: `${LINES}M-24 -20L-18 -24L-10 -16L-2 -24L6 -16L14 -24L20 -20`},
+        TXL: {prefix: 'Y', value: '', pins: LINE, box: LINEBOX, path: `${LINES}M-24 -20H-8L-4 -24L4 -16L8 -20H24`},
+        CPL: {prefix: 'P', value: '', pins: [[-3, -2], [-3, 0], [-3, 2], [3, -2], [3, 0], [3, 2]], box: [-1.9, -2.4, 1.9, 2.4],
+            path: 'M-60 -40H-36M36 -40H60M-60 0H-36M36 0H60M-60 40H-36M36 40H60M-36 -46H36V-34H-36ZM-36 -6H36V6H-36Z' +
+                'M-36 34H36V46H-36ZM0 -30V-10M-4 -26L0 -30L4 -26M-4 -14L0 -10L4 -14'},
+        URC: {prefix: 'U', value: '', pins: [[-2, 0], [2, 0], [0, 2]], box: [-1.4, -0.8, 1.4, 1.2],
+            path: 'M-40 0H-26M26 0H40M-26 -7H26V7H-26ZM-26 14H26M0 14V40'},
+        // One XSPICE block. The board draws the real one; this is for the button.
+        XS: {prefix: 'A', value: 'gain', pins: [[-3, 0], [3, 0]], box: [-2.2, -0.8, 2.2, 0.8],
+            path: 'M-40 0H-24M24 0H40M-24 -20H24V20H-24ZM-12 -8L0 8L12 -8M-12 8L0 -8L12 8'},
+    };
+
+    // Parts that are described only by NAME=VALUE pairs, with the values they start from.
+    const VALUES = {
+        SW: {VT: '2.5', VH: '0.1', RON: '1', ROFF: '1meg'},
+        CSW: {IT: '1m', IH: '0.1m', RON: '1', ROFF: '1meg'},
+        K: {L1: '10m', L2: '40m', K: '0.999'},
+        T: {Z0: '50', TD: '10n'},
+        LTRA: {R: '0.1', L: '250n', C: '100p', LEN: '10'},
+        TXL: {R: '0.1', L: '250n', G: '0', C: '100p', LENGTH: '10'},
+        CPL: {R: '0.1', L: '250n', LM: '50n', C: '100p', CM: '10p', LENGTH: '1'},
+        URC: {RPERL: '1k', CPERL: '100n', L: '1', N: '10'},
+    };
+
+    // The model values that a type starts from, and an example.
+    const FETS = 'W=10u L=1u';
+    const MODELS = {
+        NMOS4: {preset: 'VTO=1 KP=2m', example: 'VTO=1 KP=100u W=10u L=1u GAMMA=0.5 PHI=0.7'},
+        PMOS4: {preset: 'VTO=-1 KP=2m', example: 'VTO=-1 KP=40u W=20u L=1u GAMMA=0.5 PHI=0.7'},
+        NVDMOS: {preset: 'VTO=3 KP=5', example: 'VTO=3 KP=5 RD=20m RS=10m CGS=1n CGDMAX=1n CGDMIN=0.1n CJO=1n'},
+        PVDMOS: {preset: 'VTO=-3 KP=5', example: 'VTO=-3 KP=5 RD=20m RS=10m CGS=1n CGDMAX=1n CGDMIN=0.1n CJO=1n'},
+        NJF: {preset: 'VTO=-2 BETA=1m', example: 'VTO=-3 BETA=1.3m LAMBDA=2m IS=33f CGS=2p CGD=1.6p'},
+        PJF: {preset: 'VTO=-2 BETA=1m', example: 'VTO=-2 BETA=1m LAMBDA=10m CGS=3p CGD=3p'},
+        NMF: {preset: 'VTO=-2 BETA=2.5m', example: 'VTO=-1.3 BETA=30m ALPHA=2.5 LAMBDA=50m CGS=1p CGD=0.1p'},
+        PMF: {preset: 'VTO=-2 BETA=2.5m', example: 'VTO=-1.3 BETA=30m ALPHA=2.5 LAMBDA=50m CGS=1p CGD=0.1p'},
+    };
+
+    // The models that ngspice has for a kind of transistor: [LEVEL, name, values to start from, VERSION].
+    // The first is the one without a LEVEL. An n in front of a value turns its sign for a P type.
+    const MOS = [
+        [1, 'Shichman-Hodges'], [2, 'Grove-Frohman', `nVTO=1 KP=100u ${FETS}`], [3, 'semi-empirical', `nVTO=1 KP=100u ${FETS}`],
+        [6, 'Sakurai-Newton', `nVTO=1 ${FETS}`], [9, 'modified level 3', `nVTO=1 KP=100u ${FETS}`],
+        [4, 'BSIM1', `VFB=-0.8 PHI=0.7 K1=0.6 MUZ=600 TOX=0.02 VDD=5 ${FETS}`],
+        [5, 'BSIM2', `VFB=-0.8 PHI=0.7 K1=0.6 MU0=600 MUS0=650 TOX=0.02 VDD=5 VGG=5 VBB=5 ${FETS}`],
+        [8, 'BSIM3 3.3', FETS], [8, 'BSIM3 3.2', FETS, '3.2'], [8, 'BSIM3 3.1', FETS, '3.1'],
+        [14, 'BSIM4 4.8', FETS], [14, 'BSIM4 4.7', FETS, '4.7'], [14, 'BSIM4 4.6', FETS, '4.6'],
+        [14, 'BSIM4 4.5', FETS, '4.5'],
+        [10, 'BSIMSOI 4', FETS], [55, 'BSIMSOI FD', FETS], [56, 'BSIMSOI DD', FETS], [57, 'BSIMSOI PD', FETS],
+        [68, 'HiSIM2', FETS], [73, 'HiSIM_HV 2', 'W=20u L=2u'],
+        [73, 'HiSIM_HV 1', 'W=20u L=2u', '1.24'],
+    ];
+    // HICUM finds no solution as a PNP transistor.
+    const BJT = [[1, 'Gummel-Poon'], [4, 'VBIC'], [8, 'HICUM 2']];
+    const JFETS = [[1, 'Shichman-Hodges'], [2, 'Parker-Skellern', 'VTO=-2 BETA=1m']];
+    const MESFETS = [[1, 'Statz'], [2, 'MESA 1', 'W=20u L=1u'], [3, 'MESA 2', 'W=20u L=1u'], [4, 'MESA 3', 'W=20u L=1u']];
+    const LEVELS = {NMOS: MOS, PMOS: MOS, NMOS4: MOS, PMOS4: MOS, NPN: BJT, PNP: BJT.slice(0, 2),
+        NJF: JFETS, PJF: JFETS, NMF: MESFETS};
+
+    // The models of a type, as [{key, name, text}]. The text is what goes into the model values.
+    const levels = (type) => (LEVELS[type] || []).map(([level, name, start, version], i) => ({
+        key: `${level}${version ? ' ' + version : ''}`,
+        name: `LEVEL ${level} \u2013 ${name}`,
+        text: i ? [`LEVEL=${level}`, version ? `VERSION=${version}` : '', (start || '').replace(/\bn([A-Z]+)=/g,
+            type[0] === 'P' ? '$1=-' : '$1=')].filter((t) => t).join(' ') : '',
+    }));
+    const levelOf = (model) => Number(model.LEVEL || 1);
+    // The key of the model that these values choose, or an empty text for one that is not in the list.
+    const levelKey = (type, model) => {
+        const list = levels(type).map((l) => l.key);
+        const own = `${levelOf(model)} ${String(model.VERSION || '').split('.').slice(0, 2).join('.')}`.trim();
+        return [own, String(levelOf(model))].find((k) => list.includes(k)) || '';
+    };
+
+    const NUMBER = '[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?[a-z]*';
+    const ARRAY = `\\[\\s*${NUMBER}(?:\\s+${NUMBER})*\\s*\\]`;
+    const PAIR = new RegExp(`^\\s*([a-z]\\w*)\\s*=\\s*(${NUMBER}(?:\\.\\d+)?|true|false|${ARRAY})(?=\\s|$)`, 'i');
+
+    // Reads NAME=VALUE pairs. A value is a number, true, false, or [1 2 3]. Null when there is anything else. SPICE makes no
+    // difference between VT and vt, so the names get one form.
+    const readPairs = (text, upper) => {
+        const values = {};
+        let rest = String(text);
+        while (rest.trim()) {
+            const m = PAIR.exec(rest);
+            if (!m) {
+                return null;
+            }
+            values[upper ? m[1].toUpperCase() : m[1].toLowerCase()] = m[2]
+                .replace(/\s+/g, ' ').replace(/\[ | \]/g, (b) => b.trim());
+            rest = rest.slice(m[0].length);
+        }
+        return values;
+    };
+    const writePairs = (values) => Object.keys(values).map((k) => `${k}=${values[k]}`).join(' ');
+
+    // The XSPICE blocks. Pins with ? can stay open. In the line, {in} is the node of the pin "in".
+    const BLOCKS = {};
+    const add = (group, name, ins, outs, values, line, more) => {
+        const [i, o] = [ins, outs].map((t) => t.split(' ').filter((p) => p));
+        BLOCKS[name] = Object.assign({group, name, ins: i.map((p) => p.replace('?', '')), outs: o.map((p) => p.replace('?', '')),
+            optional: i.concat(o).filter((p) => p.includes('?')).map((p) => p.replace('?', '')), values: readPairs(values),
+            line: line || i.concat(o).map((p) => `{${p.replace('?', '')}}`).join(' ')}, more);
+    };
+    const analog = (...row) => add('analog', ...row);
+    analog('gain', 'in', 'out', 'gain=2 in_offset=0 out_offset=0');
+    analog('summer', 'a b', 'out', 'in_gain=[1 1] in_offset=[0 0] out_gain=1 out_offset=0', '[{a} {b}] {out}');
+    analog('mult', 'a b', 'out', 'in_gain=[1 1] in_offset=[0 0] out_gain=1 out_offset=0', '[{a} {b}] {out}');
+    analog('divide', 'num den', 'out', 'num_gain=1 den_gain=1 den_lower_limit=1n out_gain=1');
+    analog('int', 'in', 'out', 'gain=1k in_offset=0 out_lower_limit=-1e12 out_upper_limit=1e12 out_ic=0');
+    analog('d_dt', 'in', 'out', 'gain=1m out_offset=0 out_lower_limit=-1e12 out_upper_limit=1e12');
+    analog('s_xfer', 'in', 'out', 'gain=1 num_coeff=[1] den_coeff=[1m 1] int_ic=[0]');
+    analog('xfer', 'in', 'out', 'table=[1 0 0 1k -3 -45 10k -20 -84] db=true');
+    analog('limit', 'in', 'out', 'gain=1 in_offset=0 out_lower_limit=-1 out_upper_limit=1 limit_range=1m');
+    analog('climit', 'in upper lower', 'out', 'gain=1 in_offset=0 limit_range=1m');
+    analog('ilimit', 'in vp vn', 'out', 'gain=1 r_out_source=1 r_out_sink=1 i_limit_source=10m i_limit_sink=10m');
+    analog('hyst', 'in', 'out', 'in_low=2.4 in_high=2.6 hyst=0.5 out_lower_limit=0 out_upper_limit=5');
+    analog('slew', 'in', 'out', 'rise_slope=1e6 fall_slope=1e6');
+    analog('delay', 'in ctl?', 'out', 'delay=1m has_delay_cnt=false delmin=0 delmax=1m', '{in} {out} {ctl}');
+    analog('pwl', 'in', 'out', 'x_array=[-1 0 1] y_array=[0 0 5] input_domain=0.01 fraction=true');
+    analog('multi_input_pwl', 'a b', 'out', 'x=[0 5] y=[0 5]', '[{a} 0 {b} 0] ({out} 0)');
+    ['sine', 'square', 'triangle'].forEach((name) =>
+        analog(name, 'ctl', 'out', 'cntl_array=[0 5] freq_array=[1k 10k] out_low=0 out_high=5'));
+    analog('oneshot', 'clk ctl? clr?', 'out', 'pw_array=[1m 1m] cntl_array=[0 1] clk_trig=2.5 pos_edge_trig=true out_low=0 ' +
+        'out_high=5 rise_time=1u fall_time=1u');
+    // The current leaves at the output when plus is higher than minus.
+    analog('ota', 'plus minus', 'out', 'gm=1m', '({minus} {plus}) {out}');
+
+    // Parts with two or three equal pins.
+    const device = (...row) => add('devices', ...row);
+    device('aswitch', 'ctl', 'a b', 'cntl_off=1 cntl_on=4 r_off=1meg r_on=1 log=true', '{ctl} ({a} {b})');
+    device('pswitch', 'cp cn', 'a b', 'cntl_off=1 cntl_on=4 r_off=1meg r_on=1', '({cp} {cn}) ({a} {b})');
+    device('potentiometer', 'a b', 'wiper', 'r=10k position=0.5 log=false', '{a} {wiper} {b}');
+    device('zener', 'a', 'k', 'v_breakdown=5.1 i_breakdown=20m r_breakdown=1 i_rev=1u i_sat=1p', '({a} {k})');
+    device('sidiode', 'a', 'k', 'ron=10m roff=1e6 vfwd=0.7', '({a} {k})');
+    device('memristor', 'a', 'b', 'rmin=1k rmax=10k rinit=7k alpha=0 beta=1e6 vt=0.2', '({a} {b})');
+    device('capacitoric', 'a', 'b', 'c=1u ic=0', '({a} {b})');
+    device('inductoric', 'a', 'b', 'l=1m ic=0', '({a} {b})');
+    device('lcouple', 'a b', 'm1 m2', 'num_turns=100', '({a} {b}) ({m1} {m2})');
+    device('core', 'm1', 'm2', 'H_array=[-1000 -500 -250 -125 0 125 250 500 1000] ' +
+        'B_array=[-3.13m -2.63m -1.93m -0.625m 0 0.625m 1.93m 2.63m 3.13m] area=0.01 length=0.01', '({m1} {m2})');
+    device('cmeter', 'in', 'out', 'gain=1e6');
+    device('lmeter', 'in', 'out', 'gain=1e3');
+    device('seegen', 'ctl? mon?', 'out', 'tdelay=1u tperiod=10u let=10 cdepth=1', '{ctl} {mon} [%i({out})]');
+
+    // Lines for high frequencies. The other end of each port is ground.
+    const ports = (names) => [0, 1].map(() => names.map((p) => `({${p}} 0)`).join(' ')).join(' ');
+    const line = (...row) => add('lines', ...row);
+    line('tline', 'p1', 'p2', 'l=0.1 z=50 a=0', ports(['p1', 'p2']));
+    line('mlin', 'p1', 'p2', 'l=50m w=1m er=9.8 h=1m t=35u tand=0.2m', ports(['p1', 'p2']));
+    line('cpline', 'p1 p2', 'p4 p3', 'l=0.1 ze=60 zo=40 ere=1 ero=1', ports(['p1', 'p2', 'p3', 'p4']));
+    line('cpmlin', 'p1 p2', 'p4 p3', 'l=50m w=1m s=0.3m er=9.8 h=1m t=35u tand=0.2m', ports(['p1', 'p2', 'p3', 'p4']));
+    line('msopen', 'p1', '', 'w=1m er=9.8 h=1m t=35u', '({p1} 0)');
+
+    // Digital blocks. ngspice puts the interfaces to the analog parts by itself.
+    const digital = (name, ins, outs, values, text, more) => add('digital', name, ins, outs, values, text,
+        Object.assign({digital: true}, more));
+    ['and', 'nand', 'or', 'nor', 'xor', 'xnor'].forEach((name) =>
+        digital(`d_${name}`, 'a b', 'y', 'rise_delay=10n fall_delay=10n', '[{a} {b}] {y}'));
+    ['d_inverter', 'd_buffer'].forEach((name) => digital(name, 'a', 'y', 'rise_delay=10n fall_delay=10n'));
+    digital('d_tristate', 'a en', 'y', 'delay=10n');
+    digital('d_open_c', 'a', 'y', 'open_delay=10n fall_delay=10n');
+    digital('d_open_e', 'a', 'y', 'rise_delay=10n open_delay=10n');
+    digital('d_pullup', '', 'y', 'load=1p');
+    digital('d_pulldown', '', 'y', 'load=1p');
+    const CLOCKED = 'clk_delay=10n set_delay=10n reset_delay=10n ic=0';
+    digital('d_dff', 'd clk set? rst?', 'q? qn?', CLOCKED);
+    digital('d_jkff', 'j k clk set? rst?', 'q? qn?', CLOCKED);
+    digital('d_tff', 't clk set? rst?', 'q? qn?', CLOCKED);
+    digital('d_srff', 's r clk set? rst?', 'q? qn?', CLOCKED);
+    digital('d_dlatch', 'd en set? rst?', 'q? qn?', 'data_delay=10n enable_delay=10n ic=0');
+    digital('d_srlatch', 's r en set? rst?', 'q? qn?', 'sr_delay=10n enable_delay=10n ic=0');
+    digital('d_fdiv', 'in', 'out', 'div_factor=2 high_cycles=1 i_count=0');
+    digital('d_lut', 'a b', 'y', 'table_values=0110 rise_delay=10n fall_delay=10n', '[{a} {b}] {y}', {text: 'table_values'});
+    digital('d_genlut', 'a b', 'y z', 'table_values=01100001 rise_delay=[10n 10n] fall_delay=[10n 10n] input_load=[1p 1p] ' +
+        'input_delay=[0 0]', '[{a} {b}] [{y} {z}]', {text: 'table_values'});
+    digital('d_ram', 'd a0 a1 we cs', 'q', 'ic=0 read_delay=100n select_value=1', '[{d}] [{q}] [{a1} {a0}] {we} [{cs}]');
+    digital('d_osc', 'ctl', 'out', 'cntl_array=[0 5] freq_array=[1k 10k] duty_cycle=0.5', '', {analog: ['ctl']});
+    digital('d_pwm', 'ctl', 'out', 'cntl_array=[0 5] dc_array=[0 1] frequency=1k', '', {analog: ['ctl']});
+    // These work with real numbers that change in steps, on nodes of their own.
+    digital('d_to_real', 'a en', 'r', 'zero=0 one=1 delay=1n', '', {real: ['r']});
+    digital('real_gain', 'r', 'y', 'gain=1 in_offset=0 out_offset=0 delay=1n', '', {real: ['r', 'y']});
+    digital('real_delay', 'r clk', 'y', 'delay=1n', '', {real: ['r', 'y']});
+    digital('real_to_v', 'r', 'out', 'gain=1 transition_time=1n', '', {real: ['r'], analog: ['out']});
+
+    /**
+     * Reads the value of a block on the board: "gain gain=5".
+     *
+     * @param {String} value
+     * @returns {Object|null} {block, values, pins: [{name, input, optional, kind: analog, digital or real}]}
+     */
+    const find = (value) => {
+        const m = /^\s*(\w+)([^]*)$/.exec(String(value));
+        const name = m ? m[1].toLowerCase() : '';
+        const block = Object.prototype.hasOwnProperty.call(BLOCKS, name) ? BLOCKS[name] : null;
+        const own = block ? readPairs(m[2]) : null;
+        if (!own) {
+            return null;
+        }
+        const kind = (pin) => {
+            const list = ['analog', 'real'].find((k) => (block[k] || []).includes(pin));
+            return list || (block.digital ? 'digital' : 'analog');
+        };
+        return {block, values: Object.assign({}, block.values, own), pins: block.ins.concat(block.outs).map((pin, i) =>
+            ({name: pin, input: i < block.ins.length, optional: block.optional.includes(pin), kind: kind(pin)}))};
+    };
+
+    // The two lines of a block. nodes: the names of the nodes, or null for a pin that is open.
+    const blockLines = (name, found, nodes) => {
+        const {block, values, pins} = found;
+        const at = (pin) => nodes[pins.findIndex((p) => p.name === pin)] || 'null';
+        const model = `BLOCK_${name}`;
+        const written = Object.keys(values).map((k) => `${k}=${k === block.text ? `"${values[k]}"` : values[k]}`);
+        return [`${name} ${block.line.replace(/\{(\w+)\}/g, (m, pin) => at(pin))} ${model}`,
+            `.model ${model} ${block.name}(${written.join(' ')})`];
+    };
+
+    // The lines of the other parts that have NAME=VALUE pairs or one number. Names with # stay out of the results.
+    const partLines = (type, name, n, value, values) => {
+        const pairs = (keys) => keys.filter((k) => values[k] !== undefined).map((k) => `${k}=${values[k]}`).join(' ');
+        const rest = (keys) => pairs(Object.keys(values).filter((k) => !keys.includes(k)));
+        const model = `MODEL_${name}`;
+        const sense = `V${name}#c`;
+        const senses = `${sense} ${n[2]} ${n[3]} 0`;
+        return ({
+            SW: () => [`${name} ${n.join(' ')} ${model}`, `.model ${model} SW(${rest([])})`],
+            CSW: () => [senses, `${name} ${n[0]} ${n[1]} ${sense} ${model}`, `.model ${model} CSW(${rest([])})`],
+            E: () => [`${name} ${n.join(' ')} ${value}`],
+            G: () => [`${name} ${n.join(' ')} ${value}`],
+            F: () => [senses, `${name} ${n[0]} ${n[1]} ${sense} ${value}`],
+            H: () => [senses, `${name} ${n[0]} ${n[1]} ${sense} ${value}`],
+            B: () => [`${name} ${n.join(' ')} ${value}`],
+            // The small resistors keep a coil without resistance from making a loop with a voltage source.
+            K: () => [`R${name}#1 ${n[0]} ${name}#1 1u`, `L${name}#1 ${name}#1 ${n[1]} ${values.L1}`,
+                `R${name}#2 ${n[2]} ${name}#2 1u`, `L${name}#2 ${name}#2 ${n[3]} ${values.L2}`,
+                `${name} L${name}#1 L${name}#2 ${values.K}`],
+            T: () => [`${name} ${n.join(' ')} ${rest([])}`],
+            LTRA: () => [`${name} ${n.join(' ')} ${model}`, `.model ${model} LTRA(${rest([])})`],
+            TXL: () => [`${name} ${n.join(' ')} ${model}`, `.model ${model} TXL(${rest([])})`],
+            // Two equal lines: L and C of one line, LM and CM between them.
+            CPL: () => [`${name} ${n.join(' ')} ${model}`, `.model ${model} CPL(R=${values.R} 0 ${values.R} ` +
+                `L=${values.L} ${values.LM} ${values.L} G=0 0 0 C=${values.C} -${values.CM} ${values.C} ${pairs(['LENGTH'])})`],
+            URC: () => [`${name} ${n.join(' ')} ${model} ${pairs(['L', 'N'])}`, `.model ${model} URC(${rest(['L', 'N'])})`],
+        })[type]();
+    };
+
+    return {TYPES, VALUES, MODELS, BLOCKS, levels, levelOf, levelKey, readPairs, writePairs, find, blockLines, partLines};
+});
+
+})(defineAs("filter_ngspice/devices"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
  * The drawing board for circuits.
  *
  * @module     filter_ngspice/editor
  * @copyright  2026 Adriano Ruseler
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/highlight'], function(S, Logic, Highlight) {
+define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/highlight'],
+function(S, Logic, Devices, Highlight) {
     const GRID = 20;
     // How many boxes for extra lines there are in the page: each needs its own id.
     let areas = 0;
@@ -520,6 +845,9 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
     const PICK = '#0f6cbf';
     const PALETTE = ['R', 'C', 'L', 'V', 'I', 'GND', 'LABEL', 'AM', 'D', 'LED', 'ZENER', 'NPN', 'PNP', 'NMOS', 'PMOS', 'OPAMP',
         'IC'];
+    // The button "More parts" shows these.
+    const MORE = [['NMOS4', 'PMOS4', 'NVDMOS', 'PVDMOS', 'NJF', 'PJF', 'NMF', 'PMF'], ['SW', 'CSW', 'E', 'G', 'F', 'H', 'B'],
+        ['K', 'T', 'LTRA', 'TXL', 'CPL', 'URC'], ['XS']];
 
     // Source shapes: how to read the value, its fields with first values, and how to write it.
     const SOURCES = {
@@ -592,6 +920,14 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
             const unit = part.type === 'V' ? 'V' : 'A';
             return {dc: () => f[0] + unit, sine: () => `${f[1]}${unit} ${f[2]}Hz`, pulse: () => `${f[0]}\u2192${f[1]}${unit}`,
                 ac: () => `AC ${f[1]}${unit}`, custom: () => part.value.slice(0, 18)}[key]();
+        }
+        if ('EFGH'.includes(part.type)) {
+            return S.cleanNumber(part.value).replace('meg', 'M') + ({G: 'S', H: '\u03a9'}[part.type] || '');
+        }
+        if (part.type === 'B' || part.type === 'K' || part.type === 'T') {
+            const values = Object.assign({}, Devices.VALUES[part.type], Devices.readPairs(part.value, true));
+            const text = {B: part.value.slice(0, 22), K: `${values.L1}:${values.L2}`, T: `${values.Z0}\u03a9 ${values.TD}s`};
+            return text[part.type];
         }
         const unit = {R: '\u03a9', C: 'F', L: 'H', ZENER: 'V'}[part.type] || '';
         return unit ? S.cleanNumber(S.split(part).value).replace('meg', 'M') + unit : '';
@@ -825,6 +1161,23 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
             });
         };
 
+        // The names of the pins of a block, inside its box.
+        const drawPinNames = (part, outer, colour) => {
+            const found = Devices.find(part.value);
+            S.pinsOf(part).forEach(([x, y], i) => {
+                const [dx, dy] = [part.x - x, part.y - y];
+                const lying = part.turn % 2 === 0;
+                const right = lying ? dx < 0 : dy < 0;
+                const place = lying ? {x: (x + Math.sign(dx) * 0.95) * GRID, y: y * GRID + 3} :
+                    {x: 0, y: 0, transform: `translate(${x * GRID + 3} ${(y + Math.sign(dy) * 0.95) * GRID}) rotate(-90)`};
+                // Turned text reads upwards, so its beginning is at the bottom.
+                const anchor = right === lying ? 'end' : 'start';
+                outer.append(svgEl('text', Object.assign(place, {'text-anchor': anchor, 'font-size': 9, fill: colour}),
+                    found.pins[i].name));
+            });
+        };
+
+        // eslint-disable-next-line complexity
         const drawPart = (part, faint) => {
             const colour = selected.parts.includes(part) ? PICK : INK;
             const outer = svgEl('g', {opacity: faint ? 0.4 : 1, 'data-part': part.name});
@@ -839,11 +1192,15 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
                 write(cx + 7, cy - 8, part.value, 'start');
             } else if (part.type === 'OPAMP') {
                 write(cx, cy + 40, part.name, 'middle');
-            } else if (part.type === 'IC') {
-                drawPinNumbers(part, outer, colour);
+            } else if (S.boxed(part)) {
+                if (part.type === 'IC') {
+                    drawPinNumbers(part, outer, colour);
+                } else {
+                    drawPinNames(part, outer, colour);
+                }
                 const [l, t, r, b] = S.boxOf(part).map((v) => v * GRID);
-                const chip = Logic.find(part.value);
-                const value = chip ? chip.chip.name + (chip.gate ? ` (${chip.gate + 1})` : '') : part.value;
+                const {chip, gate, block} = S.boxed(part);
+                const value = chip ? chip.name + (gate ? ` (${gate + 1})` : '') : block.name;
                 if (part.turn % 2) {
                     write(r + 5, (t + b) / 2 - 3, part.name, 'start');
                     write(r + 5, (t + b) / 2 + 12, value, 'start');
@@ -851,6 +1208,22 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
                     write((l + r) / 2, t - 5, part.name, 'middle');
                     write((l + r) / 2, b + 14, value, 'middle');
                 }
+            } else if (part.type === 'URC') {
+                // The third pin is on one side: the name goes to the other.
+                const [x, y] = [part.x * 2 - S.pinsOf(part)[2][0], part.y * 2 - S.pinsOf(part)[2][1]];
+                const anchor = ['end', 'middle', 'start'][Math.sign(x - part.x) + 1];
+                write(cx + (x - part.x) * 7, cy + (y - part.y) * 7 + 4, part.name, anchor);
+            } else if (['T', 'LTRA', 'TXL', 'CPL', 'K'].includes(part.type)) {
+                const [l, t, r, b] = S.boxOf(part).map((v) => v * GRID);
+                const text = caption(part) || part.type;
+                write((l + r) / 2, t - 5, part.name, 'middle');
+                write((l + r) / 2, b + 14, text, 'middle');
+            } else if (S.TYPES[part.type].pins.length === 4 || /VDMOS$/.test(part.type)) {
+                const [, , r] = S.boxOf(part).map((v) => v * GRID);
+                // The pins of the substrate and of the control are at the sides.
+                const shift = part.type.endsWith('4') ? 16 : 0;
+                write(r + 5, cy - 3 - shift, part.name, 'start');
+                write(r + 5, cy + 12 + shift, caption(part), 'start');
             } else if (part.type !== 'GND') {
                 const three = S.TYPES[part.type].pins.length === 3;
                 const pins = S.pinsOf(part);
@@ -918,7 +1291,7 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
             }
             if (ghost && S.TYPES[tool]) {
                 layer.append(drawPart(Object.assign({type: tool, name: '', turn: 0, mirror: false,
-                    value: tool === 'IC' ? S.TYPES.IC.value : ''}, ghost), true));
+                    value: ['IC', 'XS'].includes(tool) ? S.TYPES[tool].value : ''}, ghost), true));
             }
             if (marquee) {
                 const [p, q] = [marquee.from, marquee.to];
@@ -944,11 +1317,19 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
             let input;
             if (Array.isArray(options)) {
                 input = el('select', 'form-select form-control form-select-sm form-control-sm');
-                options.forEach(([key, text]) => {
+                const add = (list, box) => list.forEach(([key, text]) => {
+                    if (Array.isArray(text)) {
+                        const group = el('optgroup');
+                        group.label = key;
+                        add(text, group);
+                        box.append(group);
+                        return;
+                    }
                     const o = el('option', '', text);
                     o.value = key;
-                    input.append(o);
+                    box.append(o);
                 });
+                add(options, input);
             } else {
                 input = el('input', options === 'check' ? 'd-block' : 'form-control form-control-sm');
                 input.type = options === 'check' ? 'checkbox' : 'text';
@@ -997,10 +1378,7 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
             const choose = (value) => {
                 const next = Object.assign({}, part, {value});
                 // A larger chip near the edge moves onto the board.
-                S.pinsOf(next).forEach(([x, y]) => {
-                    next.x += Math.max(0, -x) - Math.max(0, x - S.WIDTH);
-                    next.y += Math.max(0, -y) - Math.max(0, y - S.HEIGHT);
-                });
+                keepInside(next);
                 S.change(circuit, part, {value, x: next.x, y: next.y});
                 commit();
             };
@@ -1020,16 +1398,110 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
             inspector.append(names);
         };
 
+        // Moves a part that has become larger onto the board.
+        const keepInside = (next) => S.pinsOf(next).forEach(([x, y]) => {
+            next.x += Math.max(0, -x) - Math.max(0, x - S.WIDTH);
+            next.y += Math.max(0, -y) - Math.max(0, y - S.HEIGHT);
+        });
+
+        // One field for each NAME=VALUE pair of a part, and one for more of them. write() gives the new value of the part.
+        const pairFields = (values, start, own, write) => {
+            Object.keys(start).forEach((name) => {
+                const input = field(name, values[name], (v) => {
+                    const clean = /^\[|^(true|false)$/i.test(v) ? v : S.cleanNumber(v);
+                    const next = Object.assign({}, own, {[name]: clean || start[name]});
+                    // Only what is different from the first values is kept in the drawing.
+                    if (next[name] === start[name]) {
+                        delete next[name];
+                    }
+                    // A text that is not a value stays out: the field shows the old one again.
+                    if (Devices.readPairs(Devices.writePairs(next))) {
+                        write(next);
+                    }
+                    commit();
+                    showForms();
+                });
+                input.querySelector('input').size = Math.max(6, Math.min(24, String(values[name]).length));
+                inspector.append(input);
+            });
+            const more = Object.keys(own).filter((k) => !(k in start));
+            const others = Devices.writePairs(Object.fromEntries(more.map((k) => [k, own[k]])));
+            const box = field(texts.model, others, (v) => {
+                const extras = Devices.readPairs(v.replace(/\s*=\s*/g, '='));
+                if (extras) {
+                    const known = Object.fromEntries(Object.keys(own).filter((k) => k in start).map((k) => [k, own[k]]));
+                    write(Object.assign(known, extras));
+                }
+                commit();
+                showForms();
+            });
+            box.querySelector('input').size = 18;
+            box.querySelector('input').placeholder = 'NAME=VALUE';
+            inspector.append(box);
+        };
+
+        // The kind of an XSPICE block and its values. Where the circuit is fixed, the kind stays.
+        const blockFields = (part) => {
+            const {block, values, pins} = S.boxed(part) || Devices.find(S.TYPES.XS.value);
+            if (!options.fixed) {
+                const names = Object.keys(Devices.BLOCKS);
+                const groups = ['analog', 'digital', 'devices', 'lines'].map((g) => [texts['blocks' + g],
+                    names.filter((n) => Devices.BLOCKS[n].group === g).map((n) => [n, `${n} \u2013 ${texts['block' + n]}`])]);
+                const kind = field(texts.block, block.name, (value) => {
+                    const next = Object.assign({}, part, {value});
+                    keepInside(next);
+                    S.change(circuit, part, {value, x: next.x, y: next.y});
+                    commit();
+                }, groups);
+                kind.querySelector('select').style.width = '17em';
+                inspector.append(kind);
+            }
+            const own = Devices.readPairs(part.value.replace(/^\s*\w+/, '')) || {};
+            pairFields(values, block.values, own, (next) => {
+                part.value = `${block.name} ${Devices.writePairs(next)}`.trim();
+            });
+            const open = pins.filter((p) => p.optional).map((p) => p.name);
+            if (open.length) {
+                inspector.append(el('span', 'small text-muted align-self-end', texts.optionalpins.replace('%', open.join(', '))));
+            }
+        };
+
+        // The model of a transistor: each LEVEL has values of its own.
+        const levelField = (part) => {
+            const list = Devices.levels(part.type);
+            if (!list.length || options.fixed) {
+                return;
+            }
+            const old = S.split(part);
+            const key = Devices.levelKey(part.type, S.readModel(old.model) || {});
+            const choices = list.map((l) => [l.key, l.name]);
+            inspector.append(field(texts.modeltype, key, (k) => {
+                part.value = S.join(part, old.value, list.find((l) => l.key === k).text);
+                commit();
+            }, key ? choices : [['', '\u2013']].concat(choices)));
+        };
+
         // The value of a part that is a single number or name.
         const valueField = (part) => {
             const title = {LABEL: texts.nodename, NPN: texts.gain, PNP: texts.gain, OPAMP: texts.supply,
-                ZENER: texts.zenervoltage}[part.type] || texts.value;
+                ZENER: texts.zenervoltage, E: texts.gainratio, F: texts.gainratio, G: texts.transconductance,
+                H: texts.transresistance, B: texts.formula}[part.type] || texts.value;
             const old = S.split(part);
-            inspector.append(field(title, part.type === 'LABEL' ? part.value : old.value, (v) => {
+            const input = field(title, ['LABEL', 'B'].includes(part.type) ? part.value : old.value, (v) => {
+                if (part.type === 'B') {
+                    // Without V= or I= it is a voltage.
+                    part.value = /^[vi]\s*=/i.test(v) ? v : `V=${v}`;
+                    commit();
+                    return;
+                }
                 const clean = v.replace(/\|/g, ' ').trim();
                 part.value = part.type === 'LABEL' ? clean : S.join(part, S.cleanNumber(clean), old.model);
                 commit();
-            }));
+            });
+            if (part.type === 'B') {
+                input.querySelector('input').size = 30;
+            }
+            inspector.append(input);
         };
 
         // The extra lines. This box is made once, so that it keeps its size, its place and where it was scrolled to.
@@ -1070,6 +1542,11 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
             commit();
         });
 
+        // VBIC and HICUM do not know the current gain BF.
+        const hasOwnGain = (part) => ['NPN', 'PNP'].includes(part.type) &&
+            Devices.levelOf(S.readModel(S.split(part).model) || {}) > 1;
+
+        // eslint-disable-next-line complexity
         const showForms = () => {
             inspector.replaceChildren();
             const part = selectedPart();
@@ -1103,10 +1580,20 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
                     });
                 } else if (part.type === 'IC') {
                     chipFields(part);
-                } else if (S.TYPES[part.type].value && !part.type.endsWith('MOS') && !(options.fixed && part.type === 'LABEL')) {
+                } else if (part.type === 'XS') {
+                    blockFields(part);
+                } else if (part.type in Devices.VALUES) {
+                    const own = Devices.readPairs(part.value, true) || {};
+                    const start = Devices.VALUES[part.type];
+                    pairFields(Object.assign({}, start, own), start, own, (next) => {
+                        part.value = Devices.writePairs(next);
+                    });
+                } else if (S.TYPES[part.type].value && !S.onlyModel(part.type) && !hasOwnGain(part) &&
+                        !(options.fixed && part.type === 'LABEL')) {
                     valueField(part);
                 }
                 const info = S.MODELS[part.type];
+                levelField(part);
                 if (info) {
                     const old = S.split(part);
                     const label = field(texts.model, old.model || info.preset, (v) => {
@@ -1691,7 +2178,8 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
             b.style.color = INK;
             if (icon) {
                 b.setAttribute('aria-label', text);
-                const i = svgEl('svg', {viewBox: '-62 -42 124 84', width: 46, height: 31, 'aria-hidden': 'true'});
+                const i = svgEl('svg', {viewBox: name === 'CPL' ? '-72 -49 144 98' : '-62 -42 124 84',
+                    width: 46, height: 31, 'aria-hidden': 'true'});
                 const g = symbol({type: name, value: ''}, INK);
                 g.setAttribute('stroke-width', 3);
                 if (name === 'GND' || name === 'LABEL') {
@@ -1707,7 +2195,34 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
         };
         if (!options.fixed) {
             palette.append(toolButton('select', texts.select), toolButton('wire', texts.wire));
-            PALETTE.filter(canAdd).forEach((type) => palette.append(toolButton(type, texts['part' + type.toLowerCase()], true)));
+            const partButton = (type) => toolButton(type, texts['part' + type.toLowerCase()], true);
+            PALETTE.filter(canAdd).forEach((type) => palette.append(partButton(type)));
+            const groups = MORE.map((g) => g.filter(canAdd)).filter((g) => g.length);
+            const total = [].concat(...groups).length;
+            if (total && total <= 6) {
+                // A question that allows only a few of them.
+                [].concat(...groups).forEach((type) => palette.append(partButton(type)));
+            } else if (total) {
+                const box = el('div', 'flex-wrap w-100');
+                box.style.gap = '4px 16px';
+                groups.forEach((g) => {
+                    const group = el('div', 'd-flex flex-wrap');
+                    group.style.gap = '4px';
+                    group.append(...g.map(partButton));
+                    box.append(group);
+                });
+                const more = button(texts.moreparts, () => {
+                    const open = box.style.display === 'none';
+                    box.style.display = open ? 'flex' : 'none';
+                    more.setAttribute('aria-expanded', String(open));
+                    more.textContent = open ? texts.fewerparts : texts.moreparts;
+                }, 'btn btn-sm border p-1 px-2');
+                more.style.color = INK;
+                more.style.background = '#fff';
+                more.setAttribute('aria-expanded', 'false');
+                box.style.display = 'none';
+                palette.append(more, box);
+            }
         }
         const undo = button(texts.undo, () => go(at - 1));
         const redo = button(texts.redo, () => go(at + 1));
@@ -1831,7 +2346,8 @@ define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/high
 define([], function() {
     // What the words after the name of a part are, by the first letter of the name: n node, p other part, m model.
     const PARTS = {r: 'nn', c: 'nn', l: 'nn', v: 'nn', i: 'nn', b: 'nn', e: 'nnnn', g: 'nnnn', f: 'nnp', h: 'nnp', k: 'pp',
-        d: 'nnm', q: 'nnnm', j: 'nnnm', z: 'nnnm', m: 'nnnnm', s: 'nnnnm', w: 'nnpm', t: 'nnnn', o: 'nnnnm', u: 'nnnm'};
+        d: 'nnm', q: 'nnnm', j: 'nnnm', z: 'nnnm', m: 'nnnnm', s: 'nnnnm', w: 'nnpm', t: 'nnnn', o: 'nnnnm', u: 'nnnm',
+        y: 'nnnnm', p: 'nnnnnnm'};
     // The same for the words after a dot command.
     const COMMANDS = {'.model': 'mk', '.subckt': 'm' + 'n'.repeat(99), '.ends': 'm', '.global': 'n'.repeat(99), '.dc': 'p'};
     const ROLES = {n: 'node', p: 'part', m: 'model', k: 'keyword'};
@@ -2669,7 +3185,7 @@ define([], function() {
  * @copyright  2026 Adriano Ruseler
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-define(['filter_ngspice/logic'], function(Logic) {
+define(['filter_ngspice/logic', 'filter_ngspice/devices'], function(Logic, Devices) {
     const WIDTH = 40;
     const HEIGHT = 22;
 
@@ -2711,6 +3227,7 @@ define(['filter_ngspice/logic'], function(Logic) {
         IC: {prefix: 'XIC', value: '74HC00', pins: [[-2, -1], [-2, 1], [2, 0]], box: [-1.2, -1.6, 1.2, 1.6],
             path: 'M-24 -32H24V32H-24ZM-40 -20H-24M-40 20H-24M24 0H40'},
     };
+    Object.assign(TYPES, Devices.TYPES);
 
     // Model values used when a part has none of its own, and what else can be set.
     const MODELS = {
@@ -2727,17 +3244,22 @@ define(['filter_ngspice/logic'], function(Logic) {
         OPAMP: {preset: 'GAIN=1e5', example: 'GAIN=2e5 GBW=1meg SR=5e5 RIN=2meg ROUT=75 VOS=1m'},
     };
 
+    Object.assign(MODELS, Devices.MODELS);
+
+    // Types without a number of their own: a MOSFET is described only by its model values.
+    const onlyModel = (type) => type === 'NMOS' || type === 'PMOS' || type in Devices.MODELS;
+
     // The two halves of a value: "200 | VAF=100". The value of a MOSFET is only its model.
     const split = (part) => {
         const [value, ...model] = part.value.split('|');
-        return part.type.endsWith('MOS') ? {value: '', model: part.value.replace('|', ' ').trim()} :
+        return onlyModel(part.type) ? {value: '', model: part.value.replace('|', ' ').trim()} :
             {value: value.trim(), model: model.join(' ').trim()};
     };
 
     const join = (part, value, model) => {
         const m = model.replace(/(\d),(\d)/g, '$1.$2').replace(/[\u00b5\u03bc]/g, 'u')
             .replace(/\s*=\s*/g, '=').replace(/[\s,;|]+/g, ' ').trim();
-        if (part.type.endsWith('MOS')) {
+        if (onlyModel(part.type)) {
             return m || MODELS[part.type].preset;
         }
         return !m || MODELS[part.type] && m === MODELS[part.type].preset ? value : `${value} | ${m}`.trim();
@@ -2747,7 +3269,7 @@ define(['filter_ngspice/logic'], function(Logic) {
     const readModel = (text) => {
         const values = {};
         const good = text.split(/\s+/).filter((w) => w).every((w) => {
-            const m = /^([a-z]\w*)=([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?[a-z]*)$/i.exec(w);
+            const m = /^([a-z]\w*)=([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?[a-z]*|\d+\.\d+\.\d+)$/i.exec(w);
             if (m) {
                 values[m[1].toUpperCase()] = m[2];
             }
@@ -2785,7 +3307,26 @@ define(['filter_ngspice/logic'], function(Logic) {
 
     // The pins and outline of a part. A chip is a box with the inputs on the left and the outputs on the right, by pin number.
     const shapes = {};
+    // A block of XSPICE has the names of its pins inside, so it is wider.
+    const blockShape = (found) => {
+        const {block, pins} = found;
+        if (!shapes[block.name]) {
+            const side = (list, x) => rows(list.length).map((y) => [x, y]);
+            const places = side(block.ins, -3).concat(side(block.outs, 3));
+            const ys = places.map((p) => p[1]);
+            const [top, bottom] = [Math.min(...ys) - 0.7, Math.max(...ys) + 0.7];
+            shapes[block.name] = {prefix: TYPES.XS.prefix, value: TYPES.XS.value, pins: pins.map((p, i) => places[i]),
+                box: [-2.2, top, 2.2, bottom], path: `M-44 ${top * 20}H44V${bottom * 20}H-44Z` +
+                    places.map(([x, y]) => `M${x * 20} ${y * 20}H${Math.sign(x) * 44}`).join('')};
+        }
+        return shapes[block.name];
+    };
+
     const shapeOf = (part) => {
+        const block = part.type === 'XS' ? Devices.find(part.value) : null;
+        if (block) {
+            return blockShape(block);
+        }
         const found = part.type === 'IC' ? Logic.find(part.value) : null;
         if (!found) {
             return TYPES[part.type];
@@ -2887,15 +3428,18 @@ define(['filter_ngspice/logic'], function(Logic) {
         return circuit;
     };
 
+    // A chip or a block, which have inputs and outputs. Null for other parts.
+    const boxed = (part) => ({IC: Logic, XS: Devices}[part.type] || {find: () => null}).find(part.value);
+
     // The places of the pins of a part after a change, in the old order. Of another chip the first input takes the place of the
     // first input, and the first output that of the first output.
     const samePins = (old, part) => {
         const pins = pinsOf(part);
-        const [a, b] = [old, part].map((p) => (p.type === 'IC' ? Logic.find(p.value) : null));
+        const [a, b] = [old, part].map(boxed);
         if (!a || !b) {
             return pins;
         }
-        const [from, to] = [a, b].map((f) => f.chip.ins.length);
+        const [from, to] = [a, b].map((f) => f.pins.filter((p) => p.input).length);
         const inputs = pins.slice(0, to);
         return a.pins.map((p, i) => (p.input ? inputs[i] : pins[to + i - from]));
     };
@@ -3020,9 +3564,10 @@ define(['filter_ngspice/logic'], function(Logic) {
 
     // Writes the .model line of a semiconductor. extra: values from other fields, unless the model sets them.
     const modelLine = (part, model, extra) => {
-        const kind = {D: 'D', LED: 'D', ZENER: 'D'}[part.type] || part.type;
+        const kind = {D: 'D', LED: 'D', ZENER: 'D', NVDMOS: 'VDMOS', PVDMOS: 'VDMOS'}[part.type] || part.type.replace('4', '');
+        const channel = {NVDMOS: 'nchan ', PVDMOS: 'pchan '}[part.type] || '';
         const values = Object.assign({}, extra, model);
-        return `${kind}(${Object.keys(values).map((k) => `${k}=${values[k]}`).join(' ')})`;
+        return `${kind}(${channel}${Object.keys(values).map((k) => `${k}=${values[k]}`).join(' ')})`;
     };
 
     // An op-amp as a subcircuit. Without GBW it is fast and only limited in voltage. With GBW it has one pole and a slew rate.
@@ -3052,26 +3597,35 @@ define(['filter_ngspice/logic'], function(Logic) {
         return lines.concat('.ends');
     };
 
-    // A chip as a line of a netlist. Between chips a node is digital, and a bridge gives its voltage under the usual name.
-    // That keeps a chain of chips digital, and shows a node that has no other part on it.
-    const chipLines = (chips, nodes, isAnalog, isUsed) => {
-        const found = chips.map((p) => ({part: p, chip: Logic.find(p.value), nodes: pinsOf(p).map(nodes.name)}));
+    // Chips and digital blocks as lines of a netlist. Between them a node is digital, and a bridge gives its voltage under the
+    // usual name. That keeps a chain of chips digital, and shows a node that has no other part on it.
+    const digitalLines = (parts, nodes, isAnalog, isUsed) => {
+        const found = parts.map((p) => ({part: p, box: boxed(p), nodes: pinsOf(p).map(nodes.name)}));
+        const kind = (pin) => pin.kind || 'digital';
         const driven = new Set();
-        found.forEach(({chip, nodes: n}) => n.forEach((name, i) => {
-            if (!chip.pins[i].input && !isAnalog(name)) {
+        found.forEach(({box, nodes: n}) => n.forEach((name, i) => {
+            if (!box.pins[i].input && kind(box.pins[i]) === 'digital' && !isAnalog(name)) {
                 driven.add(name);
             }
         }));
-        const lines = found.map(({part, chip, nodes: n}) =>
-            `${part.name} ${n.map((name) => (driven.has(name) ? `${name}#` : name)).join(' ')} ${chip.chip.name}`);
+        const lines = [];
+        found.forEach(({part, box, nodes: n}) => {
+            const names = n.map((name, i) => (driven.has(name) && kind(box.pins[i]) === 'digital' ? `${name}#` : name));
+            if (box.chip) {
+                lines.push(`${part.name} ${names.join(' ')} ${box.chip.name}`);
+            } else {
+                lines.push(...Devices.blockLines(part.name, box, names.map((name, i) =>
+                    (box.pins[i].optional && !isUsed(n[i]) && n[i] !== '0' ? null : name))));
+            }
+        });
         const shown = Array.from(driven).filter(isUsed);
         if (shown.length) {
             // The bridges that ngspice adds by itself have names with auto_ too.
             lines.push(...shown.map((name) => `auto_${name} [${name}#] [${name}] BRIDGE74`),
                 '.model BRIDGE74 dac_bridge(out_low=0 out_high={vcc} out_undef={vcc/2} t_rise=1n t_fall=1n)');
         }
-        const names = Array.from(new Set(found.map((f) => f.chip.chip.name)));
-        return lines.concat(...names.map((name) => Logic.CHIPS[name].lines()));
+        const chips = Array.from(new Set(found.filter((f) => f.box.chip).map((f) => f.box.chip.name)));
+        return lines.concat(...chips.map((name) => Logic.CHIPS[name].lines()));
     };
 
     // Returns {netlist, problems}. A problem is [text key, part name]. The extra lines are included only when asked for,
@@ -3082,15 +3636,16 @@ define(['filter_ngspice/logic'], function(Logic) {
         const problems = [];
         const pinCount = {};
         const analog = new Set(['0']);
-        real.forEach((p) => pinsOf(p).forEach((q) => {
+        real.forEach((p) => pinsOf(p).forEach((q, i) => {
             const n = nodes.name(q);
             pinCount[n] = (pinCount[n] || 0) + 1;
-            if (p.type !== 'IC') {
+            const box = boxed(p);
+            if (!box || (box.pins[i].kind || 'digital') === 'analog') {
                 analog.add(n);
             }
         }));
         const isUsed = (node) => pinCount[node] > 1 || nodes.labels.includes(node);
-        const chips = [];
+        const digital = [];
         if (!real.length) {
             problems.push(['noparts', '']);
         } else if (!pinCount['0']) {
@@ -3108,17 +3663,38 @@ define(['filter_ngspice/logic'], function(Logic) {
             }
             seen.add(p.name.toUpperCase());
             const n = pinsOf(p).map(nodes.name);
-            const chip = p.type === 'IC' ? Logic.find(p.value) : null;
-            if (p.type === 'IC' && !chip) {
+            const box = boxed(p);
+            if (['IC', 'XS'].includes(p.type) && !box) {
                 problems.push(['badvalue', p.name]);
                 return;
             }
-            // An output of a chip can stay open.
-            if (n.some((node, i) => node !== '0' && !isUsed(node) && !(chip && !chip.pins[i].input))) {
+            // An output of a chip or a block can stay open.
+            const canStayOpen = (i) => box && (!box.pins[i].input || box.pins[i].optional);
+            if (n.some((node, i) => node !== '0' && !isUsed(node) && !canStayOpen(i))) {
                 problems.push(['openpin', p.name]);
             }
-            if (chip) {
-                chips.push(p);
+            if (box) {
+                if (box.pins.every((pin) => pin.kind === 'analog')) {
+                    lines.push(...Devices.blockLines(p.name, box, n.map((node, i) =>
+                        (box.pins[i].optional && !isUsed(node) && node !== '0' ? null : node))));
+                } else {
+                    digital.push(p);
+                }
+                return;
+            }
+            if (p.type in Devices.VALUES || 'EFGHB'.includes(p.type)) {
+                const own = p.type in Devices.VALUES ? Devices.readPairs(p.value, true) : {};
+                const number = cleanNumber(p.value);
+                // Only what a formula needs: no other line can follow, and no file can be read.
+                const good = p.type === 'B' ? /^[VI]\s*=[\w\s().,+*/^<>=!&|?:-]+$/i.test(p.value) :
+                    own && (p.type in Devices.VALUES ||
+                        /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?[a-z]*$/i.test(number));
+                if (!good) {
+                    problems.push(['badvalue', p.name]);
+                    return;
+                }
+                lines.push(...Devices.partLines(p.type, p.name, n, p.type === 'B' ? p.value.trim() : number,
+                    Object.assign({}, Devices.VALUES[p.type], own)));
                 return;
             }
             const {value, model: modelText} = split(p);
@@ -3147,18 +3723,26 @@ define(['filter_ngspice/logic'], function(Logic) {
             } else if (p.type === 'V' || p.type === 'I') {
                 lines.push(`${p.name} ${n.join(' ')} ${p.value}`);
             } else {
-                const mos = p.type.endsWith('MOS');
-                const extra = {ZENER: {BV: number}, NPN: {BF: number}, PNP: {BF: number}}[p.type] || (mos ? {LAMBDA: '0.01'} : {});
-                // The size of a MOSFET belongs to the transistor, not to its model.
-                const sizes = mos ? ['W', 'L'].filter((k) => model[k]).map((k) => {
+                const level = Devices.levelOf(model);
+                const mos = /^[NP]MOS4?$/.test(p.type);
+                // Only the simplest models know these.
+                const simple = mos ? {LAMBDA: '0.01'} : {NPN: {BF: number}, PNP: {BF: number}}[p.type];
+                const extra = p.type === 'ZENER' ? {BV: number} : level === 1 && simple || {};
+                // The size of a MOSFET belongs to the transistor, not to its model. So does that of the larger MESFET models.
+                const sizes = mos || /^[NP]MF$/.test(p.type) && level > 1 ? ['W', 'L'].filter((k) => model[k]).map((k) => {
                     const text = ` ${k}=${model[k]}`;
                     delete model[k];
                     return text;
                 }).join('') : '';
+                // Without the edges of drain and source, BSIM3 gives a warning about each transistor.
+                const width = spiceNumber((/ W=(\S+)/.exec(sizes) || [])[1]);
+                const edge = (width * 1.2).toPrecision(3);
+                const edges = mos && level === 8 && width ? ` PD=${edge} PS=${edge}` : '';
                 const shared = {D: 'DSILICON', LED: 'DLED'}[p.type];
                 const name = shared && !modelText ? shared : `${p.type}_${p.name}`;
                 models[name] = [`.model ${name} ${modelLine(p, model, extra)}`];
-                lines.push(`${p.name} ${n.join(' ')}${mos ? ' ' + n[2] : ''} ${name}${sizes}`);
+                const bulk = p.type === 'NMOS' || p.type === 'PMOS' ? ' ' + n[2] : '';
+                lines.push(`${p.name} ${n.join(' ')}${bulk} ${name}${sizes}${edges}`);
             }
         });
         Object.keys(models).forEach((m) => lines.push(...models[m]));
@@ -3172,8 +3756,8 @@ define(['filter_ngspice/logic'], function(Logic) {
             }
         }
         const commands = withCommands ? (circuit.commands || []).map((c) => c.replace(/^plot\b/i, '.plot')) : [];
-        if (chips.length) {
-            lines.push(...chipLines(chips, nodes, (node) => analog.has(node), isUsed));
+        if (digital.length) {
+            lines.push(...digitalLines(digital, nodes, (node) => analog.has(node), isUsed));
             // The supply of the chips. An extra line ".param vcc=3.3" changes it.
             if (!commands.some((c) => /^\.param\b.*\bvcc\s*=/i.test(c))) {
                 lines.push('.param vcc=5');
@@ -3182,8 +3766,8 @@ define(['filter_ngspice/logic'], function(Logic) {
         return {netlist: ['Circuit from drawing', ...lines, ...commands, circuit.analysis, '.end'].join('\n'), problems, nodes};
     };
 
-    return {WIDTH, HEIGHT, TYPES, MODELS, shapeOf, split, join, spiceNumber, cleanNumber, pinsOf, boxOf, same, wirePath,
-        wireDistance, chooseCorner, tidy, change, parse, serialize, freeName, netlist};
+    return {WIDTH, HEIGHT, TYPES, MODELS, onlyModel, readModel, boxed, shapeOf, split, join, spiceNumber, cleanNumber,
+        pinsOf, boxOf, same, wirePath, wireDistance, chooseCorner, tidy, change, parse, serialize, freeName, netlist};
 });
 
 })(defineAs("filter_ngspice/schematic"));
@@ -3319,24 +3903,38 @@ function(Str, Schematic, Editor, Plots, Chart, Numbers, DataGrid, Csv, Log, Spec
     const COLOURS = ['#0f6cbf', '#c2410c', '#15803d', '#7e22ce', '#b91c1c', '#0e7490'];
     const STRINGS = [
         'acamplitude', 'amplitude', 'analysis', 'axisfrequency', 'axistime', 'badmodel', 'badname', 'badplot',
-        'badvalue', 'board', 'chip', 'commandanalysis', 'commanddot', 'commandforbidden', 'commands', 'commandsungraded',
-        'copied', 'copy', 'copyfailed', 'copynetlist', 'copypagecode', 'current', 'cut', 'delete', 'details',
-        'downloadcsv', 'downloadlog', 'edit', 'exitfullscreen', 'frequency', 'from', 'fromfrequency', 'fullscreen',
-        'gain', 'gate', 'givenpart', 'gridhint', 'hidelog', 'hidepoints', 'high', 'hint', 'hintempty', 'hintplace', 'hintsim',
-        'hintwire', 'imaginarypart', 'inputnoise', 'inputresistance', 'kindac', 'kindacsweep', 'kindcustom', 'kinddc',
-        'kinddcsweep', 'kindop', 'kindpulse', 'kindsine', 'kindtran', 'level', 'low', 'measurements', 'mirror', 'model',
-        'modelexample', 'moveview', 'netlist', 'noacsource', 'nodata', 'nodename', 'nodistortion', 'noground',
-        'noparts', 'nopoles', 'nosweepsource', 'nothingtopaste', 'offset', 'ontime', 'openpin', 'outputnoise',
-        'outputresistance', 'partam', 'partc', 'partd', 'partgnd', 'parti', 'partic', 'partl', 'partlabel', 'partled', 'partname',
-        'partnmos', 'partnpn', 'partopamp', 'partpmos', 'partpnp', 'partr', 'parts', 'partv', 'partzener', 'paste',
-        'pasteskipped', 'period', 'pins', 'plotfailed', 'realpart', 'redo', 'reset', 'rotate', 'run', 'running',
-        'secondharmonic', 'select', 'selectedcount', 'sensitivity', 'shape', 'showlog', 'showpoints', 'signal',
-        'source', 'sparameters', 'spicetext', 'startempty', 'step', 'stoptime', 'supply', 'thirdharmonic', 'timeout',
-        'to', 'tofrequency', 'totalnoise', 'undo', 'unit', 'value', 'voltage', 'wire', 'zenervoltage', 'zoom',
-        'zoomfit', 'zoomin', 'zoomout', 'zoomwhole',
+        'badvalue', 'block', 'blockaswitch', 'blockcapacitoric', 'blockclimit', 'blockcmeter', 'blockcore',
+        'blockcpline', 'blockcpmlin', 'blockd_and', 'blockd_buffer', 'blockd_dff', 'blockd_dlatch', 'blockd_dt',
+        'blockd_fdiv', 'blockd_genlut', 'blockd_inverter', 'blockd_jkff', 'blockd_lut', 'blockd_nand', 'blockd_nor',
+        'blockd_open_c', 'blockd_open_e', 'blockd_or', 'blockd_osc', 'blockd_pulldown', 'blockd_pullup', 'blockd_pwm',
+        'blockd_ram', 'blockd_srff', 'blockd_srlatch', 'blockd_tff', 'blockd_to_real', 'blockd_tristate', 'blockd_xnor',
+        'blockd_xor', 'blockdelay', 'blockdivide', 'blockgain', 'blockhyst', 'blockilimit', 'blockinductoric',
+        'blockint', 'blocklcouple', 'blocklimit', 'blocklmeter', 'blockmemristor', 'blockmlin', 'blockmsopen',
+        'blockmult', 'blockmulti_input_pwl', 'blockoneshot', 'blockota', 'blockpotentiometer', 'blockpswitch',
+        'blockpwl', 'blockreal_delay', 'blockreal_gain', 'blockreal_to_v', 'blocks_xfer', 'blocksanalog',
+        'blocksdevices', 'blocksdigital', 'blockseegen', 'blocksidiode', 'blocksine', 'blockslew', 'blockslines',
+        'blocksquare', 'blocksummer', 'blocktline', 'blocktriangle', 'blockxfer', 'blockzener', 'board', 'chip',
+        'commandanalysis', 'commanddot', 'commandforbidden', 'commands', 'commandsungraded', 'copied', 'copy',
+        'copyfailed', 'copynetlist', 'copypagecode', 'current', 'cut', 'delete', 'details', 'downloadcsv',
+        'downloadlog', 'edit', 'exitfullscreen', 'fewerparts', 'formula', 'frequency', 'from', 'fromfrequency',
+        'fullscreen', 'gain', 'gainratio', 'gate', 'givenpart', 'gridhint', 'hidelog', 'hidepoints', 'high', 'hint',
+        'hintempty', 'hintplace', 'hintsim', 'hintwire', 'imaginarypart', 'inputnoise', 'inputresistance', 'kindac',
+        'kindacsweep', 'kindcustom', 'kinddc', 'kinddcsweep', 'kindop', 'kindpulse', 'kindsine', 'kindtran', 'level',
+        'low', 'measurements', 'mirror', 'model', 'modelexample', 'modeltype', 'moreparts', 'moveview', 'netlist',
+        'noacsource', 'nodata', 'nodename', 'nodistortion', 'noground', 'noparts', 'nopoles', 'nosweepsource',
+        'nothingtopaste', 'offset', 'ontime', 'openpin', 'optionalpins', 'outputnoise', 'outputresistance', 'partam',
+        'partb', 'partc', 'partcpl', 'partcsw', 'partd', 'parte', 'partf', 'partg', 'partgnd', 'parth', 'parti',
+        'partic', 'partk', 'partl', 'partlabel', 'partled', 'partltra', 'partname', 'partnjf', 'partnmf', 'partnmos',
+        'partnmos4', 'partnpn', 'partnvdmos', 'partopamp', 'partpjf', 'partpmf', 'partpmos', 'partpmos4', 'partpnp',
+        'partpvdmos', 'partr', 'parts', 'partsw', 'partt', 'parttxl', 'parturc', 'partv', 'partxs', 'partzener',
+        'paste', 'pasteskipped', 'period', 'pins', 'plotfailed', 'realpart', 'redo', 'reset', 'rotate', 'run',
+        'running', 'secondharmonic', 'select', 'selectedcount', 'sensitivity', 'shape', 'showlog', 'showpoints',
+        'signal', 'source', 'sparameters', 'spicetext', 'startempty', 'step', 'stoptime', 'supply', 'thirdharmonic',
+        'timeout', 'to', 'tofrequency', 'totalnoise', 'transconductance', 'transresistance', 'undo', 'unit', 'value',
+        'voltage', 'wire', 'zenervoltage', 'zoom', 'zoomfit', 'zoomin', 'zoomout', 'zoomwhole',
     ];
     // Raise this when vendor/worker.js changes: browsers keep the old file otherwise.
-    const WORKER_VERSION = 7;
+    const WORKER_VERSION = 8;
     let workerUrl = '';
     let worker = null;
     let chain = Promise.resolve();
