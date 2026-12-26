@@ -60,6 +60,11 @@ node scripts/shared/download-katex.js
 node scripts/shared/get-ngspice.mjs --samples docs/ngspice
 ```
 
+```bash
+python scripts\shared\lyx2docusaurus.py -o docs\ngspice-manual
+npm run build
+```
+
 # Template LABs (IIOT)
 
 - Empty
