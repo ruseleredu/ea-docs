@@ -176,6 +176,7 @@ const config: Config = {
     ],
   ],
 
+  clientModules: ["./src/prism-spice.js"],
   themeConfig: {
     // Replace with your project's social card
     image: "img/ELT82E-BannerCourse.png",
@@ -205,6 +206,7 @@ const config: Config = {
         "ini",
         "latex",
         "java",
+        "tcl",
       ],
     },
   } satisfies Preset.ThemeConfig,
