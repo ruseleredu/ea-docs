@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import "./styles.css";
 
@@ -29,6 +29,9 @@ export default function Ngspice({ kind = "netlist", children }) {
   const folder = useBaseUrl("/ngspice/");
   const host = useRef(null);
   const code = String(children).replace(/^\n+|\s+$/g, "");
+  // The text is there without JavaScript too, and for the search. It has to stay the same object: React writes it again over
+  // the circuit when it gets a new one, and the page is rendered again after every click on a link to a heading.
+  const html = useMemo(() => ({ __html: `<pre>${escapeHtml(code)}</pre>` }), [code]);
 
   useEffect(() => {
     const place = host.current;
@@ -46,12 +49,9 @@ export default function Ngspice({ kind = "netlist", children }) {
       .then((viewer) => viewer.init())
       .catch((error) => console.error(error));
     return () => place.replaceChildren();
-  }, [kind, code, folder]);
+  }, [kind, code, folder, html]);
 
-  // The text is there without JavaScript too, and for the search.
-  return (
-    <div className="ngspice-host" ref={host} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `<pre>${escapeHtml(code)}</pre>` }} />
-  );
+  return <div className="ngspice-host" ref={host} suppressHydrationWarning dangerouslySetInnerHTML={html} />;
 }
 
 const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
