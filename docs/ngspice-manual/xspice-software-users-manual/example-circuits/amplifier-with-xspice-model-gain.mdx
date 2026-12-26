@@ -1,0 +1,70 @@
+---
+title: "23.1 Amplifier with XSPICE model ‘gain’"
+sidebar_label: "23.1 Amplifier with XSPICE model ‘gain’"
+sidebar_position: 2
+custom_edit_url: null
+---
+
+The circuit, as has been shown in Fig. [22.2](../execution-procedures/simulation-and-modeling-overview.mdx#cap-example-circuit-2), is extended here by using the XSPICE code model `gain`. The ngspice circuit description for this circuit is shown below.
+
+Example:
+
+```spice
+A transistor amplifier circuit
+*
+.tran 1e-5 2e-3
+*
+vin 1 0 0.0 ac 1.0 sin(0 1 1k)
+*
+ccouple 1 in 10uF
+rzin in 0 19.35k
+*
+aamp in aout gain_block
+.model gain_block gain (gain = -3.9 out_offset = 7.003)
+*
+rzout aout coll 3.9k
+rbig coll 0 1e12
+*
+.end
+```
+
+Notice the component ‘aamp’. This is an XSPICE code model device. All XSPICE code model devices begin with the letter ‘a’ to distinguish them from other ngspice devices. The actual code model used is referenced through a user-defined identifier at the end of the line - in this case `gain_block`. The type of code model used and its parameters appear on the associated `.model` card. In this example, the gain has been specified as -3.9 to approximate the gain of the transistor amplifier, and the output offset (out\_offset) has been set to 7.003 according to the DC bias point information obtained from the DC analysis in Example 1 from Chapter [22](../execution-procedures/index.mdx).
+
+Notice also that input and output impedances of the one-transistor amplifier circuit are modeled with the resistors ‘rzin’ and ‘rzout’, since the `gain` code model defaults to an ideal voltage-input, voltage-output device with infinite input impedance and zero output impedance.
+
+Lastly, note that a special resistor ‘rbig’ with value ‘1e12’ has been included at the opposite side of the output impedance resistor ‘rzout’. This resistor is required by ngspice's matrix solution formula. Without it, the resistor ‘rzout’ would have only one connection to the circuit, and an ill-formed matrix could result. One way to avoid such problems without adding resistors explicitly is to use the ngspice ‘rshunt’ option described in this document under ngspice Syntax Extensions/General Enhancements.
+
+To simulate this circuit, copy the file `xspice_c2.cir` from the directory /src/xspice/examples into a directory in your account.
+
+```bash
+$ cp /examples/xspice/xspice_c2.cir xspice_c2.cir
+```
+
+Invoke the simulator on this circuit:
+
+```bash
+$ ngspice xspice_c2.cir
+```
+
+After a few moments, you should see the ngspice prompt:
+
+```spice
+ngspice 1 ->
+```
+
+Now issue the `run` command and when the prompt returns, issue the `plot` command to examine the voltage at the node ‘coll’.
+
+```spice
+ngspice 1 -> run
+ngspice 2 -> plot coll
+```
+
+The resulting waveform closely matches that from the original transistor amplifier circuit simulated in Example 1.
+
+When you are done, enter the `quit` command to leave the simulator and return to the command line.
+
+```spice
+ngspice 3 -> quit
+```
+
+Using the `rusage` command, you can verify that this abstract model of the transistor amplifier runs somewhat faster than the full circuit of Example 1. This is because the code model is less complex computationally. This demonstrates one important use of XSPICE code models - to reduce run time by modeling circuits at a higher level of abstraction. Speed improvements vary and are most pronounced when a large amount of low-level circuitry can be replaced by a small number of code models and additional components.

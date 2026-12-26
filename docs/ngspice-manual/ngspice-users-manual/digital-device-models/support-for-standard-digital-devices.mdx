@@ -1,0 +1,35 @@
+---
+title: "10.2 Support for standard digital devices"
+sidebar_label: "10.2 Support for standard digital devices"
+sidebar_position: 3
+custom_edit_url: null
+---
+
+The digital primitives (U devices) are the basic building blocks of the models for digital ICs used in ngspice. An example of a simple subcircuit model for a And Gate is listed below:
+
+Example: 74LV08A Quad 2-Input And Gate
+
+```spice
+* ------------------------- 74LV08A ------
+*  Quad 2-Input And Gate
+*
+*  TI PDF File
+*  bss    2/21/03
+*
+.SUBCKT 74LV08A  1A 1B 1Y
++     optional: DPWR_3V=$G_DPWR_3V DGND_3V=$G_DGND_3V
++     params: MNTYMXDLY=0 IO_LEVEL=0
+
+U1 and(2) DPWR_3V DGND_3V
++     1A 1B 1Y
++     DLY_LV08 IO_LV-A MNTYMXDLY={MNTYMXDLY} IO_LEVEL={IO_LEVEL}
+
+.model DLY_LV08 ugate
++ (tplhTY=7.5ns tplhMX=12.3ns tphlTY=7.5ns tphlMX=12.3ns)
+
+.ENDS  74LV08A
+```
+
+The circuit example `ex4.cir` in [ngspice/examples/digital/digital\_devices](https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/examples/digital/digital_devices), together with the stimulus file `ex4.stim` presents a fully digital, event based full-adder simulation with 74xx series ICs. The internal plotting capability of ngspice is used. `ex5.cir` with the stimulus file `ex5.stim` demonstrates the conversion of a D-Type Flip-Flop. `ex283.cir` is a 74283 4-bit full adder, with stimulus and involving [GTKWave](https://gtkwave.sourceforge.net/) for plotting. Also, there are several new examples illustrating LOGICEXP and PINDLY.
+
+A set of such models for the 74xx devices currently supported by ngspice is available from the [ngspice models](https://ngspice.sourceforge.io/modelparams.html) as [74xx-models.7z](https://ngspice.sourceforge.io/model-parameters/74xx-models.7z), derived from the Micro-Cap library.

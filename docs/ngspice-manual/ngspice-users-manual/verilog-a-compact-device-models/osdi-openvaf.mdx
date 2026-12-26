@@ -1,0 +1,10 @@
+---
+title: "9.2 OSDI/OpenVAF"
+sidebar_label: "9.2 OSDI/OpenVAF"
+sidebar_position: 3
+custom_edit_url: null
+---
+
+OSDI is a simulator independent interface for device models. Since ngspice-39 ngspice contains an adapter for this interface, it is included by default (see the configure option `--disable-osdi` in [28.1.8.1](../../miscellaneous/compilation-notes/ngspice-installation-under-linux-and-other-unixes.mdx#subsec-options-specific-to)).
+
+OpenVAF compiles Verilog-A model files into shared libraries (`*.osdi`) that conform to the OSDI interface. The model code has to comply with the [Verilog-AMS LRM 2.x](https://www.accellera.org/images/downloads/standards/v-ams/VAMS-LRM-2-4.pdf). OpenVAF is maintained as [OpenVAF-reloaded](https://github.com/arpadbuermen/OpenVAF) (executable `openvaf-r`), where also the binaries for Linux and MS Windows are offered for download. Small signal noise analysis is supported. The CMC reference results for QA checks are available to CMC members only. Therefore the models could not be checked against them in ngspice.

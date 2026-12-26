@@ -1,0 +1,64 @@
+---
+title: "22.2 Circuit Description Syntax"
+sidebar_label: "22.2 Circuit Description Syntax"
+sidebar_position: 3
+custom_edit_url: null
+---
+
+If you need to debug a simulation, if you are planning to develop your own models, or if you are using the XSPICE simulator through the control language user interface, you will need to become familiar with the circuit description language.
+
+The previous sections presented example circuit description input files. The following sections provide more detail on XSPICE circuit descriptions with particular emphasis on the syntax for creating and using models. First, the language and syntax of the ngspice simulator are described and references to additional information are given. Next, XSPICE extensions to the ngspice syntax are detailed. Finally, various enhancements to ngspice operation are discussed including polynomial sources, arbitrary phase sources, supply ramping, matrix conditioning, convergence options, and debugging support.
+
+## 22.2.1 XSPICE Syntax Extensions \{#xspice-syntax-extensions}
+
+In the preceding discussion, ngspice syntax was reviewed, and those features of ngspice that are specifically supported by the XSPICE simulator were enumerated. In addition to these features, there exist extensions to the ngspice capabilities that provide much more flexibility in describing and simulating a circuit. The following sections describe these capabilities, as well as the syntax required to make use of them.
+
+### 22.2.1.1 Convergence Debugging Support \{#convergence-debugging-support}
+
+When a simulation is failing to converge, the simulator can be asked to return convergence diagnostic information that may be useful in identifying the areas of the circuit in which convergence problems are occurring. When running through the interactive user interface, these messages are written directly to the terminal.
+
+### 22.2.1.2 Digital Nodes \{#digital-nodes}
+
+Support is included for digital nodes that are simulated by an event-driven algorithm. Because the event-driven algorithm is faster than the standard SPICE matrix solution algorithm, and because all `digital`, `real`, `int` and User-Defined Node types make use of the event-driven algorithm, reduced simulation time for circuits that include these models can be anticipated compared to simulation of the same circuit using analog code models and nodes.
+
+### 22.2.1.3 User-Defined Nodes \{#user-defined-nodes}
+
+Support is provided for User Defined Nodes that operate with the event-driven algorithm. These nodes allow the passing of arbitrary data structures among models. The real and integer node types supplied with XSPICE are actually predefined User-Defined Node types.
+
+### 22.2.1.4 Supply Ramping \{#supply-ramping}
+
+A supply ramping function is provided by the simulator as an option to a transient analysis to simulate the turn-on of power supplies to a board level circuit. To enable this option, the compile time flag **XSPICE\_EXP** has to be set, e.g. by adding `CFLAGS="-DXSPICE_EXP"` to the ./configure command line. The supply ramping function linearly ramps the values of all independent sources and the capacitor and inductor code models (code model extension) with initial conditions toward their final value at a rate that you define. A complete ngspice deck example of usage of the **`ramptime`** option is shown below.
+
+Example:
+
+```spice
+Supply ramping option
+*
+* This circuit demonstrates the use of the option
+* "ramptime" that ramps independent sources and the
+* capacitor and inductor initial conditions from
+* zero to their final value during the time period
+* specified.
+*
+*
+.tran 0.1 5
+.option ramptime=0.2
+* a1 1 0 cap
+.model cap capacitor (c=1000uf ic=1)
+r1 1 0 1k
+*
+a2 2 0 ind
+.model ind inductor (l=1H ic=1)
+r2 2 0 1.0
+*
+v1 3 0 1.0
+r3 3 0 1k
+*
+i1 4 0 1e-3
+r4 4 0 1k
+*
+v2 5 0 0.0 sin(0 1 0.3 0 0 45.0)
+r5 5 0 1k
+*
+.end
+```

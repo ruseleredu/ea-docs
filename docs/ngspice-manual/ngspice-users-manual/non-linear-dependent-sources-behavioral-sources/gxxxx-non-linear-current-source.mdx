@@ -1,0 +1,109 @@
+---
+title: "5.3 Gxxxx: non-linear current source"
+sidebar_label: "5.3 Gxxxx: non-linear current source"
+sidebar_position: 4
+custom_edit_url: null
+---
+
+## 5.3.1 CUR \{#cur}
+
+General form:
+
+```spice
+GXXXXXXX n+ n- cur='expr' <m=val>
+```
+
+Examples:
+
+```spice
+G51 55 225 cur = 'V(3)*V(3)-Offs'
+```
+
+**Expression** may be an equation or an expression containing node voltages or branch currents (in the form of i(vm)) and any other terms as given for the B source and described in Chapt. [5.1](./bxxxx-nonlinear-dependent-source-asrc.mdx). It may contain parameters ([2.11.1](../circuit-description/param-parametric-netlists.mdx#subsec-param)) and special variables ([5.1.2](./bxxxx-nonlinear-dependent-source-asrc.mdx#subsec-special-b-source-variables)). `m` is an optional multiplier to the output current. `val` may be a numerical value or an expression according to [2.11.5](../circuit-description/param-parametric-netlists.mdx#subsec-syntax-of-expressions) containing only references to other parameters (no node voltages or branch currents!), because it is evaluated before the simulation commences.
+
+## 5.3.2 VALUE \{#value}
+
+Optional syntax:
+
+```spice
+GXXXXXXX n+ n- value='expr' <m=val>
+```
+
+Examples:
+
+```spice
+G51 55 225 value = 'V(3)*V(3)-Offs'
+```
+
+The '=' sign is optional.
+
+## 5.3.3 TABLE \{#table}
+
+A data entry by a tabulated listing is available with syntax similar to the E-Source (see Chapt. [5.2.3](./exxxx-non-linear-voltage-source.mdx#subsec-table)).
+
+Syntax for data entry from table:
+
+```spice
+Gxxx n1 n2 TABLE  {expression} =
++  (x0, y0) (x1, y1) (x2, y2) <m=val>
+```
+
+Example (simple comparator with current output and voltage control):
+
+```spice
+GCMP 0 11 TABLE {V(10,9)} = (-5MV, 0V) (5MV, 5V)
+R 11 0 1k
+```
+
+`m` is an optional multiplier to the output current. `val` may be a numerical value or an expression according to [2.11.5](../circuit-description/param-parametric-netlists.mdx#subsec-syntax-of-expressions) containing only references to other parameters (no node voltages or branch currents!), because it is evaluated before the simulation commences. An '=' sign may follow the keyword `TABLE`.
+
+## 5.3.4 POLY \{#poly}
+
+see E-Source at Chapt. [5.5](./poly-sources.mdx).
+
+## 5.3.5 LAPLACE \{#laplace}
+
+See E-Source, Chapt. [5.2.5](./exxxx-non-linear-voltage-source.mdx#subsec-laplace) , for an equivalent code model replacement.
+
+## 5.3.6 FREQ \{#freq}
+
+See E-Source, Chapt.[5.2.6](./exxxx-non-linear-voltage-source.mdx#subsec-freq) , for an equivalent code model replacement.
+
+## 5.3.7 Example \{#example}
+
+An example file is given below.
+
+Example input file:
+
+```spice
+VCCS, VCVS, non-linear dependency
+.param Vi=1
+.param Offs='0.01*Vi'
+* VCCS depending on V(3)
+B21 int1 0 V = V(3)*V(3)
+G1 21 22 int1 0 1
+* measure current through VCCS
+vm 22 0 dc 0
+R21 21 0 1
+* new VCCS depending on V(3)
+G51 55 225 cur = 'V(3)*V(3)-Offs'
+* measure current through VCCS
+vm5 225 0 dc 0
+R51 55 0 1
+* VCVS depending on V(3)
+B31 int2 0 V = V(3)*V(3)
+E1 1 0 int2 0 1
+R1 1 0 1
+* new VCVS depending on V(3)
+E41 4 0 vol = 'V(3)*V(3)-Offs'
+R4 4 0 1
+* control voltage
+V1 3 0 PWL(0 0 100u {Vi})
+.control
+unset askquit
+tran 10n 100u uic
+plot i(E1) i(E41)
+plot i(vm) i(vm5)
+.endc
+.end
+```

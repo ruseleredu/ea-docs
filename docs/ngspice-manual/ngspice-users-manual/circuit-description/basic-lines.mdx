@@ -1,0 +1,108 @@
+---
+title: "2.4 Basic lines"
+sidebar_label: "2.4 Basic lines"
+sidebar_position: 5
+custom_edit_url: null
+---
+
+## 2.4.1 .TITLE line \{#subsec-title-line}
+
+Examples:
+
+```spice
+POWER AMPLIFIER CIRCUIT
+* additional lines following
+*...
+
+Test of CAM cell
+* additional lines following
+*...
+```
+
+The title line must be the first in the input file. Its contents are printed verbatim as the heading for each section of output.
+
+As an alternative, you may place a `.TITLE <any title>` line anywhere in your input deck. The first line of your input deck will be overridden by the contents of this line following the .TITLE statement.
+
+.TITLE line example:
+
+```spice
+******************************
+* additional lines following
+*...
+.TITLE Test of CAM cell
+* additional lines following
+*...
+```
+
+will internally be replaced by
+
+Internal input deck:
+
+```spice
+Test of CAM cell
+* additional lines following
+*...
+*TITLE Test of CAM cell
+* additional lines following
+*...
+```
+
+## 2.4.2 .END Line \{#subsec-end-line}
+
+Examples:
+
+```spice
+.end
+```
+
+The `.end` line must always be the last in the input file. Note that the period is an integral part of the name.
+
+## 2.4.3 Comments \{#comments}
+
+General Form:
+
+```spice
+* <any comment>
+```
+
+Examples:
+
+```spice
+* RF=1K Gain should be 100
+* Check open-loop gain and phase margin
+```
+
+The asterisk in the first column indicates that this line is a comment line. Comment lines may be placed anywhere in the circuit description.
+
+## 2.4.4 End-of-line comments \{#end-of-line-comments}
+
+General Form:
+
+```spice
+<any command> $ <any comment>
+<any command> ; <any comment>
+```
+
+Examples:
+
+```spice
+RF2=1K $ Gain should be 100
+C1=10p ; Check open-loop gain and phase margin
+.param n1=1 //new value
+```
+
+ngspice supports comments that begin with double characters ‘`$` ' (dollar plus space) or ‘`//`'. For readability you should precede each comment character with a space. ngspice will accept the single character ‘`$`'.
+
+Please note that the ‘\$’ character is not a valid end-of-line comment delimiter, if the PSPICE compatibility mode ([12.11.5](../starting-ngspice/compatibility.mdx#subsec-compatibility-mode-1)) has been chosen. Then '\$' becomes an ordinary character.
+
+## 2.4.5 Continuation lines \{#continuation-lines}
+
+General Form:
+
+```spice
+<any command>
++ <continuation of any command> ; some comment
++ <further continuation of any command>
+```
+
+If input lines get overly long, they may be split into two or more lines (e.g. for better readability). Internally they will be merged into a single line. Each follow-up line starts with character '+' plus additional space. Follow-up lines have to follow immediately after each other. End-of-line comments will be ignored. Lines may also be continued by ending the line with two backslashes, as used in Unix shells. The following lines do not allow using continuation lines: `.title`, `.lib`, and `.include`.

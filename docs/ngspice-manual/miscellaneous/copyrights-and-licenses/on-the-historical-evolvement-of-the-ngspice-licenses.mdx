@@ -1,0 +1,78 @@
+---
+title: "29.4 On the historical evolvement of the ngspice licenses"
+sidebar_label: "29.4 On the historical evolvement of the ngspice licenses"
+sidebar_position: 5
+custom_edit_url: null
+---
+
+The SPICE license is the **‘Modified’ BSD license**, (see [Spice link at UCB](http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm)). The original Spice3f5 had been released under the 4-clause BSD (the original BSD license), which has been modified by UCB towards the now commonn 3-clause BSD. ngspice adopts this ‘Modified’ BSD license for all of its source code (except for tclspice, and numparam that are under LGPLv2, and XSPICE, which is in the public domain (see [29.4.4](#subsec-xspice)))**.**
+
+## 29.4.1 XSPICE SOFTWARE (documentation) copyright \{#xspice-software-documentation-copyright}
+
+Code added to SPICE3 to create the XSPICE Simulator and the XSPICE Code Model Subsystem was developed at the Computer Science and Information Technology Laboratory, Georgia Tech Research Institute, Atlanta GA, and is covered by license agreement the following copyright:
+
+Copyright © 1992 Georgia Tech Research Corporation All Rights Reserved. This material may be reproduced by or for the U.S. Government pursuant to the copyright license under the clause at DFARS 252.227-7013 (Oct. 1988)
+
+Refer to U.C. Berkeley and Georgia Tech license agreements for additional information.
+
+This license is now superseded by Chapt. [29.4.4](#subsec-xspice)
+
+## 29.4.2 CIDER RESEARCH SOFTWARE AGREEMENT (superseded by [29.4.3](#subsec-new-modified-bsd)) \{#cider-research-software-agreement-superseded-by}
+
+This chapter specifies the terms under which the CIDER software and documentation coming with the original distribution are provided. This agreement is superseded by [29.4.3](#subsec-new-modified-bsd), the ‘modified’ BSD license.
+
+Software is distributed as is, completely without warranty or service support. The University of California and its employees are not liable for the condition or performance of the software.
+
+The University does not warrant that it owns the copyright or other proprietary rights to all software and documentation provided under this agreement, notwithstanding any copyright notice, and shall not be liable for any infringement of copyright or proprietary rights brought by third parties against the recipient of the software and documentation provided under this agreement.
+
+THE UNIVERSITY OF CALIFORNIA HEREBY DISCLAIMS ALL IMPLIED WARRANTIES, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE UNIVERSITY IS NOT LIABLE FOR ANY DAMAGES INCURRED BY THE RECIPIENT IN USE OF THE SOFTWARE AND DOCUMENTATION, INCLUDING DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES.
+
+The University of California grants the recipient the right to modify, copy, and redistribute the software and documentation, both within the recipient's organization and externally, subject to the following restrictions:
+
+(a) The recipient agrees not to charge for the University of California code itself. The recipient may, however, charge for additions, extensions, or support.
+
+(b) In any product based on the software, the recipient agrees to acknowledge the research group that developed the software. This acknowledgment shall appear in the product documentation.
+
+(c) The recipient agrees to obey all U.S. Government restrictions governing redistribution or export of the software and documentation.
+
+All BSD licenses have been changed to the ‘modified’ BSD license by UCB in 1999 (see Chapt. [29.4.3](#subsec-new-modified-bsd)).
+
+## 29.4.3 ‘Modified’ BSD license \{#subsec-new-modified-bsd}
+
+All ‘old’ BSD licenses (of SPICE or CIDER) have been changed to the ‘modified’ BSD license according to the following publication <br />(see [ftp://ftp.cs.berkeley.edu/pub/4bsd/README.Impt.License.Change](ftp://ftp.cs.berkeley.edu/pub/4bsd/README.Impt.License.Change)):
+
+July 22, 1999
+
+To All Licensees, Distributors of Any Version of BSD:
+
+As you know, certain of the Berkeley Software Distribution (‘BSD’) source code files require that further distributions of products containing all or portions of the software, acknowledge within their advertising materials that such products contain software developed by UC Berkeley and its contributors.
+
+Specifically, the provision reads:
+
+‘3. All advertising materials mentioning features or use of this software must display the following acknowledgment: This product includes software developed by the University of California, Berkeley and its contributors.’
+
+Effective immediately, licensees and distributors are no longer required to include the acknowledgment within advertising materials. Accordingly, the foregoing paragraph of those BSD Unix files containing it is hereby deleted in its entirety.
+
+William Hoskins
+
+Director, Office of Technology Licensing
+
+University of California, Berkeley
+
+## 29.4.4 XSPICE \{#subsec-xspice}
+
+According to [https://web.archive.org/web/20161030172156/http://users.ece.gatech.edu/\~mrichard/Xspice/](https://web.archive.org/web/20161030172156/http://users.ece.gatech.edu/~mrichard/Xspice/) (as of Feb. 2012) the XSPICE source code and documentation have been put into the public domain by the Georgia Institute of Technology.
+
+## 29.4.5 OSDI \{#osdi}
+
+The OSDI interface to OpenVAF-compiled device models is licensed according to the Mozilla Public License, v. 2.0.(see [https://mozilla.org/MPL/2.0/](https://mozilla.org/MPL/2.0/)).
+
+## 29.4.6 tclspice, numparam \{#tclspice-numparam}
+
+Both software packages are copyrighted and are released under LGPLv2 <br />(see [http://www.gnu.org/licenses/lgpl-2.1.html](http://www.gnu.org/licenses/lgpl-2.1.html)).
+
+## 29.4.7 Linking to GPLd libraries (e.g. readline, fftw, table.cm): \{#linking-to-gpld-libraries-e-g-readline-fftw-table-cm}
+
+The readline manual at [http://tiswww.case.edu/php/chet/readline/rltop.html](http://tiswww.case.edu/php/chet/readline/rltop.html) states: Readline is free software, distributed under the terms of the GNU General Public License, version 3. This means that if you want to use Readline in a program that you release or distribute to anyone, the program must be free software and have a GPL-compatible license.
+
+According to [http://www.gnu.org/licenses/license-list.html](http://www.gnu.org/licenses/license-list.html), the **modified BSD license**, thus also the ngspice license, belongs to the family of **GPL-Compatible Free Software Licenses**. Therefore the linking restrictions to readline, which have existed with the old BSD license, are no longer in effect.

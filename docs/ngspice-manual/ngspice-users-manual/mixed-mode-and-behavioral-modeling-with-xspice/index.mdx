@@ -1,0 +1,22 @@
+---
+title: "8 Mixed-Mode and Behavioral Modeling with XSPICE"
+sidebar_label: "8 Mixed-Mode and Behavioral Modeling with XSPICE"
+sidebar_position: 11
+custom_edit_url: null
+---
+
+Ngspice implements XSPICE extensions for behavioral and mixed-mode (analog and digital) modeling. In the XSPICE framework this is referred to as code level modeling. Behavioral modeling may benefit dramatically because XSPICE offers a means to add analog functionality programmed in C. Many examples (amplifiers, oscillators, filters ...) are presented in the following. Even more flexibility is available because you may define your own models and use them in addition and in combination with all the already existing ngspice functionality. Digital and mixed mode simulation is sped up significantly by simulating the digital part in an event driven manner, in that state equations use only a few allowed states and are evaluated only during switching, and not continuously in time and signal as in a pure analog simulator.
+
+This chapter describes the predefined models available in ngspice, stemming from the original XSPICE simulator or being added to enhance the usability. The instructions for writing new code models are given in Chapt. [24](../../xspice-software-users-manual/code-models-and-user-defined-nodes/index.mdx).
+
+To make use of the XSPICE extensions, you need to compile them in. Linux, CYGWIN, MINGW and other users may add the flag `--enable-xspice` to their `./configure` command and then recompile. The pre-built ngspice for Windows distribution has XSPICE already enabled. For detailed compiling instructions see Chapt. [28.1](../../miscellaneous/compilation-notes/ngspice-installation-under-linux-and-other-unixes.mdx).
+
+## Contents \{#contents}
+
+- [8.1 Code Model Element & .MODEL Cards](./code-model-element-model-cards.mdx)
+- [8.2 Analog Models](./analog-models.mdx)
+- [8.3 Hybrid Models](./hybrid-models.mdx)
+- [8.4 Digital Models](./digital-models.mdx)
+- [8.5 Transmission lines models](./transmission-lines-models.mdx)
+- [8.6 Predefined Node Types for event driven simulation](./predefined-node-types-for-event-driven-simulation.mdx)
+- [8.7 Automatic insertion of bridging devices](./automatic-insertion-of-bridging-devices.mdx)

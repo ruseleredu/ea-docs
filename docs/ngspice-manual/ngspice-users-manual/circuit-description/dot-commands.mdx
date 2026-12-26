@@ -1,0 +1,51 @@
+---
+title: "2.2 Dot commands"
+sidebar_label: "2.2 Dot commands"
+sidebar_position: 3
+custom_edit_url: null
+---
+
+This section summarizes all dot commands available in ngspice, with links to their detailed presentation, in alphabetical order. Control section (or interactive) commands are listed and explained in chapter [13.5](../interactive-interpreter/commands.mdx).
+
+- **`.AC`** start an ac simulation ([11.3.1](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-ac-small-signal-ac)).
+- **`.CONTROL`** start a .control section ([12.4.3](../starting-ngspice/starting-options.mdx#subsec-interactive-mode-with)).
+- **`.CSPARAM`** define parameter(s) made available in a control section ([2.13](./csparam.mdx)).
+- **`.DC`** start a dc simulation ([11.3.2](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-dc-dc-transfer)).
+- **`.DISTO`** start a distortion analysis simulation ([11.3.3](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-disto-distortion-analysis)).
+- **`.ELSE`** conditional branching in the netlist ([2.15](./if-condition-controlled-netlist.mdx)).
+- **`.ELSEIF`** conditional branching in the netlist ([2.15](./if-condition-controlled-netlist.mdx)).
+- **`.END`** end of the netlist ([2.4.2](./basic-lines.mdx#subsec-end-line)).
+- **`.ENDC`** end of the .control section ([12.4.3](../starting-ngspice/starting-options.mdx#subsec-interactive-mode-with)).
+- **`.ENDIF`** conditional branching in the netlist ([2.15](./if-condition-controlled-netlist.mdx)).
+- **`.ENDS`** end of subcircuit definition ([2.6.2](./subckt-subcircuits.mdx#subsec-ends-line)).
+- **`.FOUR`** Fourier analysis of transient simulation output ([11.6.4](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-four-fourier-analysis)).
+- **`.FUNC`** define a function ([2.12](./func.mdx)).
+- **`.GLOBAL`** define global nodes ([2.7](./global.mdx)).
+- **`.IC`** set initial conditions ([11.2.2](../analyses-and-output-control-batch-mode/initial-conditions.mdx#subsec-ic-set-initial)).
+- **`.IF`** conditional branching in the netlist ([2.15](./if-condition-controlled-netlist.mdx)).
+- **`.INCLUDE`** include part of the netlist ([2.8](./include.mdx)).
+- **`.INCPSLT`** include part of the netlist with compatibility mode `'pslt'` ([2.9](./incpslt.mdx), [12.11.4.2](../starting-ngspice/compatibility.mdx#subsec-incpslt)).
+- **`.LIB`** include a library ([2.10](./lib.mdx)).
+- **`.MEAS`** measurements during the simulation ([11.4](../analyses-and-output-control-batch-mode/measurements-after-ac-dc-and-transient-analysis.mdx)).
+- **`.MODEL`** list of device model parameters ([2.5](./model-device-models.mdx)).
+- **`.NODESET`** set initial conditions ([11.2.1](../analyses-and-output-control-batch-mode/initial-conditions.mdx#subsec-nodeset)).
+- **`.NOISE`** start a noise simulation ([11.3.4](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-noise-noise-analysis)).
+- **`.OP`** start an operating point simulation ([11.3.5](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-op-operating-point)).
+- **`.OPTIONS`** set simulator options ([11.1](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx)).
+- **`.PARAM`** define parameter(s) ([2.11](./param-parametric-netlists.mdx)).
+- **`.PLOT`** printer plot during batch simulation ([11.6.3](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-plot-lines)).
+- **`.PRINT`** tabular listing during batch simulation ([11.6.2](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-print-lines)).
+- **`.PROBE`** save device currents, voltages and differential voltages ([11.6.5](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-probe-name-vector-s)).
+- **`.PSS`** start a periodic steady state analysis ([11.3.12](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-pss-periodic-steady-state-analysis)).
+- **`.PZ`** start a pole-zero analysis simulation ([11.3.6](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-pz-pole-zero-analysis)).
+- **`.SAVE`** name simulation result vectors to be saved ([11.6.1](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-save-lines)).
+- **`.SENS`** start a sensitivity analysis ([11.3.7](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sens)).
+- **`.SNDPARAM`** provide data for writing a sound file ([11.6.8](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-sndparam-sndprint-write)).
+- **`.SNDPRINT`** write a sound file ([11.6.8](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-sndparam-sndprint-write)).
+- **`.SP`** S parameter analysis ([11.3.8](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sp-s-parameter)).
+- **`.SUBCKT`** start of subcircuit definitions ([2.6](./subckt-subcircuits.mdx)).
+- **`.TEMP`** set the ciruit temperature ([2.14](./temp.mdx)).
+- **`.TF`** start a transfer function analysis ([11.3.9](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-tf-transfer-function)).
+- **`.TITLE`** title of the netlist ([2.4.1](./basic-lines.mdx#subsec-title-line)).
+- **`.TRAN`** start a transient simulation ([11.3.10](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-tran-transient-analysis)).
+- **`.WIDTH`** width of printer plot ([11.6.7](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-width)).

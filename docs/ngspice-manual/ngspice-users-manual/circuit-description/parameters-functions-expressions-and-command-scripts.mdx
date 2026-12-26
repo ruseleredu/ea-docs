@@ -1,0 +1,24 @@
+---
+title: "2.16 Parameters, functions, expressions, and command scripts"
+sidebar_label: "2.16 Parameters, functions, expressions, and command scripts"
+sidebar_position: 17
+custom_edit_url: null
+---
+
+In ngspice there are several ways to describe functional dependencies. In fact there are three independent function parsers, being active before, during, and after the simulation. So it might be due to have a few words on their interdependence.
+
+## 2.16.1 Parameters \{#subsec-parameters}
+
+Parameters (Chapt. [2.11.1](./param-parametric-netlists.mdx#subsec-param)) and functions, either defined within the `.param` statement or with the `.func` statement (Chapt. [2.12](./func.mdx)) are evaluated **before** any simulation is started, that is during the setup of the input and the circuit. Therefore these statements may not contain any simulation output (voltage or current vectors), because it is simply not yet available. The syntax is described in Chapt. [2.11.5](./param-parametric-netlists.mdx#subsec-syntax-of-expressions). During the circuit setup all functions are evaluated, all parameters are replaced by their resulting numerical values. Thus it will not be possible to get feedback from a later stage (during or after simulation) to change any of the parameters.
+
+## 2.16.2 Nonlinear sources \{#nonlinear-sources}
+
+During the simulation, the B source (Chapt. [5](../non-linear-dependent-sources-behavioral-sources/index.mdx)) and their associated E and G sources, as well as some devices (R, C, L) may contain expressions. These expressions may contain parameters from above (evaluated immediately upon ngspice start up), numerical data, predefined functions, but also node voltages and branch currents resulting from the simulation. The source or device values are continuously updated **during** the simulation. Therefore the sources are powerful tools to define non-linear behavior, you may even create new ‘devices’ by yourself. Unfortunately the expression syntax (see Chapt. [5.1](../non-linear-dependent-sources-behavioral-sources/bxxxx-nonlinear-dependent-source-asrc.mdx)) and the predefined functions may deviate from the ones for parameters listed in [2.11.1](./param-parametric-netlists.mdx#subsec-param).
+
+## 2.16.3 Control commands, Command scripts \{#control-commands-command-scripts}
+
+Commands, as described in detail in Chapt. [13.5](../interactive-interpreter/commands.mdx), may be used interactively, but also as a command script enclosed in `.control ... .endc` lines. The scripts may contain expressions (see Chapt. [13.2](../interactive-interpreter/expressions-functions-and-constants.mdx)). The expressions may work upon simulation output vectors (of node voltages, branch currents), as well as upon predefined or user defined vectors and variables, and are invoked **after** the simulation. Parameters from [2.11.1](./param-parametric-netlists.mdx#subsec-param) defined by the `.param` statement are not allowed in these expressions. However you may define such parameters with `.csparam` ([2.13](./csparam.mdx)). Again the expression syntax (see Chapt. [13.2](../interactive-interpreter/expressions-functions-and-constants.mdx)) will deviate from the one for parameters or B sources listed in [2.11.1](./param-parametric-netlists.mdx#subsec-param) and [5.1](../non-linear-dependent-sources-behavioral-sources/bxxxx-nonlinear-dependent-source-asrc.mdx).
+
+If you want to use parameters from [2.11.1](./param-parametric-netlists.mdx#subsec-param) inside your control script, you may use `.csparam` ([2.13](./csparam.mdx)) or apply a trick by defining a voltage source with the parameter as its value, and then have it available as a vector (e.g. after a transient simulation) with a then constant output (the parameter). A feedback from here back into parameters ([2.16.1](#subsec-parameters)) is never possible. Also you cannot access non-linear sources of the preceding simulation. However you may start a first simulation inside your control script, then evaluate its output using expressions, change some of the element or model parameters with the `alter` and `altermod` statements (see Chapt. [13.5.3](../interactive-interpreter/commands.mdx#subsec-alter-change-a)) and then automatically start a new simulation.
+
+Expressions and scripting are powerful tools within ngspice, and we will enhance the examples given in Chapt. [17](../example-circuits/index.mdx) continuously to describe these features.

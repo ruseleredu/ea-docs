@@ -1,0 +1,18 @@
+---
+title: "14.2 MS Windows Console"
+sidebar_label: "14.2 MS Windows Console"
+sidebar_position: 3
+custom_edit_url: null
+---
+
+If the `--with-wingui` flag for ./configure under MINGW is omitted (see [28.2.4](../../miscellaneous/compilation-notes/ngspice-compilation-under-windows-os.mdx#subsec-ngspice-mingw-or)) or console\_debug or console\_release is selected in the MS Visual Studio configuration manager, then ngspice will compile without any internal graphical input or output capability. This may be useful if you apply ngspice in a pipe inside the MSYS window, or use it being called from another program, and just generating output files from a given input. The `plot` ([13.5.56](../interactive-interpreter/commands.mdx#subsec-plot-plot-values)) command will not work and leads to an error message. In the MS Windows release of ngspice its binary is distributed as `ngspice_con.exe`.
+
+Only on the ngspice console binary in MS Windows input/output redirection is possible, if ngspice is called (e.g. within a MSYS shell or from a shell script) like
+
+```bash
+$ ngspice_con < input.
+```
+
+This feature is used in the new CMC model test suite (to be described elsewhere), thus requires a console binary.
+
+You still may generate graphics output plots or prints by gnuplot ([13.5.38](../interactive-interpreter/commands.mdx#subsec-gnuplot-graphics-output)), if installed properly ([14.7](./gnuplot.mdx)), by pyplot (and [14.8](./pyplot.mdx)) or by selecting a suitable printing option ([14.6](./output-to-file-options.mdx)).

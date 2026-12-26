@@ -1,0 +1,297 @@
+---
+title: "28.2 Ngspice Compilation under Windows OS"
+sidebar_label: "28.2 Ngspice Compilation under Windows OS"
+sidebar_position: 3
+custom_edit_url: null
+---
+
+## 28.2.1 Building ngspice with MS Visual Studio 2022/2026 \{#subsec-make-ngspice-with-1}
+
+ngspice may be compiled and linked with MS Visual Studio 2022 or 2026. Version 2019 is not compatible with the new OSDI interface. A free version is offered by Microsoft as the Visual Studio Community Edition. XSPICE project files are located in visualc/XSPICE and are automatically invoked if you start the build procedure. The projects are in the format for Visual Studio 2022, but any later version of Visual Studio can upgrade the projects to its newer version. In addition you will need to install FLEX and BISON (see below). Using FFTW-3 is optional and requires a special VS project file (see below).
+
+OSDI, KLU, CIDER, OpenMP and XSPICE are included, as well as the code models for XSPICE (`*.cm`).
+
+After compilation the executable, code models and initialization files are available in directory C:\\Spice64 (release) or C:\\Spice64d (debug). A typical installation tree (release) is shown below. A true Windows installer is however not yet available. The project's 'home' directory for Windows OS (ngspice/visualc) with its files vngspice.sln (solution) and vngspice.vcxproj (project) allows compiling and linking ngspice with MS Visual Studio.
+
+On MS Windows with its strict security model, some complications will arise. A normal user is not allowed to create directories in C:\\. You will need admin access rights. So how to cope with this situation? Three different methods are listed below:
+
+- Open and run Visual Studio as admin.
+- Create the directories C:\\Spice64, or C:\\Spice64d as admin and give them full access rights for the ordinary user.
+- Select another storage place (e.g. D:\\) to install the ngspice tree. To allow this, edit files make-install-vngspice.bat (for 32 and 64 bit release) or make-install-vngspiced.bat (for 32 or 64 bit debug), found in ngspice\\visualc, and change lines 10 (`set dst=c:\Spice`) and 40 to the new destination.
+
+/visualc/src/include/ngspice contains a dedicated config.h file with the preprocessor definitions required to properly compile the code.
+
+Install Microsoft Visual Studio 2022 with its C/C++ option. The MS Visual Studio Community Edition (which is available at no cost from [https://www.visualstudio.com/](https://www.visualstudio.com/)) is fully adequate. It will generate a 64 bit Release with or without OpenMP support and a Debug version of ngspice, using the x64 flag. In addition you may select a console version without graphics interface. Standard for everyday use are the ReleaseOMP variants (GUI or console) for 64 bit.
+
+Compilation of the ngspice and XSPICE codes requires the installation of **FLEX** and **BISON**. They may be downloaded as Windows executables from [winflexbison](https://sourceforge.net/projects/winflexbison/files/win_flex_bison-latest.zip/download). Please unzip the zip file and copy its content into a directory named flex-bison at the same level as the ngspice directory. The resulting source tree then is:
+
+**Table 28.1:** ngspice source tree under MS Windows
+
+```text
+D:\MySpiceSources\
+    ngspice\
+        visualc\
+            vngspice.vcxproj
+        ...
+    flex-bison\
+        win_bison.exe
+    ...
+```
+
+**Procedure:**
+
+Download ngspice. You may obtain a snapshot from [ngspice git page](https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/) at SourceForge, where you will find on top of the page a link named 'Download Snapshot'. On the left you may select any of the branches which are of interest. Branch 'master' is the most mature code selection, branch 'pre-master' is an actual development branch. Another approach is to install 'git' from [git for Windows](https://git-for-windows.github.io/) and clone the repository as described in section [28.1.2](./ngspice-installation-under-linux-and-other-unixes.mdx#subsec-install-from-git).
+
+Go to directory /ngspice/visualc.
+
+Start MS Visual Studio as admin if you need to create C:\\Spice64 etc and open the input file vngspice.sln. Or start MS Visual Studio by double click on vngspice.sln if C:\\Spice64 etc. already exist or your have selected any other accessible stroage location (see comment from above). After MS Visual Studio opens, select the debug or release version (with or without OpenMP support) by checking Build, Configuration-Manager, Debug, Release or ReleaseOMP. Start making ngspice.exe by selecting Build and Build Solution. The executable will be created and stored in visualc/vngspice/\<configuration.platform>. Object files will be stored to visualc/vngspice/\<configuration.platform>/obj. The debug version of the executable (and code models) are made available in C:\\Spice64d.
+
+A simplified installation tree is created in parallel:
+
+**Table 28.2:** ngspice Visual Studio installation tree under MS Windows
+
+```text
+C:\Spice64\
+    bin\
+        ngspice.exe
+        vcomp14xx.dll
+    lib\
+        ngspice\
+            analog.cm
+            digital.cm
+            spice2poly.cm
+            xtradev.cm
+            xtraevt.cm
+            table.cm
+            tlines.cm
+            ivlng.dll
+            ivlng.vpi
+    share\
+        ngspice\
+            scripts\
+                spinit
+                MSVC.CMD
+                ghnggen
+                vlnggen
+```
+
+The exact directory names depend on the configuration and platform you have selected (C:\\Spice, C:\\Spice64, C:\\Spiced, C:\\Spice64d). If you intend to install ngspice into another directory, e.g. D:\\MySpice, you may simply copy the contents from C:\\Spice to the new location. This becomes possible because the paths to the code models or spinit are set relative to ngspice.exe. As an alternative, you may edit make-install-vngspice.bat and alter the following entries from:
+
+```spice
+set dst=c:\Spice
+set dst=c:\Spice64
+```
+
+to
+
+```spice
+set dst=D:\MySpice
+set dst=D:\MySpice64
+```
+
+To use the **FFTW-3** library for a 'calibrated' fast Fourier analysis with the `fft` command (see [13.5.33](../../ngspice-users-manual/interactive-interpreter/commands.mdx#subsec-fft-fast-fourier)), download the precompiled MS Windows FFTW distribution (64 bit) from the Windows [download page](https://www.fftw.org/install/windows.html). Extract at least the files fftw3.h, libfftw3-3.def, and libfftw3-3.dll to directory ../../fftw-3.3-dll64 (from 64 bit fftw3 for ngspice 64 bit), so that the directory is at the same level as the ngspice directory. Then select the MS VC++ project file visualc/vngspice-fftw.vcxproj for starting VC++, select the appropriate configuration and platform, and off you go.
+
+For **soundfile** (\*.wav) support download [linsndfile](https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2-win64.zip). Expand libsndfile-1.2.2-win64 into same level as ngspice, rename the directory to libsndfile. Then download [libsamplerate](https://github.com/libsndfile/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2-win64.zip) and expand libsamplerate-0.2.2-win64 into same level as ngspice, rename the directory to libsamplerate.This is how the complete development directory tree looks like:
+
+**Table 28.3:** ngspice source tree under MS Windows (including fftw and wav support)
+
+```text
+D:\Spice_dev\
+    fftw-3.3-dll64\
+        fftw3.h
+        ...
+    flex-bison\
+        win_bison.exe
+        ...
+    libsamplerate\
+        bin\
+        ...
+    libsndfile\
+        bin\
+        ...
+    ngspice\
+        src\
+        ...
+        visualc\
+            src\
+                include\
+                    ngspice\
+                        config.h
+            ...
+            vngspice-fftw.sln
+            vngspice-fftw.vcxproj
+            ...
+```
+
+Editing config.h will allow disabling of features, e.g. removing soundfile support by undefining flags HAVE\_LIBSNDFILE and HAVE\_LIBSAMPLERATE.
+
+If you use the debugging features of Visual Studio, ngspice is started with a special spinit file located in visualc\\vngspice\\share\\ngspice\\scripts. Your user-defined start-up commands are best addressed in a .spiceinit file located in C:\\users\\\<username>.
+
+For compiling ngspice as a dll (shared library) see section [15.1](../../ngspice-users-manual/ngspice-as-shared-library-or-dynamic-link-library/compile-options.mdx).
+
+## 28.2.2 How to make ngspice with MINGW and MSYS2 \{#subsec-how-to-make}
+
+Creating ngspice with MINGW is a straightforward procedure, if you have MSYS2 and MINGW installed properly. Go to [https://www.msys2.org/](https://www.msys2.org/) and install the 64-bit version of MSYS2, e.g. to C:\\msys64. There are now several ways to move on. A very nice description of the installation procedure for all the tools required to compile some source code is given in this [link](https://github.com/orlp/dev-on-windows/wiki/Installing-GCC--&-MSYS2). In addition to the compiler gcc you will need the packages libtool, autoconf, automake, bison, git, make, and optional fftw, libsndfile, and libsamplerate.
+
+The procedure of compiling a distribution (for example, the most recent stable distribution from the ngspice website, e.g. ngspice-47.tar.gz), is as follows:
+
+```bash
+$ cd ngspice
+$ mkdir release
+$ cd release
+```
+
+`$ ../configure --with-wingui` ...and other options ([28.1.8.1](./ngspice-installation-under-linux-and-other-unixes.mdx#subsec-options-specific-to))
+
+```bash
+$ make
+$ make install
+```
+
+The useful options to `../configure` are
+
+```text
+--enable-cider
+```
+
+`--disable-debug` (-O2 optimization, no debug information), as XSPICE, OSDI, KLU, OpenMP are already included.
+
+An option to `make` is
+
+```text
+-j8
+```
+
+If you have a processor with 8 real cores, this will speed up compilation considerably.
+
+A complete ngspice (release version, no debug info, 64-bit optimized executable) may be made available just by
+
+```bash
+$ cd ngspice
+$ ./compile_min.sh
+```
+
+A debug version without optimization will be available by
+
+```bash
+$ ./compile_min.sh d
+```
+
+Options used in the script:
+
+CIDER may be selected, XSPICE, KLU, and OpenMP deselected (only if really necessary).
+
+–disable-debug will give O2 optimization (versus O0 for debug) and removes all debugging info.
+
+The install script will copy all files to C:\\Spice64, the code models for XSPICE will be stored in C:\\Spice64\\lib\\ngspice.
+
+If you don't use the tarball, get the sources from git as described in section [28.1.2](./ngspice-installation-under-linux-and-other-unixes.mdx#subsec-install-from-git), for example into /d/spice/. Then enter the ngspice top level directory `ngspice` and compile with
+
+```bash
+$ ./compile_min.sh
+```
+
+If you want to compile ngspice manually, follow the procedure described below:
+
+```bash
+$ cd ngspice
+$ ./autogen.sh
+$ mkdir release
+$ cd release
+```
+
+`$ ../configure --with-wingui` ...and other options ([28.1.8.1](./ngspice-installation-under-linux-and-other-unixes.mdx#subsec-options-specific-to))
+
+```bash
+$ make -j8
+$ make install
+```
+
+The user defined build tree saves the object files, instead of putting them into the source tree, in a release (and a debug) tree. Please see Chapt. [28.1.4](./ngspice-installation-under-linux-and-other-unixes.mdx#subsec-compilation-using-an) for instructions.
+
+The script `./compile_min.sh` or the command make install will create a directory tree with 64-bit ngspice as shown below:
+
+**Table 28.4:** ngspice standard installation tree under MS Windows
+
+```text
+C:\Spice64\
+    bin\
+        ngspice.exe
+        cmpp.exe
+    lib\
+        ngspice\
+            analog.cm
+            digital.cm
+            spice2poly.cm
+            xtradev.cm
+            xtraevt.cm
+            table.cm
+            tlines.cm
+    share\
+        info\
+            dir
+            ngspice.info
+            ngspice.info-1
+            ..
+            ngspice.info-10
+        man\
+            man1\
+                ngspice.1
+        ngspice\
+            scripts\
+                ciderinit
+                devaxis
+                devload
+                setplot
+                spectrum
+                spinit
+                MSVC.CMD
+                vlnggen
+```
+
+If the installation directory (e.g. `C:\Spice64`) is only preliminary, add `--enable-relpath`, see section [28.1.6](./ngspice-installation-under-linux-and-other-unixes.mdx#subsec-relpath).
+
+For compiling ngspice as a dll (shared library) see section [15.1](../../ngspice-users-manual/ngspice-as-shared-library-or-dynamic-link-library/compile-options.mdx).
+
+## 28.2.3 make ngspice with pure CYGWIN \{#make-ngspice-with-pure-cygwin}
+
+The procedure of compiling is the same as with Linux (see Chapt. [28.1](./ngspice-installation-under-linux-and-other-unixes.mdx)). After you have moved to the ngspice directory, the following command sequence may do the work for you:
+
+```bash
+$ ./autogen.sh
+$ mkdir release-cyg
+$ cd release-cyg
+$ ../configure --with-x --enable-pss --enable-cider
+$ make clean 2>&1 | tee make_clean.log
+$ make 2>&1 -j8 | tee make.log
+$ make install 2>&1 | tee make_install.log
+```
+
+The (optional) statement `-j8` (or -jn, n is the number of logical cores available) will speed up compilation considerably.
+
+The CYGWIN console executable you have been creating is an X11 application. This is a not a Windows native environment. So you have to add an X11 graphics interface by installing the XServer from the CYGWIN project. Before starting ngspice, you have to start the XServer by the following commands within the CYGWIN window:
+
+```bash
+$ export DISPLAY=:0.0
+$ xwin -multiwindow -clipboard &
+```
+
+If you don't have libdl.a you may need to link libcygwin.a to libdl.a symbolically, for example:
+
+```bash
+$ cd /lib $ ln -s libcygwin.a libdl.a.
+```
+
+## 28.2.4 ngspice mingw or cygwin console executable w/o graphics \{#subsec-ngspice-mingw-or}
+
+If you omit the configure flag –with-wingui or –with-x, you will obtain a console application without graphics interface.
+
+```bash
+./configure --enable-cider --prefix=C:/Spice64
+```
+
+is an example for gcc, 64 Bit ngspice console. No graphics interface is provided. A warning message will be issued upon starting ngspice. However, you may invoke Gnuplot or pyplot for plotting (see [13.5.38](../../ngspice-users-manual/interactive-interpreter/commands.mdx#subsec-gnuplot-graphics-output)).
+
+## 28.2.5 ngspice for MS Windows, cross compiled from Linux \{#ngspice-for-ms-windows-cross-compiled-from-linux}
+
+The ngspice main directory contains two scripts that provide cross compiling ngspice.exe or ngspice.dll from a Linux setup. For details and prerequisites please have a look at `cross-compile.sh` or `cross-compile-shared.sh`.

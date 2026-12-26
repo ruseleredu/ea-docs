@@ -1,0 +1,203 @@
+---
+title: "7.4 JFETs"
+sidebar_label: "7.4 JFETs"
+sidebar_position: 5
+custom_edit_url: null
+---
+
+## 7.4.1 Junction Field-Effect Transistors (JFETs) \{#junction-field-effect-transistors-jfets}
+
+General form:
+
+```spice
+JXXXXXXX nd ng ns mname <area> <off> <ic=vds,vgs> <temp=t>
+```
+
+Examples:
+
+```spice
+J1 7 2 3 JM1 OFF
+```
+
+**`nd`**, **`ng`**, and **`ns`** are the drain, gate, and source nodes, respectively. **`mname`** is the model name, **`area`** is the area factor, and **`off`** indicates an (optional) initial condition on the device for dc analysis. If the area factor is omitted, a value of 1.0 is assumed. The (optional) initial condition specification, using **`ic=VDS,VGS`** is intended for use with the **`uic`** option on the `.TRAN` control line, when a transient analysis is desired starting from other than the quiescent operating point. See the `.ic` control line for a better way to set initial conditions. The (optional) `temp` value is the temperature where this device is to operate, and overrides the temperature specification on the `.option` control line.
+
+## 7.4.2 JFET Models (NJF/PJF) \{#jfet-models-njf-pjf}
+
+## 7.4.3 Basic model statement \{#basic-model-statement}
+
+```spice
+.model JM1 NJF level=1
+.model JMOD2 PJF level=2
+```
+
+## 7.4.4 JFET level 1 model with Parker Skellern modification \{#jfet-level-1-model-with-parker-skellern-modification}
+
+The JFET **level 1** model is derived from the FET model of Shichman and Hodges. The dc characteristics are defined by the parameters **`VTO`** and **`BETA`**, which determine the variation of drain current with gate voltage, **`LAMBDA`**, which determines the output conductance, and IS, the saturation current of the two gate junctions. Two ohmic resistances, **`RD`** and **`RS`**, are included.
+
+$$
+vgst=vgs-VTO
+\tag{7.21}
+$$
+
+$$
+\beta_{p}=BETA\:(1+LAMBDA\:vds)
+\tag{7.22}
+$$
+
+$$
+bfac=\frac{1-B}{PB-VTO}
+\tag{7.23}
+$$
+
+$$
+I_{Drain}=\begin{cases}
+vds\cdot GMIN, & \mathrm{if}\;vgst\leq0\\
+\beta_{p}\:vds\:(vds\:(bfac\:vds-B)\:vgst\:(2B+3bfac\:(vgst-vds)))+vds\cdot GMIN, & \mathrm{if}\;vgst\geq vds\\
+\beta_{p}\:vgst^{2}\:(B+vgst\:bfac)+vds\cdot GMIN, & \mathrm{if}\;vgst<vds
+\end{cases}
+\tag{7.24}
+$$
+
+Note that in Spice3f and later, the fitting parameter **`B`** has been added by Parker and Skellern. For details, see [\[9\]](../notes/to-do.mdx#key-9). If parameter **`B`** is set to 1 equation above simplifies to
+
+$$
+I_{Drain}=\begin{cases}
+vds\cdot GMIN, & \mathrm{if}\;vgst\leq0\\
+\beta_{p}\:vds\:(2vgst-vds)+vds\cdot GMIN, & \mathrm{if}\;vgst\geq vds\\
+\beta_{p}\:vgst^{2}+vds\cdot GMIN, & \mathrm{if}\;vgst<vds
+\end{cases}
+\tag{7.25}
+$$
+
+Charge storage is modeled by nonlinear depletion layer capacitances for both gate junctions, which vary as the $-\tfrac{1}{2}$ power of junction voltage and are defined by the parameters **`CGS`**, **`CGD`**, and **`PB`**.
+
+| Name | Parameter | Units | Default | Example | Scaling factor |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| VTO | Threshold voltage $V_{T0}$ | $V$ | -2.0 | -2.0 |  |
+| BETA | Transconductance parameter ($\beta$) | $\tfrac{A}{V^{"}}$ | 1.0e-4 | 1.0e-3 | area |
+| LAMBDA | Channel-length modulation parameter ($\lambda$) | $\tfrac{1}{V}$ | 0 | 1.0e-4 |  |
+| RD | Drain ohmic resistance | $\Omega$ | 0 | 100 | 1/area |
+| RS | Source ohmic resistance | $\Omega$ | 0 | 100 | 1/area |
+| CGS | Zero-bias G-S junction capacitance $C_{gs}$ | $F$ | 0 | 5pF | area |
+| CGD | Zero-bias G-D junction capacitance $C_{gd}$ | $F$ | 0 | 1pF | area |
+| PB | Gate junction potential | $V$ | 1 | 0.6 |  |
+| IS | Gate saturation current $I_{S}$ | $A$ | 1.0e-14 | 1.0e-14 | area |
+| B | Doping tail parameter | - | 1 | 1.1 |  |
+| KF | Flicker noise coefficient | - | 0 |  |  |
+| AF | Flicker noise exponent | - | 1 |  |  |
+| NLEV | Noise equation selector | - | 1 | 3 |  |
+| GDSNOI | Channel noise coefficient for nlev=3 |  | 1.0 | 2.0 |  |
+| FC | Coefficient for forward-bias depletion capacitance formula |  | 0.5 |  |  |
+| TNOM | Parameter measurement temperature | $°C$ | 27 | 50 |  |
+| TCV | Threshold voltage temperature coefficient | $\tfrac{1}{\text{°}C}$ | 0.0 | 0.01 |  |
+| VTOTC | Threshold voltage temperature coefficient (alternative model) | $\tfrac{1}{\text{°}C}$ | 0.0 | -2.5m |  |
+| BEX | Mobility temperature exponent | - | 0.0 | 1.1 |  |
+| BETATCE | Mobility temperature exponent (alternative model) | $\tfrac{\%}{\text{°}C}$ | 0.0 | -0.5 |  |
+| XTI | Gate saturation current temperature coefficient | - | 3.0 |  |  |
+| EG | Bandgap voltage |  | 1.11 |  |  |
+
+Additional to the standard thermal and flicker noise model an alternative thermal channel noise model is implemented and is selectable by setting **`NLEV`** parameter to 3. This leads to a correct channel thermal noise description in the linear region.
+
+$$
+S_{noise}=\frac{2}{3}\:4kT\cdot BETA\cdot Vgst\:\frac{(1+\text{\alpha}+\alpha^{2})}{1+\alpha}GDSNOI
+\tag{7.26}
+$$
+
+with
+
+$$
+\alpha=\begin{cases}
+1-\frac{vds}{vgs-VTO}, & \mathrm{if}\;vgs-VTO\geq vds\\
+0, & \mathrm{else}
+\end{cases}
+\tag{7.27}
+$$
+
+JFET level 1 model has an alternative temperature model for main parameter **`VTO`** and **`BETA`**:
+
+- **`VTOTC`** is given:
+
+  $$
+  VTO(Temp)=VTO+VTOTC*(Temp-TNOM)
+  \tag{7.28}
+  $$
+
+- **`VTOTC`** not given:
+
+  $$
+  VTO(Temp)=VTO-TCV*(Temp-TNOM)
+  \tag{7.29}
+  $$
+
+- **`BETATCE`** is given:
+
+  $$
+  BETA(Temp)=BETA*1.01^{BETATCE*(Temp-TNOM)}
+  \tag{7.30}
+  $$
+
+- **`BETATCE`** not given:
+
+  $$
+  BETA(Temp)=BETA*\left(\frac{Temp}{TNOM}\right)^{BEX}
+  \tag{7.31}
+  $$
+
+## 7.4.5 JFET level 2 Parker Skellern model \{#jfet-level-2-parker-skellern-model}
+
+The level 2 model is an improvement to level 1. Details are available in a [pdf](https://ngspice.sourceforge.io/external-documents/models/psfet.pdf) originating from Macquarie University. Some important items are
+
+- The description maintains strict continuity in its high-order derivatives, which is essential for prediction of distortion and intermodulation.
+- Frequency dependence of output conductance and transconductance is described as a function of bias.
+- Both drain-gate and source-gate potentials modulate the pinch-off potential, which is consistent with S-parameter and pulsed-bias measurements.
+- Self-heating varies with frequency.
+- Extreme operating regions - subthreshold, forward gate bias, controlled resistance, and breakdown regions - are included.
+- Parameters provide independent fitting to all operating regions. It is not necessary to compromise one region in favor of another.
+- Strict drain-source symmetry is maintained. The transition during drain-source potential reversal is smooth and continuous.
+
+The model equations are described in this [pdf document](https://ngspice.sourceforge.io/external-documents/models/psfet.pdf) and in [\[19\]](../notes/to-do.mdx#key-19).
+
+| Name | Description | Units | Default |
+| :---: | :---: | :---: | :---: |
+| ID | Device IDText | Text | PF1 |
+| ACGAM | Capacitance modulation | - | 0 |
+| BETA | Linear-region transconductance scale | - | $10^{-4}$ |
+| CGD | Zero-bias gate-source capacitance | $F$ | 0 |
+| CGS | Zero-bias gate-drain capacitance | $F$ | 0 |
+| DELTA | Thermal reduction coefficient | $\tfrac{1}{W}$ | 0 |
+| FC | Forward bias capacitance parameter | - | 0.5 |
+| HFETA | High-frequency VGS feedback parameter | - | 0 |
+| HFE1 | HFGAM modulation by VGD | $\tfrac{1}{V}$ | 0 |
+| HFE2 | HFGAM modulation by VGS | $\tfrac{1}{V}$ | 0 |
+| HFGAM | High-frequency VGD feedback parameter | - | 0 |
+| HFG1 | HFGAM modulation by VSG | $\tfrac{1}{V}$ | 0 |
+| HFG2 | HFGAM modulation by VDG | $\tfrac{1}{V}$ | 0 |
+| IBD | Gate-junction breakdown current | $A$ | 0 |
+| IS | Gate-junction saturation current | $A$ | $10^{-14}$ |
+| LFGAM | Low-frequency feedback parameter | - | 0 |
+| LFG1 | LFGAM modulation by VSG | $\tfrac{1}{V}$ | 0 |
+| LFG2 | LFGAM modulation by VDG | $\tfrac{1}{V}$ | 0 |
+| MVST | Subthreshold modulation | $\tfrac{1}{V}$ | 0 |
+| N | Gate-junction ideality factor | - | 1 |
+| P | Linear-region power-law exponent | - | 2 |
+| Q | Saturated-region power-law exponent | - | 2 |
+| RS | Source ohmic resistance | $\Omega$ | 0 |
+| RD | Drain ohmic resistance | $\Omega$ | 0 |
+| TAUD | Relaxation time for thermal reduction | $s$ | 0 |
+| TAUG | Relaxation time for gamma feedback | $s$ | 0 |
+| VBD | Gate-junction breakdown potential | $V$ | 1 |
+| VBI | Gate-junction potential | $V$ | 1 |
+| VST | Subthreshold potential | $V$ | 0 |
+| VTO | Threshold voltage | $V$ | -2.0 |
+| XC | Capacitance pinch-off reduction factor | - | 0 |
+| XI | Saturation-knee potential factor | - | 1000 |
+| Z | Knee transition parameter | - | 0.5 |
+| RG | Gate ohmic resistance | $\Omega$ | 0 |
+| LG | Gate inductance | $H$ | 0 |
+| LS | Source inductance | $H$ | 0 |
+| LD | Drain inductance | $H$ | 0 |
+| CDSS | Fixed Drain-source capacitance | $F$ | 0 |
+| AFAC | Gate-width scale factor | - | 1 |
+| NFING | Number of gate fingers scale factor | - | 1 |
+| TNOM | Nominal Temperature (Not implemented) | $K$ | 300 K |
+| TEMP | Temperature | $K$ | 300 K |

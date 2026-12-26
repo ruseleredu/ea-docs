@@ -1,0 +1,82 @@
+---
+title: "2.6 .SUBCKT Subcircuits"
+sidebar_label: "2.6 .SUBCKT Subcircuits"
+sidebar_position: 7
+custom_edit_url: null
+---
+
+Subcircuits consisting of ngspice elements can be defined and used similarly to device models. Subcircuits are the way ngspice implements hierarchical modeling and make circuits with repeated sections easier to represent. During parsing of a SPICE deck, each subcircuit instance is replaced by its definition using text expansion and the hierarchy is not present after input processing.
+
+The subcircuit is defined in the input deck by a grouping of element cards delimited by the `.subckt` and the `.ends` cards (or the keywords defined by the `substart` and `subend` options (see [13.7](../interactive-interpreter/internally-predefined-variables.mdx))); the program then automatically inserts the defined group of elements wherever the subcircuit is referenced. Instances of subcircuits within a larger circuit are defined through the use of an instance card that begins with the letter ‘`X`'. A complete example of all three of these cards follows:
+
+Example:
+
+```spice
+* The following is the instance card:
+*
+xdiv1 10 7 0 vdivide
+
+* The following are the subcircuit definition cards:
+*
+.subckt vdivide 1 2 3
+r1 1 2 10K
+r2 2 3 5K
+.ends
+```
+
+The above specifies a subcircuit with ports numbered ‘1’, ‘2’ and ‘3’:
+
+- Resistor ‘R1’ is connected from port ‘1’ to port ‘2’, and has value 10 kOhms.
+- Resistor ‘R2’ is connected from port ‘2’ to port ‘3’, and has value 5 kOhms.
+
+The instance card, when placed in an ngspice deck, will cause subcircuit port ‘1’ to be equated to circuit node ‘10’, while port ‘2’ will be equated to node ‘7’ and port ‘3’ will equated to node ‘`0`'.
+
+There is no limit on the size or complexity of subcircuits, and subcircuits may contain other subcircuits. An example of subcircuit usage is given in Chapt. [17.6](../example-circuits/four-bit-binary-adder-mos.mdx).
+
+## 2.6.1 .SUBCKT Line \{#subckt-line}
+
+General form:
+
+```spice
+.SUBCKT subnam N1 <N2 N3 ...>
+```
+
+Examples:
+
+```spice
+.SUBCKT OPAMP 1 2 3 4
+```
+
+A circuit definition is begun with a `.SUBCKT` line. subnam is the subcircuit name, and N1, N2, ... are the external nodes, which cannot be zero. The group of element lines that immediately follow the `.SUBCKT` line define the subcircuit. The last line in a subcircuit definition is the `.ENDS` line (see below). Control lines may not appear within a subcircuit definition; however, subcircuit definitions may contain anything else, including other subcircuit definitions, device models, and subcircuit calls (see below). Note that any device models or subcircuit definitions included as part of a subcircuit definition are strictly local (i.e., such models and definitions are not known outside the subcircuit definition). Also, any element nodes not included on the `.SUBCKT` line are strictly local, with the exception of 0 (ground) and any other nodes that have been declared as global. If you use parameters, the `.SUBCKT` line will be extended (see [2.11.3](./param-parametric-netlists.mdx#subsec-subcircuit-parameters)).
+
+## 2.6.2 .ENDS Line \{#subsec-ends-line}
+
+General form:
+
+```spice
+.ENDS <SUBNAM>
+```
+
+Examples:
+
+```spice
+.ENDS OPAMP
+```
+
+The `.ENDS` line must be the last one for any subcircuit definition. The subcircuit name, if included, indicates which subcircuit definition is being terminated, but is not checked.
+
+## 2.6.3 Subcircuit Calls \{#subsec-subcircuit-calls}
+
+General form:
+
+```spice
+XYYYYYYY N1 <N2 N3 ...> SUBNAM
+```
+
+Examples:
+
+```spice
+X1 2 4 17 3 1 MULTI
+```
+
+Subcircuits are used in ngspice by specifying pseudo-elements beginning with the letter X, followed by the circuit nodes to be used in expanding the subcircuit. If you use parameters, the subcircuit call will be modified (see [2.11.3](./param-parametric-netlists.mdx#subsec-subcircuit-parameters)).

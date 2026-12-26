@@ -1,0 +1,39 @@
+---
+title: "2.13 .CSPARAM"
+sidebar_label: "2.13 .CSPARAM"
+sidebar_position: 14
+custom_edit_url: null
+---
+
+Create a constant vector (see [13.8.2](../interactive-interpreter/scripts.mdx#subsec-vectors)) from a parameter in `plot` ([13.3](../interactive-interpreter/plots.mdx)) `const`.
+
+General form:
+
+```spice
+.csparam <ident> = <expr>
+```
+
+Examples:
+
+```spice
+.param pippo=5
+.param pp=6
+.csparam pippp={pippo + pp}
+.param p={pp}
+.csparam pap='pp+p'
+```
+
+In the example shown, vectors pippp, and pap are added to the constants that already reside in `plot const`, having length one and real values. These vectors are generated during circuit parsing and thus cannot be changed later (same as with ordinary parameters). They may be used in ngspice scripts and `.control` sections (see Chapt. [13](../interactive-interpreter/index.mdx)).
+
+The use of `.csparam` is still experimental and has to be tested. A simple usage is shown below.
+
+```spice
+* test csparam
+.param TEMPS = 27
+.csparam newt = {3*TEMPS}
+.csparam mytemp = '2 + TEMPS'
+.control
+echo $&newt $&mytemp
+.endc
+.end
+```

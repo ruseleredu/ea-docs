@@ -1,0 +1,22 @@
+---
+title: "2.9 .INCPSLT"
+sidebar_label: "2.9 .INCPSLT"
+sidebar_position: 10
+custom_edit_url: null
+---
+
+General form:
+
+```spice
+.INCPSLT filename
+```
+
+Examples:
+
+```spice
+.INCPSLT /users/spice/models/OPA1641.lib
+```
+
+A special form of including a portion of a netlist: The included part is treated as if its compatibility mode had been set to `'pslt'`, even if the main netlist has a different compatibility mode. See also chapter [12.11.4.2](../starting-ngspice/compatibility.mdx#subsec-incpslt).
+
+If the filename is a relative path and the file is not found, it is searched for in the locations given by variable sourcepath [(13.7)](../interactive-interpreter/internally-predefined-variables.mdx#sourcepath). There is no restriction on the file name imposed by ngspice beyond those imposed by the local operating system.

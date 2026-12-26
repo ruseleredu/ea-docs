@@ -1,0 +1,347 @@
+---
+title: "14.6 Output-to-file options"
+sidebar_label: "14.6 Output-to-file options"
+sidebar_position: 7
+custom_edit_url: null
+---
+
+ngspice offers a large variety of writing simulation results into a file. This chapter will give a short summary of the available options.
+
+## 14.6.1 Graphics files \{#graphics-files}
+
+### 14.6.1.1 SVG \{#svg}
+
+#### How to prepare a plot \{#how-to-prepare-a-plot}
+
+Various SVG settings are given by setting the following two variables:
+
+- **`svg_intopts`** Sets the plot parameters by numbers "svgwidth", "svgheight", "svgfont-size", "svgfont-width", "svguse-color", "svgstroke-width", "svggrid-width", .
+- **`svg_stropts`** Sets the plot parameters by strings "svgbackground", "svgfont-family", "svgfont" . Use command `setcs` to keep upper and lower case.
+
+Usage
+
+```spice
+.control
+set svg_intopts = ( 512 384 20 0 1 2 0 )
+setcs svg_stropts = ( blue Arial Arial )
+.endc
+```
+
+The following variables may override some of the above mentioned parameters or provide more details.
+
+- **`hcopyfont`** This variable specifies the font name for hardcopy output plots. The value is device dependent.
+- **`hcopyfontsize`** This is a scaling factor for the font used in hardcopy plots.
+- **`hcopydevtype`** The variable specifies the type of the printer output to use in the hardcopy command. It has to be set to `set hcopydevtype=svg`.
+- **`hcopyscale`** This is a scaling factor for the font used in hardcopy plots (between 0 and 10).
+- **`hcopywidth`** Sets width of the hardcopy plot.
+- **`hcopyheight`** Sets height of the hardcopy plot.
+- **`colorN`** These variables determine the colors used during plotting. Color values may be entered as RGB values from 0 to 255 (hex or decimal) or stating a color name. The identification number N may be an integer between 0 and 20. `Color0` is the background, `color1` is the grid and text color, and color ids from 2 through 20 are used for graphs (vectors) plotted. The available color strings are (use the string inside of the hyphens): "black", "white", "red", "blue", "#FFA500" (orange), "green", "#FFC0C5" (pink), "#A52A2A" (brown), "#F0E68C" (khaki), "#DDA0DD" (plum), "#DA70D6" (orchid), "#EE82EE" (violet), "#B03060" (maroon); "#40E0D0" (turqoise), "#A0522D" (sienna), "#FF7F50" (coral), "cyan", "magenta", "#666" (gray for smith grid), "#949494" (gray for smith grid), "#888" (gray for normal grid). Examples are `set color3=blue` or `set color3="#EE82EE"`. If no color id is set, then the above mentioned, predefined set of colors is applied automatically.
+- **`xbrushwidth`** Linewidth for graph (see `xgridwidth` for border and grid). Valid for MS Windows GUI, X11, gnuplot and Postscript.
+- **`xgridwidth`** Linewidth for border and grid. Valid for MS Windows GUI, X11, gnuplot and Postscript.
+
+#### The plot-to-file command \{#the-plot-to-file-command}
+
+```spice
+hardcopy file vector <vectors> <title text> <xlabel text> <ylabel text>
+```
+
+Usage
+
+```spice
+.control
+* simulation commands here
+set hcopydevtype = svg
+set svg_intopts = ( 512 384 20 0 1 2 0 )
+setcs svg_stropts = ( yellow Arial Arial )
+set color1=blue
+set color2=green
+hardcopy plot_1.svg vss#branch title 'Plot no. 4'
++ xlabel 'Drain voltage' ylabel 'Drain current'
+* plot to screen commands here
+.endc
+```
+
+#### Plot-to-screen \{#plot-to-screen}
+
+The file contents may be plotted to the screen. For MS Windows you may use the Internet Explorer or EDGE, linked to the .svg file extension. Under Cygwin or Linux you may install the program `feh` for plotting with the following commands:
+
+Plot to screen commands
+
+```spice
+* for MS Windows only
+if $oscompiled = 1 | $oscompiled = 8
+  shell Start plot_1.svg
+else
+* for CYGWIN, Linux
+  shell feh --magick-timeout 1  plot_1.svg &
+end
+```
+
+### 14.6.1.2 PostScript \{#postscript}
+
+#### How to prepare a plot \{#how-to-prepare-a-plot-2}
+
+Variables to modify the PostScript plot are listed below. Background and text colors may be set. The colors of the graphs are then chosen automatically, starting with red. Valid colors are 0: black 1: white 2: red 3: blue 4: orange 5: green 6: pink 7: brown 8: khaki 9: plum 10: orchid 11: violet 12: maroon 13: turquoise 14: sienna 15: coral 16: cyan 17: magenta 18: gray (for smith grid) 19: gray (for smith grid) 20: gray (for normal grid).
+
+- **`hcopypscolor`** Sets the color of the hardcopy output byselecting a integer number. If not set, black & white plotting is assumed with different linestyles for each output vector. A valid color integer value yields a colored plot background (0: black 1: white, others see above). and colored solid lines.
+- **`hcopypstxcolor`** This variable sets the color of the text in the Postscript hardcopy output. If not set, black on white background is assumed, if the background is colored or black, white text is printed.
+- **`hcopyfont`** This variable specifies the font name for hardcopy output plots. The value is device dependent.
+- **`hcopyfontsize`** This is a scaling factor for the font used in hardcopy plots.
+- **`hcopydevtype`** The variable specifies the type of the printer output to use in the hardcopy command. It has to be set to `set hcopydevtype=svg`.
+- **`hcopyscale`** This is a scaling factor for the font used in hardcopy plots (between 0 and 10).
+- **`hcopywidth`** Sets width of the hardcopy plot.
+- **`hcopyheight`** Sets height of the hardcopy plot.
+- **`xbrushwidth`** Linewidth for graph (see `xgridwidth` for border and grid). Valid for MS Windows GUI, X11, gnuplot and Postscript.
+- **`xgridwidth`** Linewidth for border and grid. Valid for MS Windows GUI, X11, gnuplot and Postscript.
+
+The corresponding input file for the examples given below is listed in Chapt. [17.1](../example-circuits/ac-coupled-transistor-amplifier.mdx). Just add the `.control` section to this file and run in interactive mode by
+
+```bash
+$ ngspice xspice_c1_print.cir
+```
+
+One way is to setup your printing like this will yield a black&white plot:
+
+```spice
+.control
+set hcopydevtype=postscript
+op
+run
+plot vcc coll emit
+hardcopy temp.ps vcc coll emit
+.endc
+```
+
+Then print the postscript file temp.ps to the screen. This may be done by a ngspice shell command, depending on the operating system and the installed viewer tools (like gv or others):
+
+```spice
+* for MS Windows only
+if $oscompiled = 1 | $oscompiled = 8
+  shell Start /B temp.ps
+* for CYGWIN
+else
+  shell gv temp.ps &
+end
+```
+
+You can add color traces to it if you wish:
+
+```spice
+.control
+set hcopydevtype=postscript
+* allow color and set background color if set to value >= 0
+set hcopypscolor=1 ; white
+set hcopypstxcolor = 3 ; blue
+* The colors of the graphs are set automatically.
+set xgridwidth=2
+set xbrushwidth=3
+run
+hardcopy temp.ps vcc coll emit
+.endc
+```
+
+Then print the postscript file temp.ps to a postscript printer.
+
+You can also direct your output directly to a designated printer (not available in MS Windows):
+
+```spice
+.control
+set hcopydevtype=postscript
+*send output to the printer kec3112-clr
+set hcopydev=kec3112-clr
+hardcopy out.tmp vcc coll emit
+.endc
+```
+
+### 14.6.1.3 PNG \{#subsec-png}
+
+There is no png driver integrated into ngspice. One may use the gnuplot interface (see [14.7](./gnuplot.mdx)) to create a png file.
+
+Usage
+
+```spice
+.control
+* simulation commands here
+set gnuplot_terminal=png/quit
+gnuplot plot_1 vss#branch vss2#branch
++ title 'Drain current versus drain voltage'
++ xlabel 'Drain voltage / V' ylabel 'Drain current / uA'
+* plot to screen commands here
+.endc
+```
+
+This command sequence will generate a png file plot\_1.png in the current directory. You will need to have gnuplot installed.
+
+A few remarks are due: Generally you should use a text editor for the input files that allows to set the character encoding to utf-8. you may give a true µA in the label text, not only the uA. Otherwise a µ in the input file may lead ngspice to fail the utf-8 syntax test. For sake of having not enough characters per line available in the final pdf manual to fitting the gnuplot command, the line continuation is used in the above example with a `+` character in the first column. Unfortunately this has a strange side effect in a real ngspice input file, in that all letters become lower case in the continuation lines. So better create a single (long) line containing the complete gnuplot command.
+
+Plotting the png file to the screen can be achieved from within the .control section by
+
+Plot to screen commands
+
+```spice
+* for MS Windows only
+if $oscompiled = 1 | $oscompiled = 8
+  shell Start c:\"program files"\irfanview\i_view64.exe plot_1.png
+else
+* for CYGWIN, Linux
+  shell feh --magick-timeout 1  plot_1.png &
+end
+```
+
+You will need to install a suitable viewer program (e.g. irfanview or feh).
+
+### 14.6.1.4 VCD \{#subsec-vcd}
+
+Value Change Dump (VCD) (also known less commonly as "Variable Change Dump") is an ASCII-based format for dumpfiles generated by event based logic simulation. The eprvcd command is used by ngspice to print out the digital event nodes and real-valued expressions versus time.
+
+General Form:
+
+```spice
+eprvcd [-t unit][-a] node1 node2 .. noden [ > filename ]
+```
+
+Example usage:
+
+```spice
+eprvcd 1 2 3 4 5 6 7 8 s0 s1 s2 s3 c3 > adder_x.vcd
+```
+
+Values for analog nodes and expressions (as for `plot` ) may be included, but expressions may not contain spaces. Option “-t” sets the VCD file's time unit; values are rounded to a negative power of 10. If not used the unit is chosen to fit the simulation's maximum timestep. Analog values are examined only when an XSPICE event values changes unless option “-a” is used to dump them at each timestep.
+
+The file addr\_x.vcd may be displayed by the following .control section (gtkwave has to be installed):
+
+Plot to screen commands
+
+```spice
+* plotting the vcd file (e.g. with GTKWave)
+* For Windows: returns control to ngspice
+if $oscompiled = 1 | $oscompiled = 8
+  shell start gtkwave adder_x.vcd --script nggtk.tcl
+else
+* for CYGWIN, Linux, others
+  shell gtkwave adder_x.vcd --script nggtk.tcl &
+end
+```
+
+with the tcl script to control gtkwave
+
+nggtk.tcl
+
+```spice
+# tcl script for gtkwave: show vcd file data created by ngspice
+set nfacs [ gtkwave::getNumFacs ]
+for {set i 0} {$i < $nfacs } {incr i} {
+    set facname [ gtkwave::getFacName $i ]
+    set num_added [ gtkwave::addSignalsFromList $facname ]
+}
+gtkwave::/Edit/UnHighlight_All
+gtkwave::/Time/Zoom/Zoom_Full
+```
+
+## 14.6.2 Tabulated files \{#tabulated-files}
+
+### 14.6.2.1 Rawfile \{#rawfile}
+
+This is the traditional spice-compatible output file for simulation data. It will be generated during simulation if ngspice is started in batch mode ([12.4.1](../starting-ngspice/starting-options.mdx#subsec-batch-mode)) like
+
+```bash
+ngspice -b -r mysim.raw -o mysim.log myinput.cir
+```
+
+where mysim.raw, following the -r flag, is the rawfile. It may be created as well from inside a control section using the `write` command ([13.5.109](../interactive-interpreter/commands.mdx#subsec-write-write-data)) like
+
+```spice
+write mysim.raw all
+```
+
+If not all result vetcors are to be stored in the rawfile, the `.save` command ([11.6.1](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-save-lines)) will limit the number of vectors to the ones liste after the command. One also may limit their numbers if the vectors are explicitely stated in the `write` command
+
+```spice
+write mysim.raw v(node1) v2#branch
+```
+
+The rawfile consists of an ascii header, followed by the data, either in ascii or binary format.
+
+- **`filetype`** This can be either **`ascii`** or **`binary`**, and determines the format of the raw file (compact binary or text editor readable ascii). The default is **`binary`**.
+
+All simulations (e.g. if .tran follow .ac) will be saved consecutively. If using the `write` command, setting variable `appendwrite` will allow storing several sim outputs in a single file.
+
+- **`appendwrite`** Append to the file when a write command is issued, if one already exists.
+
+### 14.6.2.2 Command wrdata \{#command-wrdata}
+
+`wrdata` generates a file containing simulation data in a tabular fashion. For details please see [13.5.108](../interactive-interpreter/commands.mdx#subsec-wrdata-write-data). The following variables and options are aknowledged:
+
+- **`appendwrite`** Append to the file when a write command is issued, if one already exists.
+- **`numdgt`** The number of digits to use when printing tables of data (`print col`). The default precision is 6 digits. On the PC, approximately 16 decimal digits are available using double precision, so p should not be more than 16. If the output number is negative, one digit less is printed to ensure constant widths in tables.
+- **`wr_singlescale`** The scale vector will be printed only once, if all scale vectors are of the same length.
+- **`wr_vecnames`** Scale and data vector names are printed on the first row.
+
+### 14.6.2.3 Command wrs2p, Touchstone File Format Version 1 \{#command-wrs2p-touchstone-file-format-version-1}
+
+`wrs2ps` allows to write a file, containing S parameter data, in the Touchstone File Format Version 1. For details please see [13.5.111](../interactive-interpreter/commands.mdx#subsec-wrs2p-write-scattering) for the command and [13.9](../interactive-interpreter/scattering-parameters-s-parameters.mdx) for generating the S-parameters.
+
+### 14.6.2.4 Output redirection \{#output-redirection}
+
+Anything that is printable to the console by a control section command, may be redirected into a file. See also [13.4.1](../interactive-interpreter/command-interpretation.mdx#subsec-on-the-console).
+
+Example usage:
+
+```spice
+* create a new file and write to it
+echo new file > nfile.txt
+* append line to existing file
+echo second line >> nfile.txt
+```
+
+The following variable is recognized:
+
+- **`noclobber`** Don't overwrite existing files when doing IO redirection.
+
+### 14.6.2.5 Command echo \{#command-echo}
+
+Echos all text, variables and vectors to the screen or the redirected output location (see also [13.5.26](../interactive-interpreter/commands.mdx#subsec-echo-print-text)).
+
+Example usage:
+
+```spice
+* variable
+setcs myvar=great
+set empty=""
+* vector
+let lineno=1
+* empty line
+echo
+* vectors and variables may be included
+echo This is a $myvar output with $&lineno line(s).
+* no line feed, empty var to allow blank
+echo -n This is still a $myvar output $empty
+echo with $&lineno line(s).
+```
+
+### 14.6.2.6 Command print \{#command-print}
+
+General Form:
+
+```spice
+print [col] [line] expr ...
+```
+
+Prints the vector(s) described by the expression `expr`. Please see [13.5.59](../interactive-interpreter/commands.mdx#subsec-print-print-values) for details. Expression `expr`. may be a list of vectors, but also a mathematical expression combining vectors and constants according to [13.2](../interactive-interpreter/expressions-functions-and-constants.mdx).
+
+Example:
+
+```spice
+print v(1) 3*v(2)
+```
+
+The following variables and options are aknowledged:
+
+- **`appendwrite`** Append to the file when a write command is issued, if one already exists.
+- **`moremode`** If `moremode` is set, whenever a large amount of data is being printed to the screen (e.g, the `print` or `asciiplot` commands), the output is stopped every screenful and continues when a carriage return is typed. If `moremode` is unset, then data scrolls off the screen without pausing.
+- **`noprintscale`** Don't print the scale in the leftmost column when a `print col` command is given.
+- **`numdgt`** The number of digits to use when printing tables of data (`print col`). The default precision is 6 digits. On the PC, approximately 16 decimal digits are available using double precision, so p should not be more than 16. If the output number is negative, one digit less is printed to ensure constant widths in tables.
+
+### 14.6.2.7 Command eprint \{#command-eprint}
+
+Prints event driven nodes to the console (or a file when using output redirection). See [13.5.29](../interactive-interpreter/commands.mdx#subsec-eprint-print-an) and [23.2.2](../../xspice-software-users-manual/example-circuits/xspice-advanced-usage.mdx#subsec-running-example-c3) for an example.

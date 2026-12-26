@@ -1,0 +1,21 @@
+---
+title: "12.12 Transient simulation time steps with voltage-based truncation error correction"
+sidebar_label: "12.12 Transient simulation time steps with voltage-based truncation error correction"
+sidebar_position: 13
+custom_edit_url: null
+---
+
+Traditionally Spice3f5 and ngspice use a charge-based truncation error correction, while calculating the next time step in a transient simulation. As this is a central procedure determining the simulation speed and convergence behavior, ngspice now also offers an alternative voltage-based method. It requires ngspice compiled with the `–enable-predictor` flag (which is the default) and may be selected by setting `option newtrunc` in `.spiceinit` ([12.6](./user-defined-configuration-file-spiceinit.mdx)).
+
+Example .spiceinit settings:
+
+```spice
+option newtrunc
+option ltetrtol=900 ; optimum: 400-500 for gear, 800 for trap
+option ltereltol=1e-3 ; default is 1e-3
+option lteabstol=1e-6 ; default is 1e-6
+```
+
+The options `ltetrtol`, `ltereltol`, and `lteabstol` have their usable meanings, comparable to their standard counterparts (see [11.1.2](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx#subsec-dc-solution-options)), but may differ in the values selected.
+
+This new feature is currently largely unexplored, will need theoretical and practical backings, but may offer further optimization of the transient simulation.

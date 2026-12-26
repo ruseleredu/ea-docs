@@ -1,0 +1,53 @@
+---
+title: "1.4 Convergence"
+sidebar_label: "1.4 Convergence"
+sidebar_position: 5
+custom_edit_url: null
+---
+
+Ngspice uses the Newton-Raphson algorithm to solve nonlinear equations arising from circuit description. The NR algorithm is interactive and terminates when both of the following conditions hold:
+
+1. The nonlinear branch currents converge to within a tolerance of 0.1% or 1 picoamp (1.0e-12 Amp), whichever is larger.
+2. The node voltages converge to within a tolerance of 0.1% or 1 microvolt (1.0e-6 Volt), whichever is larger.
+
+## 1.4.1 Voltage convergence criterion \{#voltage-convergence-criterion}
+
+The algorithm has reached convergence when the difference between the last iteration $k$ and the current one ($k+1)$
+
+$$
+\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}\:v_{n_{max}}+\mathtt{VNTOL},
+\tag{1.7}
+$$
+
+where
+
+$$
+v_{n_{max}}=\max\left(\left|v_{n}^{(k+1)}\right|,\left|v_{n}^{(k)}\right|\right).
+\tag{1.8}
+$$
+
+The `RELTOL` (RELative TOLerance) parameter, which default value is $10^{-3}$, specifies how small the solution update must be, relative to the node voltage, to consider the solution to have converged. The `VNTOL` (absolute convergence) parameter, which has $1\mu V$ as default value, becomes important when node voltages have near zero values. The relative parameter alone, in such case, would need too strict tolerances, perhaps lower than computer round-off error, and thus convergence would never be achieved. `VNTOL` forces the algorithm to consider as converged any node whose solution update is lower than its value.
+
+## 1.4.2 Current convergence criterion \{#current-convergence-criterion}
+
+Ngspice checks the convergence on the non-linear functions that describe the non-linear branches in circuit elements. In semiconductor devices the functions defines currents through the device and thus the name of the criterion.
+
+Ngspice computes the difference between the value of the nonlinear function computed for the last voltage and the linear approximation of the same current computed with the actual voltage
+
+$$
+\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}\:i_{br_{max}}+\mathtt{ABSTOL},
+\tag{1.9}
+$$
+
+where
+
+$$
+i_{br_{max}}=\max\left(\widehat{i_{branch}^{(k+1)}},i_{branch}^{(k)}\right).
+\tag{1.10}
+$$
+
+In the two expressions above, the $\widehat{i_{branch}}$ indicates the linear approximation of the current.
+
+## 1.4.3 Convergence failure \{#convergence-failure}
+
+Although the algorithm used in ngspice has been found to be very reliable, in some cases it fails to converge to a solution. When this failure occurs, the program terminates the job. Failure to converge in dc analysis is usually due to an error in specifying circuit connections, element values, or model parameter values. Regenerative switching circuits or circuits with positive feedback probably will not converge in the dc analysis unless the **`OFF`** option is used for some of the devices in the feedback path, `.nodeset` control line is used to force the circuit to converge to the desired state.

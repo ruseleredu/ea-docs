@@ -1,0 +1,115 @@
+---
+title: "4.2 Linear Dependent Sources"
+sidebar_label: "4.2 Linear Dependent Sources"
+sidebar_position: 3
+custom_edit_url: null
+---
+
+import Anchor from '../../_anchor.js';
+
+Ngspice allows circuits to contain linear dependent sources characterized by any of the four equations
+
+| $i=gv$ | $v=ev$ | $i=fi$ | $v=hi$ |
+| :---: | :---: | :---: | :---: |
+
+where $g$, $e$, $f$, and $h$ are constants representing transconductance, voltage gain, current gain, and transresistance, respectively. Non-linear dependent sources for voltages or currents (B, E, G) are described in Chapt. [5](../non-linear-dependent-sources-behavioral-sources/index.mdx).
+
+## 4.2.1 Gxxxx: Linear Voltage-Controlled Current Sources (VCCS) \{#subsec-gxxxx-linear-voltage-controlled}
+
+General form:
+
+```spice
+GXXXXXXX N+ N- NC+ NC- VALUE <m=val>
+```
+
+Examples:
+
+```spice
+G1 2 0 5 0 0.1
+```
+
+**`n+`** and **`n-`** are the positive and negative nodes, respectively. Current flow is from the positive node, through the source, to the negative
+
+node. **`nc+`** and **`nc-`** are the positive and negative controlling nodes, respectively. **`value`** is the transconductance (in mhos). `m` is an optional multiplier to the output current. `val` may be a numerical value or an expression according to [2.11.5](../circuit-description/param-parametric-netlists.mdx#subsec-syntax-of-expressions) containing references to other parameters. Instance parameters are listed in chapt. [27.3.6](../../miscellaneous/model-and-device-parameters/voltage-and-current-sources.mdx#subsec-gxxxx-voltage-controlled-curren).
+
+## 4.2.2 Exxxx: Linear Voltage-Controlled Voltage Sources (VCVS) \{#subsec-exxxx-linear-voltage-controlled}
+
+General form:
+
+```spice
+EXXXXXXX N+ N- NC+ NC- VALUE
+```
+
+Examples:
+
+```spice
+E1 2 3 14 1 2.0
+```
+
+**`n+`** is the positive node, and **`n-`** is the negative node. **`nc+`** and **`nc-`** are the positive and negative controlling nodes, respectively. **`value`** is the voltage gain. Instance parameters are listed in chapt. [27.3.7](../../miscellaneous/model-and-device-parameters/voltage-and-current-sources.mdx#subsec-exxxx-voltage-controlled-voltag).
+
+## 4.2.3 Fxxxx: Linear Current-Controlled Current Sources (CCCS) \{#subsec-fxxxx-linear-current-controlled}
+
+General form:
+
+```spice
+FXXXXXXX N+ N- VNAM VALUE <m=val>
+```
+
+Examples:
+
+```spice
+F1 13 5 VSENS 5 m=2
+```
+
+**`n+`** and **`n-`** are the positive and negative nodes, respectively. Current flow is from the positive node, through the source, to the negative node. **`vnam`** is the name of a voltage source through which the controlling current flows. The direction of positive controlling current flow is from the positive node, through the source, to the negative node of **`vnam`**. **`value`** is the current gain. `m` is an optional multiplier to the output current. Instance parameters are listed in chapt. [27.3.4](../../miscellaneous/model-and-device-parameters/voltage-and-current-sources.mdx#subsec-fxxxx-current-controlled-curren).
+
+## 4.2.4 Hxxxx: Linear Current-Controlled Voltage Sources (CCVS) \{#subsec-hxxxx-linear-current-controlled}
+
+General form:
+
+```spice
+HXXXXXXX N+ N- VNAM VALUE
+```
+
+Examples:
+
+```spice
+HX 5 17 VZ 0.5K
+```
+
+**`n+`** and **`n-`** are the positive and negative nodes, respectively. **`vnam`** is the name of a voltage source through which the controlling current flows. The direction of positive controlling current flow is from the positive node, through the source, to the negative node of **`vnam`**. **`value`** is the transresistance (in ohms). Instance parameters are listed in chapt. [27.3.5](../../miscellaneous/model-and-device-parameters/voltage-and-current-sources.mdx#subsec-hxxxx-current-controlled-voltag).
+
+## 4.2.5 Polynomial Source Compatibility \{#polynomial-source-compatibility}
+
+Dependent polynomial sources available in SPICE2G6 are fully supported in ngspice using the XSPICE extension ([21.1](../../xspice-software-users-manual/xspice-basics/ngspice-with-the-xspice-option.mdx)). The form used to specify these sources is shown in Table [4.1](#cap-dependent-polynomial-sources). For details on its usage please see Chapt. [5.5](../non-linear-dependent-sources-behavioral-sources/poly-sources.mdx).
+
+**Table 4.1:** <Anchor id="cap-dependent-polynomial-sources" />Dependent Polynomial Sources
+
+<table>
+<tbody>
+<tr>
+<th colSpan={2}>Dependent Polynomial Sources</th>
+</tr>
+<tr>
+<td>Source Type</td>
+<td>Instance Card</td>
+</tr>
+<tr>
+<td>POLYNOMIAL VCVS</td>
+<td>EXXXXXXX N+ N- POLY(ND) NC1+ NC1- P0 (P1...)</td>
+</tr>
+<tr>
+<td>POLYNOMIAL VCCS</td>
+<td>GXXXXXXX N+ N- POLY(ND) NC1+ NC1- P0 (P1...)</td>
+</tr>
+<tr>
+<td>POLYNOMIAL CCCS</td>
+<td>FXXXXXXX N+ N- POLY(ND) VNAM1 !VNAM2...? P0 (P1...)</td>
+</tr>
+<tr>
+<td>POLYNOMIAL CCVS</td>
+<td>HXXXXXXX N+ N- POLY(ND) VNAM1 !VNAM2...? P0 (P1...)</td>
+</tr>
+</tbody>
+</table>

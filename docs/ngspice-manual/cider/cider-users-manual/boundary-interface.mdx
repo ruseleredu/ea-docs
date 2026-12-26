@@ -1,0 +1,62 @@
+---
+title: "26.2 BOUNDARY, INTERFACE"
+sidebar_label: "26.2 BOUNDARY, INTERFACE"
+sidebar_position: 3
+custom_edit_url: null
+---
+
+Specify properties of a domain boundary or the interface between two boundaries.
+
+SYNOPSIS
+
+```spice
+boundary domain [bounding-box] [properties]
+interface domain neighbor [bounding-box] [properties]
+```
+
+## 26.2.1 DESCRIPTION \{#description}
+
+The boundary and interface cards are used to set surface physics parameters along the boundary of a specified domain. Normally, the parameters apply to the entire boundary, but there are two ways to restrict the area of interest. If a neighboring domain is also specified, the parameters are only set on the interface between the two domains. In addition, if a bounding box is given, only that portion of the boundary or interface inside the bounding box will be set.
+
+If a semiconductor-insulator interface is specified, then an estimate of the width of any inversion or accumulation layer that may form at the interface can be provided. If the surface mobility model (cf. **models** card) is enabled, then the model will apply to all semiconductor portions of the device within this estimated distance of the interface. If a point lies within the estimated layer width of more than one interface, it belong to the interface specified first in the input file. If the layer width given is less than or equal to zero, it is automatically replaced by an estimate calculated from the doping near the interface. As a consequence, if the doping varies so will the layer width estimate.
+
+Each edge of the bounding box can be specified in terms of its location or its mesh-index in the relevant dimension, or defaulted to the respective boundary of the simulation mesh.
+
+## 26.2.2 PARAMETERS \{#parameters}
+
+| Name | Type | Description | Units |
+| --- | --- | --- | :---: |
+| Domain | Integer | ID number of primary domain |  |
+| Neighbor | Integer | ID number of neighboring domain |  |
+| X.Low | Real | Lowest X location of bounding box | $\mu m$ |
+| : IX.Low | Integer | Lowest X mesh-index of bounding box |  |
+| X.High | Real | Highest X location of bounding box | $\mu m$ |
+| : IX.High | Integer | Highest X mesh-index of bounding box |  |
+| Y.Low | Real | Lowest Y location of bounding box | $\mu m$ |
+| : IY.Low | Integer | Lowest Y mesh-index of bounding box |  |
+| Y.High | Real | Highest Y location of bounding box | $\mu m$ |
+| : IY.High | Integer | Highest Y mesh-index of bounding box |  |
+| Qf | Real | Fixed interface charge | $\tfrac{C}{cm^{2}}$ |
+| SN | Real | Surface recombination velocity - electrons | $\tfrac{cm}{s}$ |
+| SP | Real | Surface recombination velocity - holes | $\tfrac{cm}{s}$ |
+| Layer.Width | Real | Width of surface layer | $\mu m$ |
+
+## 26.2.3 EXAMPLES \{#examples}
+
+The following shows how the surface recombination velocities at an Si-SiO2 interface might be set:
+
+```spice
+interface dom=l neigh=2 sn=l.Oe4 sp=l.Oe4
+```
+
+In a MOSFET with a 2.0$\mu m$ gate width and 0.1$\mu m$ source and drain overlap, the surface channel can be restricted to the region between the metallurgical junctions and within 100$\dot{A}$ (0.01 $\mu m$) of the interface:
+
+```spice
+interface dom=l neigh=2 x.l=l.l x.h=2.9 layer.w=0.01
+```
+
+The inversion layer width in the previous example can be automatically determined by setting the estimate to 0.0:
+
+```spice
+interface dom=l neigh=% x.l=l.l x.h=2.9 layer.w=0.0
+```

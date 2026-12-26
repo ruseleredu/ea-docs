@@ -1,0 +1,147 @@
+---
+title: "14.7 Gnuplot"
+sidebar_label: "14.7 Gnuplot"
+sidebar_position: 8
+custom_edit_url: null
+---
+
+## 14.7.1 Using Gnuplot to produce 1D graphs of (electrical) simulation results \{#subsec-using-gnuplot-to}
+
+Plotting with Gnuplot is directly available from the ngspice .control section or interactive command. Install Gnuplot (on Linux available from the distribution, on Windows available [here](https://sourceforge.net/projects/gnuplot/files/latest/download)). On Windows, expand the zip file to a directory of your choice, add the path \<any directory>/gnuplot/bin to the PATH variable, and off you go... The command to invoke Gnuplot ([13.5.38](../interactive-interpreter/commands.mdx#subsec-gnuplot-graphics-output)) is limited to x/y plots (no polar etc.).
+
+General Form:
+
+```spice
+gnuplot file plotargs
+```
+
+`plotargs` is a list of vectors to be plotted. `file` may either be `temp` or `tmp` or a file name (without file extension).
+
+Plot window only:
+
+```spice
+gnuplot temp vss#branch vss2#branch
++ title 'Drain current versus drain voltage'
++ xlabel 'Drain voltage / V' ylabel 'Drain current / uA'
+```
+
+ngspice generates temporary data and command files for Gnuplot, calls Gnuplot for openening the plot windows and then discards the temporary files.
+
+Plot window plus command and data files:
+
+```spice
+gnuplot newplot vss#branch vss2#branch
++ title 'Drain current versus drain voltage'
++ xlabel 'Drain voltage / V' ylabel 'Drain current / uA'
+```
+
+Gnuplot command file newplot.plt and data file newplot.data are generated to stay in the current directory. The command file may be modified to alter the plot, and then called by `gnuplot newplot.plt` to draw the modified plot.
+
+The following variables are aknowledged by the gnuplot command:
+
+- **`gnuplot_terminal`** May be one of the following: `png` (write png file and plot to screen), `png/quit` (write png file but no plot, see [14.6.1.3](./output-to-file-options.mdx#subsec-png))`, eps` (write PostScript file and plot to screen)`, eps/quit` (write PostScript file, but no plot)`, xterm` (open gnuplot in an xterm window).
+- **`xbrushwidth`** Linewidth for graph (see `xgridwidth` for border and grid). Valid for MS Windows GUI, X11, gnuplot and Postscript.
+- **`xgridwidth`** Linewidth for border and grid. Valid for MS Windows GUI, X11, gnuplot and Postscript.
+- **`plotstyle`** This should be one of **`linplot`**, **`combplot`**, or **`pointplot`**. **`linplot`**, the default, causes points to be plotted as parts of connected lines. **`combplot`** causes a comb plot to be done. It plots vectors by drawing a vertical line from each point to the X-axis, as opposed to joining the points. **`pointplot`** causes each point to be plotted separately.
+- **`nolegend`** Don't plot the legend, when using the `plot` command.
+
+## 14.7.2 Using gnuplot to produce 2D contour plots for Cider \{#subsec-using-gnuplot-to-2}
+
+The gnuplot command to generate 2D x/y contour plots from Cider models is:
+
+General Form:
+
+```spice
+gnuplot file xycontour expr
+```
+
+The `xycontour` switch is ignored if the data is not from a 2D Cider model. `expr` is a single plotarg expression which specifies the vector to be plotted. `file` has the same meaning as in section [14.7.1](#subsec-using-gnuplot-to) previously. The only variable which affects the gnuplot xycontour option is **`gnuplot_terminal`**.
+
+Before a plot can be created, the Cider solution file containing the data you are interested in must be loaded with the LOAD ([13.5.47](../interactive-interpreter/commands.mdx#subsec-load-load-rawfile)) command. The example later in this section demonstrates the steps to be followed.
+
+The Cider `OUTPUT` command (see [26.14](../../cider/cider-users-manual/output.mdx)) explains how to get solution files for a Cider model. It is important to include a 'rootfile' parameter in the `OUTPUT` command which specifies a subdirectory to hold the solution files themselves. Depending on the analysis type, solution files have a prefix OP, DC, or TR. There can be many of these files created, one per DC sweep value or per TR time step, so it is essential the 'rootfile' subdirectory is created prior to running ngspice to generate the solution files. In addition, device instances D\*, Q\*, and M\* of Cider models need to have the 'SAVE' parameter set.
+
+The 2D Cider models are NUMD level 2 (see [26.17](../../cider/cider-users-manual/numd.mdx)), NBJT level 2 (see [26.18](../../cider/cider-users-manual/nbjt.mdx)), and NUMOS (see [26.19](../../cider/cider-users-manual/numos.mdx)). 1D Cider models are level 1 NUMD and NBJT. The solution files for 1D models can be plotted as the normal curves using PLOT ([13.5.56](../interactive-interpreter/commands.mdx#subsec-plot-plot-values)) and GNUPLOT (without xycontour, [13.5.38](../interactive-interpreter/commands.mdx#subsec-gnuplot-graphics-output) and [14.7.1](#subsec-using-gnuplot-to)).
+
+### 14.7.2.1 Example of a 2D jfet \{#example-of-a-2d-jfet}
+
+File jfet1.cir, is run as follows from a bash console window (Linux, or MSYS2):
+
+```bash
+mkdir ./j1root
+ngspice -b jfet1.cir
+```
+
+Filenames will need to be modified appropriately for Windows.
+
+Notes relating to the jfet1.cir file:
+
+1. The QJ1 instance line has the 'SAVE' parameter, and the 'rootfile' subdirectory is specified on the output statement.
+2. A Cider solution file is loaded after the simulation has run and before the gnuplot commands:<br />`load ./j1root/DC.12.qj1`<br />The currently active vectors are listed after the load.
+3. The sleep commands (or timeout /t on Windows) give the display time to draw the contours. This is only necessary when executing a batch script; for an interactive session they are not required.
+4. The contours of a single vector phin are plotted by:<br />`gnuplot gplot1 xycontour phin`
+5. The contours of the electric field magnitude are plotted by: <br />`gnuplot gplot2 xycontour sqrt((ex * ex) + (ey * ey))`
+6. The gnuplot\_terminal variable controls the output from gnuplot:<br /> `set gnuplot_terminal=png/quit`
+7. Following this, gnuplot commands will send the plot to a .png file.
+
+JFET example netlist jfet1.cir:
+
+```spice
+****** jfet1.cir ******
+*Two-dimensional Junction Field-Effect Transistor (JFET)
+VDD 1 0  0.5V
+VGG 2 0 -1.0v AC 1V
+VSS 3 0  0.0V
+QJ1 1 2 3 M_NJF AREA=1 SAVE
+.MODEL M_NJF NBJT LEVEL=2
++ options jfet defw=10.0um
++ output rootfile="./j1root/" psi n.conc p.conc phin phip equ.psi vac.psi
++ x.mesh w=0.2 h.e=0.001 r=1.8
++ x.mesh w=0.8 h.s=0.001 h.m=0.1 r=2.0
++ x.mesh w=0.8 h.e=0.001 h.m=0.1 r=2.0
++ x.mesh w=0.2 h.s=0.001 r=1.8
++ y.mesh w=0.2 h.e=0.01  r=1.8
++ y.mesh w=0.8 h.s=0.01  h.m=0.1  r=1.8
++
++ domain num=1 mat=1
++ material num=1 silicon
++
++ elec num=1 x.l=0.0 x.h=0.0 y.l=0.0 y.h=1.0
++ elec num=2 x.l=0.5 x.h=1.5 y.l=0.0 y.h=0.0
++ elec num=3 x.l=2.0 x.h=2.0 y.l=0.0 y.h=1.0
++
++ doping unif n.type conc=3.0e15
++ doping unif p.type conc=2.0e17 x.l=0.2 x.h=1.8 y.h=0.2
++
++ models bgn srh auger conctau concmob fieldmob ^aval
+.option bypass=1 temp=27
+
+.control
+dc vgg 0.0 -2.0001 -0.1
+print i(vss)
+load ./j1root/DC.12.qj1
+shell 'sleep 1'
+gnuplot gplot1 xycontour phin
+shell 'sleep 1'
+gnuplot gplot2 xycontour sqrt((ex * ex) + (ey * ey))
+shell 'sleep 1'
+set gnuplot_terminal=png/quit
+gnuplot gplot3 xycontour phin
+shell 'sleep 1'
+gnuplot gplot4 xycontour sqrt((ex * ex) + (ey * ey))
+shell 'sleep 1'
+quit
+.endc
+
+.end
+```
+
+The two contour graphs thus simulated are shown here:
+
+![Potential](../../img/gplot3.png)
+
+**Figure 14.3:** Potential
+
+![Electrical field](../../img/gplot4.png)
+
+**Figure 14.4:** Electrical field

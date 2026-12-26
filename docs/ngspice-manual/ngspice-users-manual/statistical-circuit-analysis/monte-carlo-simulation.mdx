@@ -1,0 +1,134 @@
+---
+title: "18.5 Monte-Carlo Simulation"
+sidebar_label: "18.5 Monte-Carlo Simulation"
+sidebar_position: 6
+custom_edit_url: null
+---
+
+Statistically varying device or model parameters are the basis for Monte-Carlo simulation. The statistical functions described in chapter [18.2](./using-random-param-eters.mdx) may be used on the device instance line or in a device model (see chapter [18.5.1](#subsec-varying-model-or)).
+
+An alternative is using the ngspice control language to run Monte-Carlo simulations (see [18.5.2](#subsec-using-the-ngspice)). Calls to the functions sgauss(0) or sunif(0) (see [13.2](../interactive-interpreter/expressions-functions-and-constants.mdx)) will return Gaussian or uniform distributed random numbers (real numbers), stored in a vector. You may `define` (see [13.5.19](../interactive-interpreter/commands.mdx#subsec-define-define-a)) your own function using sgauss or sunif, e.g. to change the mean or range. In a loop (see [13.6](../interactive-interpreter/control-structures.mdx)) then you may call the alter ([13.5.3](../interactive-interpreter/commands.mdx#subsec-alter-change-a)) or altermod ([13.5.4](../interactive-interpreter/commands.mdx#subsec-altermod-change-a)) statements with random parameters followed by an analysis like op, dc, ac, tran or other.
+
+## 18.5.1 Varying model or instance parameters \{#subsec-varying-model-or}
+
+Monte-Carlo example, instance and model
+
+```spice
+* monte carlo
+V1 1 0 1
+R1 1 0 rmod
+.model rmod res (r={gauss(2, 0.03, 1)} TC1=3.3e-3)
+R2 1 0 rmod
+R3 1 0 R = {gauss(2, 0.03, 1)}
+R4 1 0 R = {gauss(2, 0.03, 1)}
+.save @R1[i] @R2[i] @R3[i] @R4[i]
+```
+
+In the example shown above all resistance values (nominally 2 Ohms) will be determined during parsing the netlist. R1 and R2 will always get the same resistance, as they both are using the same model `rmod`. R3 and R4 are set individually according to the `gauss` function (see chapter [18.2](./using-random-param-eters.mdx)). Thus a typical result of an operating point simulation may look like:
+
+Operating point result of the example given above
+
+```text
+* monte carlo result (current through R)
+@r1[i] = 5.044575e-01
+@r2[i] = 5.044575e-01
+@r3[i] = 5.418674e-01
+@r4[i] = 4.942051e-01
+```
+
+Several ngspice runs are required to obtain a statistical distribution of the circuit performance.
+
+## 18.5.2 Using the ngspice control language \{#subsec-using-the-ngspice}
+
+### 18.5.2.1 Example 1 \{#subsec-example-1-1}
+
+The first examples is a LC band pass filter, where L and C device parameters will be changed 100 times. Each change is followed by an ac analysis. All graphs of output voltage versus frequency are plotted. The file is available in the distribution as /examples/Monte\_Carlo/MonteCarlo.sp as well as from the [git repository ](https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/examples/Monte_Carlo/MonteCarlo.sp).
+
+Monte-Carlo example 1
+
+```spice
+Perform Monte Carlo simulation in ngspice
+V1 N001 0 AC 1 DC 0
+R1 N002 N001 141
+*
+C1 OUT 0 1e-09
+L1 OUT 0 10e-06
+C2 N002 0 1e-09
+L2 N002 0 10e-06
+L3 N003 N002 40e-06
+C3 OUT N003 250e-12
+*
+R2 0 OUT 141
+*
+.control
+  let mc_runs = 100
+  let run = 1
+  set curplot = new       $ create a new plot
+  set scratch = $curplot  $ store its name to 'scratch'
+*
+  define unif(nom, var) (nom + nom*var * sunif(0))
+  define aunif(nom, avar) (nom + avar * sunif(0))
+  define gauss(nom, var, sig) (nom + nom*var/sig * sgauss(0))
+  define agauss(nom, avar, sig) (nom + avar/sig * sgauss(0))
+*
+  dowhile run <= mc_runs
+*   alter c1 = unif(1e-09, 0.1)
+*   alter l1 = aunif(10e-06, 2e-06)
+*   alter c2 = aunif(1e-09, 100e-12)
+*   alter l2 = unif(10e-06, 0.2)
+*   alter l3 = aunif(40e-06, 8e-06)
+*   alter c3 = unif(250e-12, 0.15)
+    alter c1 = gauss(1e-09, 0.1, 3)
+    alter l1 = agauss(10e-06, 2e-06, 3)
+    alter c2 = agauss(1e-09, 100e-12, 3)
+    alter l2 = gauss(10e-06, 0.2, 3)
+    alter l3 = agauss(40e-06, 8e-06, 3)
+    alter c3 = gauss(250e-12, 0.15, 3)
+    ac oct 100 250K 10Meg
+    set run ="$&run"     $ create a variable from the vector
+    set dt = $curplot    $ store the current plot to dt
+    setplot $scratch     $ make 'scratch' the active plot
+* store the output vector to plot 'scratch'
+    let vout{$run}={$dt}.v(out)
+    setplot $dt          $ go back to the previous plot
+    let run = run + 1
+  end
+  plot db({$scratch}.all)
+.endc
+
+.end
+```
+
+### 18.5.2.2 Example 2 \{#example-2}
+
+A more sophisticated input file for Monte Carlo simulation is distributed with the file /examples/Monte\_Carlo/MC\_ring.sp ([or git repository](https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/examples/Monte_Carlo/MC_ring.sp)). Due to its length it is not reproduced here, but some comments on its enhancements over example 1 ([18.5.2.1](#subsec-example-1-1)) are presented in the following.
+
+A 25-stage ring oscillator is the circuit used with a transient simulation. It comprises of CMOS inverters, modeled with BSIM3. Several model parameters (vth, u0, tox, L, and W) shall be varied statistically between each simulation run. The frequency of oscillation will be measured by a `fft` and stored. Finally a histogram of all measured frequencies will be plotted.
+
+The function calls to `sunif(0)` and `sgauss(0)` return uniformly or Gaussian distributed random numbers. A function `unif`, defined by the line
+
+```spice
+define unif(nom, var) (nom + (nom*var) * sunif(0))
+```
+
+will return a value with mean `nom` and deviation `var` relative to `nom`.
+
+The line
+
+```spice
+set n1vth0=@n1[vth0]
+```
+
+will store the threshold voltage vth0, given by the model parameter set, into a variable `n1vth0`, ready to be used by `unif`, `aunif`, `gauss`, or `agauss` function calls.
+
+In the simulation loop the altermod command changes the model parameters before a call to tran. After the transient simulation the resulting vector is linearized, a fft is calculated, and the maximum of the fft signal is measured by the `meas` command and stored in a vector maxffts. Finally the contents of the vector maxffts is plotted in a histogram.
+
+For more details, please have a look at the strongly commented input file MC\_ring.sp.
+
+### 18.5.2.3 Example 3 \{#example-3}
+
+The next example is contained in the files [MC\_2\_control.sp](https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/examples/Monte_Carlo/MC_2_control.sp) and [MC\_2\_circ.sp](https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/examples/Monte_Carlo/MC_2_circ.sp) from folder /examples/Monte\_Carlo/. MC\_2\_control.sp is a ngspice script (see [13.8](../interactive-interpreter/scripts.mdx)). It starts a loop by setting the random number generator seed value to the value of the loop counter, sources the circuit file MC\_2\_circ.sp, runs the simulation, stores a raw file, makes an fft, saves the oscillator frequency thus measured, deletes all outputs, increases the loop counter and restarts the loop. The netlist file MC\_2\_circ.sp contains the circuit, which is the same ring oscillator as of example 2. However, now the MOS model parameter set, which is included with this netlist file, inherits some AGAUSS functions (see [2.11.5](../circuit-description/param-parametric-netlists.mdx#subsec-syntax-of-expressions)) to vary threshold voltage, mobility and gate oxide thickness of the NMOS and PMOS transistors. This is an approach similar to what commercial foundries deliver within their device libraries. So this example may be your source for running Monte Carlo with commercial libs. Start example 3 by calling
+
+```bash
+ngspice -o MC_2_control.log MC_2_control.sp
+```

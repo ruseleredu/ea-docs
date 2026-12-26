@@ -1,0 +1,14 @@
+---
+title: "12.1 Introduction"
+sidebar_label: "12.1 Introduction"
+sidebar_position: 2
+custom_edit_url: null
+---
+
+Ngspice consists of the simulator and a front-end for data analysis and plotting. Input to the simulator is a netlist file, including commands for circuit analysis and output control. Interactive ngspice can plot data from a simulation on a PC or a workstation display.
+
+The usual way to run ngspice is by a console command, passing options and at least one netlist file as a parameter. Multiple netlists are concatenated and treated as one, except when the first file is a pure script with parameters [(13.8)](../interactive-interpreter/scripts.mdx).
+
+Ngspice on Linux (and OSs like MacOS, Cygwin, BSD, Solaris ...) uses the X Window System for plotting (see Chapt. [14.3](../ngspice-user-interfaces/linux.mdx)) if the environment variable `DISPLAY` is available. (An X11 server must first be installed on MacOS.) Otherwise, a console mode (non-graphical) interface is used. If you are using X on a workstation, the `DISPLAY` variable should already be set; if you want to display graphics on a system different from the one you are running ngspice or ngutmeg on, `DISPLAY` should be of the form machine:0.0. See the appropriate documentation on the X Window System for more details.
+
+The MS Windows GUI version of ngspice has a native graphics interface (see Chapt. [14.1](../ngspice-user-interfaces/ms-windows-graphical-user-interface.mdx)).

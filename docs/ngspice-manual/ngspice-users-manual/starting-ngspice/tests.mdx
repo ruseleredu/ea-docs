@@ -1,0 +1,26 @@
+---
+title: "12.16 Tests"
+sidebar_label: "12.16 Tests"
+sidebar_position: 17
+custom_edit_url: null
+---
+
+The ngspice distribution is accompanied by a suite of test input and output files, located in the directory ngspice/tests. Originally this suite was meant to see if ngspice with all models was made and installed properly. It is started by
+
+```bash
+$ make check
+```
+
+from within your compilation and development shell. A sequence of simulations is thus started, its outputs compared to given output files by comparisons string by string. This feature is momentarily used to check for some basic procedures and the XSPICE extension ([8](../mixed-mode-and-behavioral-modeling-with-xspice/index.mdx)) as a regression test. Several other input files located in directory ngspice/tests may serve as light-weight examples for invoking devices and simple circuits.
+
+Today's very complex device models (BSIM3 ([7.6.3.3](../device-models/mosfets.mdx#subsubsec-bsim3-model)), BSIM4 (see [7.6.3.4](../device-models/mosfets.mdx#subsubsec-bsim4-model)), HiSIM (see [7.6.6](../device-models/mosfets.mdx#subsec-hisim-models-of)) and others) require a different strategy for verification. Under development for ngspice is the CMC Regression test by Colin McAndrew, which accompanies every new model. These tests cover a large range of different DC, AC and noise simulations with different geometry ranges and operating conditions and are more meaningful the transient simulations with their step size dependencies. A major advantage is the scalability of the diff comparisons, which check for equality within a given tolerance. A set of Perl modules cares for input, output and comparisons of the models. Currently BSIM3, BSIM4, BSIMSOI4, HICUM2, HiSIM, and HiSIM\_HV models implement the QA test. You may invoke it by running the command given above or by
+
+```bash
+$ make -i check 2>&1 | tee results
+```
+
+`-i` will cause `make` to ignore any errors, and `tee` will provide console output as well as printing to file 'results'. Be aware that under MS Windows you will need the console binary (see [28.2.4](../../miscellaneous/compilation-notes/ngspice-compilation-under-windows-os.mdx#subsec-ngspice-mingw-or)) to run the CMC tests, and you have to have Perl installed!
+
+As these tests may consume a considerable amount of CPU time, there is a configure option **`--enable-shortcheck`** [28.1.8.1](../../miscellaneous/compilation-notes/ngspice-installation-under-linux-and-other-unixes.mdx#subsec-options-specific-to) available, providing a strongly reduced runtime, because besides some regression tests only BSIM3 and BSM4 devices are checked.
+
+Other tests have been developed, there are also some benchmark circuit compilations available. Please have a look at our [Tests and Quality Assurance](http://ngspice.sourceforge.net/applic.html#test) web page.

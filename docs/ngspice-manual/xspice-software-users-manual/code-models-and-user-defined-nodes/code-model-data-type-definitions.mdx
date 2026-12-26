@@ -1,0 +1,32 @@
+---
+title: "24.1 Code Model Data Type Definitions"
+sidebar_label: "24.1 Code Model Data Type Definitions"
+sidebar_position: 2
+custom_edit_url: null
+---
+
+There are several data types that you can incorporate into a model. These have already been used extensively in the code model library included with the simulator. They are detailed below:
+
+#### Boolean\_t \{#boolean-t}
+
+The Boolean type is an enumerated type that can take on values of FALSE (integer value 0) or TRUE (integer value 1). Alternative names for these enumerations are MIF FALSE and MIF TRUE, respectively.
+
+#### Complex\_t \{#complex-t}
+
+The Complex type is a structure composed of two double values. The first of these is the .real field, and the second is the .imag field. Typically these values are accessed as shown:
+
+For complex value ‘data’, the real portion is ‘data.real’, and the imaginary portion is ‘data.imag’.
+
+#### Digital\_State\_t \{#digital-state-t}
+
+The Digital State type is an enumerated value that can be either ZERO (integer value 0), ONE (integer value 1), or UNKNOWN (integer value 2).
+
+#### Digital\_Strength\_t \{#digital-strength-t}
+
+The Digital Strength type is an enumerated value that can be either STRONG (integer value 0), RESISTIVE (integer value 1), HI IMPEDANCE (integer value 2) or UNDETERMINED (integer value 3).
+
+#### Digital\_t \{#digital-t}
+
+The Digital type is a composite of the Digital\_State\_t and Digital\_Strength\_t enumerated data types. The actual variable names within the Digital type are .state and .strength and are accessed as shown below:
+
+For Digital\_t value ‘data’, the state portion is ‘data.state’, and the strength portion is ‘data.strength’.

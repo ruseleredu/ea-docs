@@ -1,0 +1,105 @@
+---
+title: "12.4 Starting options"
+sidebar_label: "12.4 Starting options"
+sidebar_position: 5
+custom_edit_url: null
+---
+
+## 12.4.1 Batch mode \{#subsec-batch-mode}
+
+Let's take as an example the Four-Bit binary adder MOS circuit shown in Chapt. [17.6](../example-circuits/four-bit-binary-adder-mos.mdx), stored in a file adder-mos.cir. You may start the simulation immediately by calling
+
+```bash
+ngspice -b -r adder.raw -o adder.log adder-mos.cir
+```
+
+ngspice will start, simulate according to the `.tran` command and store the output data in a rawfile adder.raw. Comments, warnings and info messages go to log file adder.log. Commands for batch mode operation are described in Chapt. [11](../analyses-and-output-control-batch-mode/index.mdx).
+
+## 12.4.2 Interactive mode \{#subsec-interactive-mode}
+
+If you call
+
+```bash
+ngspice
+```
+
+ngspice will start, load spinit ([12.5](./standard-configuration-file-spinit.mdx)) and .spiceinit ([12.6](./user-defined-configuration-file-spiceinit.mdx), if available), and then waits for your manual input. Any of the commands described in [13.5](../interactive-interpreter/commands.mdx) may be chosen, but many of them are useful only after a circuit has been loaded by
+
+```spice
+ngspice 1 -> source adder-mos.cir
+```
+
+others require the simulation to be done already (e.g. plot):
+
+```spice
+ngspice 2 ->run
+ngspice 3 ->plot allv
+```
+
+If you call ngspice from the command line with a circuit file as parameter:
+
+```bash
+ngspice adder-mos.cir
+```
+
+ngspice will start, load the circuit file, parse the circuit (same circuit file as above, containing only dot commands (see Chapt. [11](../analyses-and-output-control-batch-mode/index.mdx)) for analysis and output control). ngspice then just waits for your input. You may start the simulation by issuing the `run` command. Following completion of the simulation you may analyze the data by any of the commands given in Chapt. [13.5](../interactive-interpreter/commands.mdx).
+
+## 12.4.3 Control mode (Interactive mode with control file or control section) \{#subsec-interactive-mode-with}
+
+If you add the following control section to your input file adder-mos.cir, you may call
+
+```bash
+ngspice adder-mos.cir
+```
+
+from the command line and see ngspice starting, simulating and then plotting immediately.
+
+Control section:
+
+```spice
+*  ADDER - 4 BIT ALL-NAND-GATE BINARY ADDER
+.control
+save vcc#branch
+run
+plot vcc#branch
+rusage all
+.endc
+```
+
+Any suitable command listed in Chapt. [13.5](../interactive-interpreter/commands.mdx) may be added to the control section, as well as control structures described in Chapt. [13.6](../interactive-interpreter/control-structures.mdx). Batch-like behavior may be obtained by changing the control section to
+
+Control section with batch-like behavior:
+
+```spice
+*  ADDER - 4 BIT ALL-NAND-GATE BINARY ADDER
+.control
+save vcc#branch
+run
+write adder.raw vcc#branch
+quit
+.endc
+```
+
+If you put this control section into a file, say adder-start.sp, you may just add the line
+
+```spice
+.include adder-start.sp
+```
+
+to your input file adder-mos.cir to obtain the batch-like behavior. In the following example the line `.tran ...` from the input file is overridden by the **tran** command given in the control section.
+
+Control section overriding the `.tran` command:
+
+```spice
+*  ADDER - 4 BIT ALL-NAND-GATE BINARY ADDER
+.control
+save vcc#branch
+tran 1n 500n
+plot vcc#branch
+rusage time
+.endc
+```
+
+The commands within the `.control` section are executed in the order they are listed and only **after** the circuit has been read in and parsed. If you want to have a command being executed **before** circuit parsing, you may use the prefix pre\_ ([13.5.57](../interactive-interpreter/commands.mdx#subsec-pre-command-execute-commands)) to the command.
+
+A warning is due however: If your circuit file contains such a control section (`.control` ... `.endc`), you should *not* start ngspice in batch mode (with -b as parameter). The outcome may be unpredictable!

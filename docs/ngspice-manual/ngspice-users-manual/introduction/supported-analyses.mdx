@@ -1,0 +1,78 @@
+---
+title: "1.2 Supported Analyses"
+sidebar_label: "1.2 Supported Analyses"
+sidebar_position: 3
+custom_edit_url: null
+---
+
+The ngspice simulator supports the following different types of analysis:
+
+1. DC Analysis (Operating Point and DC Sweep) ([11.3.2](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-dc-dc-transfer) and [11.3.5](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-op-operating-point))
+2. AC Small-Signal Analysis ([11.3.1](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-ac-small-signal-ac))
+3. Transient Analysis ([11.3.10](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-tran-transient-analysis))
+4. Pole-Zero Analysis ([11.3.6](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-pz-pole-zero-analysis))
+5. Small-Signal Distortion Analysis ([11.3.3](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-disto-distortion-analysis))
+6. Sensitivity Analysis ([11.3.7](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sens))
+7. Noise Analysis ([11.3.4](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-noise-noise-analysis))
+
+The different types of analysis are described below, the cross-references above are to the netlist directives used to request them. Applications that are exclusively analog can make use of all analysis modes with the exception of the Code Model subsystem that does not implement Pole-Zero, Distortion, Sensitivity and Noise analyses. Event-driven applications that include digital and User-Defined Node types may make use of DC (operating point and DC sweep) and Transient only.
+
+In order to understand the relationship between the different analyses and the two underlying simulation algorithms of ngspice, it is important to understand what is meant by each analysis type. This is detailed below.
+
+## 1.2.1 DC Analysis \{#dc-analysis}
+
+The DC analysis portion of ngspice determines the dc operating point of the circuit with inductors shorted and capacitors opened. DC analysis options are specified on the `.DC`, `.TF`, and `.OP` control lines.
+
+DC analysis does not consider any time dependence on any of the sources within the system description. The simulator algorithm subdivides the circuit into those portions that require the analog simulator algorithm and those that require the event-driven algorithm. Each subsystem block is then iterated to solution, with the interfaces between analog nodes and event-driven nodes iterated for consistency across the entire system.
+
+Once stable values are obtained for all nodes in the system, the analysis halts and the results may be displayed or printed out as you request them.
+
+A dc analysis is automatically performed prior to a transient analysis to determine the transient initial conditions, and prior to an ac small-signal analysis to determine the linearized, small-signal models for nonlinear devices. If requested, the DC small-signal value of a transfer function (ratio of output variable to input source), input resistance, and output resistance is also computed as a part of the DC solution. DC analysis can also be used to generate DC transfer curves: a specified independent voltage, current source, resistor or temperature is stepped over a user-specified range and the DC output variables are stored for each sequential source value.
+
+## 1.2.2 AC Small-Signal Analysis \{#ac-small-signal-analysis}
+
+AC analysis is limited to analog nodes and represents the small signal, sinusoidal solution of the analog system described at a particular frequency or set of frequencies. This analysis is similar to the DC analysis in that it represents the steady-state behavior of the described system with a single input node *at a given set of stimulus frequencies*.
+
+The program first computes the dc operating point of the circuit and determines linearized, small-signal models for all of the nonlinear devices in the circuit. The resultant linear circuit is then analyzed over a user-specified range of frequencies. The desired output of an ac small-signal analysis is usually a transfer function (voltage gain, transimpedance, etc). If the circuit has only one ac input, it is convenient to set that input to unity and zero phase, so that output variables have the same value as the transfer function of the output variable with respect to the input.
+
+## 1.2.3 Transient Analysis \{#transient-analysis}
+
+Transient analysis is an extension of DC analysis to the time domain. A transient analysis first obtains a DC solution to provide a point of departure for simulating time-varying behavior. Once the DC solution is obtained, the time-dependent aspects of the system are reintroduced, and the two simulator algorithms incrementally solve for the time varying behavior of the entire system. Inconsistencies in node values are resolved by the two simulation algorithms such that the time-dependent waveforms created by the analysis are consistent across the entire simulated time interval. Resulting time-varying descriptions of node behavior for the specified time interval are accessible to you.
+
+All sources that are not time dependent (for example, power supplies) are set to their dc value. The transient time interval is specified on a `.TRAN` control line.
+
+## 1.2.4 Pole-Zero Analysis \{#pole-zero-analysis}
+
+Pole-zero analysis in ngspice computes the poles and/or zeros in the small-signal ac transfer function. Ngspice first computes the dc operating point and then determines the linearized, small-signal models for all the nonlinear devices in the circuit. The small-signal circuit model is then used to find the poles and zeros of the transfer function. Two types of transfer functions are allowed: one of the form (output voltage)/(input voltage) and the other of the form (output voltage)/(input current). These two types of transfer functions cover all the cases and one can find the poles/zeros of functions like input/output impedance and voltage gain. The input and output ports are specified as two pairs of nodes. The pole-zero analysis works with resistors, capacitors, inductors, linear-controlled sources, independent sources, BJTs, MOSFETs, JFETs and diodes. Transmission lines are not supported.
+
+The method used in the analysis is a sub-optimal numerical search. For large circuits it may take a considerable time or fail to find all poles and zeros. Please note, that for some circuits, the method becomes “lost” and may find an excessive number of poles or zeros.
+
+## 1.2.5 Small-Signal Distortion Analysis \{#small-signal-distortion-analysis}
+
+Distortion analysis in ngspice computes steady-state harmonic and intermodulation products for small input signal magnitudes. If signals of a single frequency are specified as the input to the circuit, the complex values of the second and third harmonics are determined at every point in the circuit. If there are signals of two frequencies input to the circuit, the analysis finds out the complex values of the circuit variables at the sum and difference of the input frequencies, and at the difference of the smaller frequency from the second harmonic of the larger frequency. Distortion analysis is supported for the following nonlinear devices:
+
+- Diodes (DIO),
+- BJT,
+- JFET (level 1),
+- MOSFETs (levels 1, 2, 3, 9, and BSIM1),
+- MESFET (level 1).
+
+All linear devices are automatically supported by distortion analysis. If there are switches present in the circuit, the analysis continues to be accurate provided the switches do not change state under the small excitations used for distortion calculations.
+
+If a device model does not support direct small signal distortion analysis, please use the Fourier of FFT statements and evaluate the output per scripting.
+
+## 1.2.6 Sensitivity Analysis \{#sensitivity-analysis}
+
+Ngspice can calculate either the DC operating-point sensitivity or the AC small-signal sensitivity of an output variable with respect to all circuit variables, including model parameters. Ngspice calculates the difference in an output variable (either a node voltage or a branch current) by perturbing each parameter of each device independently. Since the method is a numerical approximation, the results may demonstrate second order effects in highly sensitive parameters, or may fail to show very low but non-zero sensitivity.
+
+Since each variable is perturbed by a small fraction of its value, zero-valued parameters are not analyzed, reducing what is usually a very large amount of data.
+
+## 1.2.7 Noise Analysis \{#noise-analysis}
+
+Noise analysis in ngspice measures the device-generated noise for a given circuit. When provided with an input source and an output port, the analysis calculates the noise contributions of each device, and each noise generator within each device, as measured as a voltage at the output port. Noise analysis also calculates the equivalent input noise of the circuit, based on the output noise. This is done for every frequency point in a specified range - the calculated value of the noise corresponds to the spectral density of the circuit variable viewed as a stationary Gaussian stochastic process. After calculating the spectral densities, noise analysis integrates these values over the specified frequency range to arrive at the total noise voltage and current over this frequency range. The calculated values correspond to the variance of the circuit variables viewed as stationary Gaussian processes.
+
+## 1.2.8 Periodic Steady State Analysis \{#periodic-steady-state-analysis}
+
+*Experimental code.*
+
+PSS is a radio frequency periodical large-signal dedicated analysis. The implementation is based on a time domain shooting method that make use of transient analysis. As it is in early development stage, PSS performs analysis only on autonomous circuits, meaning that it is able to predict fundamental frequency and (harmonic) amplitude(s) for oscillators, VCOs, etc.. The algorithm is based on a search of the minimum error vector defined as the difference of RHS vectors between two occurrences of an estimated period. Convergence is reached when the mean of this error vector decreases below a given threshold parameter. Results of PSS are the basis of periodical large-signal analyses like PAC or PNoise.

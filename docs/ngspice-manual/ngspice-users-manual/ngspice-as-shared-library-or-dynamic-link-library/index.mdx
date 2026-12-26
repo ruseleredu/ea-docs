@@ -1,0 +1,21 @@
+---
+title: "15 ngspice as shared library or dynamic link library"
+sidebar_label: "15 ngspice as shared library or dynamic link library"
+sidebar_position: 18
+custom_edit_url: null
+---
+
+ngspice may be compiled as a shared library. This allows adding ngspice to an application that then gains control over the simulator. The shared module offers an interface that exports functions controlling the simulator and callback functions for feedback.
+
+So you may send an input ‘file’ with a netlist to ngspice, start the simulation in a separate thread, read back simulation data at each time point, stop the simulator depending on some condition, alter device or model parameters and then resume the simulation. Specific node values may be controlled during simulation by EXTERNAL voltage or current sources ([4.1.9](../voltage-and-current-sources/independent-sources-for-voltage-or-current.mdx#subsec-external-voltage-or)). The simulator calls back to the user program at each simulation step to request new values ([15.3.3.11](./shared-ngspice-api.mdx#getvsrcdata)).
+
+Shared ngspice does not have any user interface. The calling process is responsible for this. It may offer a graphical user interface, add plotting capability or any other interactive element. You may develop and optimize these user interface elements without a need to alter the ngspice source code itself, using a console application or GUIs like gtk, Delphi, Qt or others.
+
+## Contents \{#contents}
+
+- [15.1 Compile options](./compile-options.mdx)
+- [15.2 Linking shared ngspice to a calling application](./linking-shared-ngspice-to-a-calling-application.mdx)
+- [15.3 Shared ngspice API](./shared-ngspice-api.mdx)
+- [15.4 General remarks on using the API](./general-remarks-on-using-the-api.mdx)
+- [15.5 Example applications](./example-applications.mdx)
+- [15.6 ngspice parallel](./ngspice-parallel.mdx)

@@ -1,0 +1,14 @@
+---
+title: "9.4 Loading the models"
+sidebar_label: "9.4 Loading the models"
+sidebar_position: 5
+custom_edit_url: null
+---
+
+A compiled model is loaded by the command `osdi`, e.g. in `spinit` or `.spiceinit`. From within a netlist `pre_osdi` in the `.control` section loads it before the netlist is parsed (see [13.5.58](../interactive-interpreter/commands.mdx#subsec-pre-osdi-load-a)). An absolute or relative path may be given, a relative path is searched also in the directory given by the environment variable `NGSPICE_OSDI_DIR` (see [12.7](../starting-ngspice/environmental-variables.mdx)).
+
+```spice
+pre_osdi ../osdi_libs/bsimbulk.osdi
+```
+
+For a permanent installation put the `*.osdi` files next to the code models (`*.cm`), typically into `lib/ngspice`, and load them in `spinit`; there the line `unset osdi_enabled` has to be commented out (see [12.5](../starting-ngspice/standard-configuration-file-spinit.mdx)). Then also batch simulations find the models.

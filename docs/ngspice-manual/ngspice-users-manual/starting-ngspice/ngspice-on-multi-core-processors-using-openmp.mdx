@@ -1,0 +1,81 @@
+---
+title: "12.10 Ngspice on multi-core processors using OpenMP"
+sidebar_label: "12.10 Ngspice on multi-core processors using OpenMP"
+sidebar_position: 11
+custom_edit_url: null
+---
+
+import Anchor from '../../_anchor.js';
+
+## 12.10.1 Introduction \{#introduction}
+
+Today's computers typically come with CPUs having more than one core. It will thus be useful to enhance ngspice to make use of such multi-core processors.
+
+Using circuits containing mostly transistors and e.g. the BSIM3 model, around 2/3 of the CPU time is spent in evaluating the model equations (e.g. in the BSIM3Load() function). The same happens with other advanced transistor models. Thus, such functions should be parallelized, if possible. Solving the matrix takes about 10% to 50% of the CPU time, so parallel processing in the matrix solver is sometimes of secondary interest only! Furthermore, such paralellization is difficult to achieve with our Sparse and KLU matrix solvers.
+
+Another alternative is using CUSPICE, that is ngspice (developpment based on ngspice-27) designed for running massively parallel on NVIDIA GPUs. [CUDA](https://developer.nvidia.com/cuda-toolkit) enhancements to C code are applied. For LINUX, please see the [user guide](http://ngspice.sourceforge.net/cuspice/CUSPICE_User_Guide.pdf). For MS Windows, an executable is available at the [ngspice download pages](http://ngspice.sourceforge.net/download.html#exp1).
+
+## 12.10.2 Internals \{#internals}
+
+A publication \[1\] has described a way to exactly do that using OpenMP, which is available on many platforms and is easy to use, especially if you want to perform parallel processing of a for-loop.
+
+To explain the implemented approach BSIM3 version 3.3.0 model was chosen, located in the BSIM3 directory, as the first example. The BSIM3load() function in b3ld.c contains two nested for-loops using linked lists (models and instances, e.g. individual transistors). Unfortunately OpenMP requires a loop with an integer index. So in file B3set.c an array is defined, filled with pointers to all instances of BSIM3 and stored in model->BSIM3InstanceArray.
+
+BSIM3load() is now a wrapper function, calling the for-loop, which runs through functions BSIM3LoadOMP(), once per instance. Inside BSIM3LoadOMP() the model equations are calculated.
+
+Typically it is necessary to use synchronization constructs such as mutexes when multiple threads write to a common memory location. To avoid the performance degradation of such synchronization, temporary per-thread memory locations are used within the for loop of the BSIM3LoadOMP() function as defined in bsim3def.h. After all threads complete the for-loop, the update to the matrix is done in an extra function BSIM3LoadRhsMat() in the main thread.
+
+Then the thread programming needed is only a single line!!
+
+```text
+#pragma omp parallel for
+```
+
+introducing the for-loop over the device instances.
+
+This of course is made possible only thanks to the OpenMP guys and the clever trick on no synchronization introduced by the above cited authors.
+
+The time-measuring function `getrusage()` used with Linux or Cygwin to determine the CPU time usage (with the `rusage` option enabled) counts tics from every core, adds them up, and thus reports a CPU time value enlarged by a factor of 8 if 8 threads have been chosen. So now ngspice is forced to use `ftime` for time measuring if OpenMP is selected.
+
+## 12.10.3 Some results \{#some-results}
+
+Some results on an inverter chain with 627 CMOS inverters, BSIM4.7, 45 nm, running for 200ns, compiled with Visual Studio Community 2019 on Windows 10 (full optimization) or gcc 7.4, SUSE Linux Leap 15.1, -O2, on a i9 9900K machine with 8 real cores (16 logical processors using hyperthreading) and 32 GB of memory are shown in table [12.1](#tab-openmp-performance).
+
+**Table 12.1:** <Anchor id="tab-openmp-performance" />OpenMP performance
+
+| `Threads` | `CPU time [s]` | `CPU time [s]` |
+| :---: | :---: | :---: |
+|  | `Windows` | `Linux` |
+| `1` | `65.4` | `69.3` |
+| `2` | `46.7` | `47.4` |
+| `4` | `37.2` | `36.9` |
+| `6` | `33.6` | `33.6` |
+| `8` | `32.4` | `32.4` |
+| `12` | `35.7` | `31.7` |
+| `16` | `38.2` | `34.3` |
+
+So we see a ngspice speed up of more than a factor of two! Even on an Windows 7 notebook with a dual core i7 processor, more than 1.5x improvement using two threads was attained. This is consistent with the fact that roughly half of the CPU time is used for evaluating the device model, half of the time for solving the matrix. Only the device evaluation is parallelized by OpenMP. The time for doing this becomes negligible with 8 or more threads. Allowing more than 8 threads (using the 8 physical cores) does not yield much improvement, even leads to a slight increase of simulation time, because the code is not optimized for hyperthreading.
+
+## 12.10.4 Usage \{#usage}
+
+To state it clearly: OpenMP is installed inside the model equations of a particular model. It is available in **BSIM3 versions 3.3.0** and **3.2.4**, but not in any other BSIM3 model, in **BSIM4 versions 4.5, 4.6.5, 4.7** or **4.8**, but not in any other BSIM4 model, and in **B4SOI, version 4.4**, but not in any other SOI model. Older parameter files of version 4.6.x (x any number up to 5) are accepted, you have to check for compatibility.
+
+OpenMP is enabled as a default during ngspice compilation with gcc on all operating systems.
+
+Under **MS Windows** with **Visual Studio** the preprocessor flag `USE_OMP`, and the /openmp:llvm flag in Visual Studio are enabled when selecting the ReleaseOMP configuration.
+
+The number of threads has to be set manually by placing
+
+```spice
+set num_threads=4
+```
+
+into spinit or .spiceinit or in the control section of the SPICE input file. If OpenMP is enabled, but num\_threads not set, a default value `num_threads=8` is set internally. This does however not require that you really have 8 cores available, as this number states the maximum used.
+
+If you simulate a circuit, please keep in mind to select BSIM3 (levels 8, 49) version 3.2.4 or 3.3.0 ([7.6.3.3](../device-models/mosfets.mdx#subsubsec-bsim3-model)), by placing this version number into your parameter files, BSIM4 (levels 14, 54) version 4.5, 4.6.5, 4.7 or 4.8 ([7.6.3.4](../device-models/mosfets.mdx#subsubsec-bsim4-model)), or B4SOI (levels 10, 58) version 4.4 ([7.6.4](../device-models/mosfets.mdx#subsec-bsimsoi-models)). Verilog-A models, attached by the OSDI interface, are evaluated in parallel as well. All other transistor models run as usual (without multithreading support).
+
+If you run ./configure with `--disable-openmp` (or without `USE_OMP` preprocessor flag under MS Windows), you will get only the standard, not paralleled BSIM3 and BSIM4 models, as has been available from Berkeley. If OpenMP is selected and the number of threads set to 1, there will be only a very slight CPU time disadvantage (typ. 3%) compared to the non OpenMP build.
+
+## 12.10.5 Literature \{#literature}
+
+\[1\] R.K. Perng, T.-H. Weng, and K.-C. Li: "On Performance Enhancement of Circuit Simulation Using Multithreaded Techniques", IEEE International Conference on Computational Science and Engineering, 2009, pp. 158-165

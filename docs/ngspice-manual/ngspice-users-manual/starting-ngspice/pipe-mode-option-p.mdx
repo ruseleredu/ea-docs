@@ -1,0 +1,37 @@
+---
+title: "12.14 Pipe mode option -p"
+sidebar_label: "12.14 Pipe mode option -p"
+sidebar_position: 15
+custom_edit_url: null
+---
+
+A program may write a set of ngspice commands (see [13.5](../interactive-interpreter/commands.mdx)) to the console. This output is redirected to ngspice via ‘`|`'. ngspice called with the -p option immediately executes the commands and then exits. In the following simple example **cat** reads the input file and prints it content to the console, which is redirected to ngspice by a pipe, ngspice executes the commands.
+
+Example command line:
+
+```text
+cat pipe-circuit.cir | ngspice -p
+```
+
+Under MS Windows you will need to compile ngspice as a console application (see Chapt. [28.2.4](../../miscellaneous/compilation-notes/ngspice-compilation-under-windows-os.mdx#subsec-ngspice-mingw-or)) for this pipe mode usage.
+
+Example input file:
+
+```spice
+*pipe-circuit.cir
+source circuit.cir
+tran 10u 2m
+write pcir.raw all
+```
+
+Example circuit file:
+
+```spice
+* Circuit.cir
+V1 n0 0 SIN(0 10 1kHz)
+C1 n1 n0 3.3nF
+R1 0 n1 1k
+.end
+```
+
+The raw file pcir.raw will contain the final simulation results.

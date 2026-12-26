@@ -1,0 +1,201 @@
+---
+title: "22.1 Simulation and Modeling Overview"
+sidebar_label: "22.1 Simulation and Modeling Overview"
+sidebar_position: 2
+custom_edit_url: null
+---
+
+import Anchor from '../../_anchor.js';
+
+This section introduces the concepts of circuit simulation and modeling. It is intended primarily for users who have little or no previous experience with circuit simulators, and also for those who have not used circuit simulators recently. However, experienced SPICE users may wish to scan the material presented here since it provides background for new Code Model and User-Defined Node capabilities of the XSPICE option.
+
+## 22.1.1 Describing the Circuit \{#describing-the-circuit}
+
+This section provides an overview of the circuit description syntax expected by the XSPICE simulator. A general understanding of circuit description syntax will be helpful to you should you encounter problems with your circuit and need to examine the simulator's error messages, or should you wish to develop your own models.
+
+This section will introduce you to the creation of circuit description input files using the control language user interface. Note that this material is presented in an overview form. Details of circuit description syntax are given later in this chapter and in the previous chapters of this manual.
+
+### 22.1.1.1 Example Circuit Description Input \{#example-circuit-description-input}
+
+Although different SPICE-based simulators may include various enhancements to the basic version from the University of California at Berkeley, most use a similar approach in describing circuits. This approach involves capturing the information present in a circuit schematic in the form of a text file that follows a defined format. This format requires the assignment of alphanumeric identifiers to each circuit node, the assignment of component identifiers to each circuit device, and the definition of the significant parameters for each device. For example, the circuit description below shows the equivalent input file for the circuit shown in Fig. [22.1](#cap-example-circuit-1).
+
+Examples for control of a behavioral resistor:
+
+```spice
+Small Signal Amplifier
+*
+* This circuit simulates a simple small signal amplifier.
+*
+Vin          Input 0                    0 SIN(0 .1 500Hz)
+R_source     Input Amp_In               100
+C1           Amp_In 0                   1uF
+R_Amp_Input  Amp_In 0                   1MEG
+E1           (Amp_Out 0) (Amp_In 0)    -10
+R_Load       Amp_Out 0                  1000
+
+.Tran 1.0u 0.01
+.end
+```
+
+![Example Circuit 1](../../img/example-circuit-1.png)
+
+**Figure 22.1:** <Anchor id="cap-example-circuit-1" />Example Circuit 1
+
+This file exhibits many of the most important properties common to all SPICE circuit description files including the following:
+
+- The first line of the file is always interpreted as the title of the circuit. The title may consist of any text string.
+- Lines that provide user comments, but no circuit information, are begun by an asterisk.
+- A circuit device is specified by a device name, followed by the node(s) to which it is connected, and then by any required parameter information.
+- The first character of a device name tells the simulator what kind of device it is (e.g. R = resistor, C = capacitor, E = voltage controlled voltage source).
+- Nodes may be labeled with any alphanumeric identifier. The only specific labeling requirement is that 0 must be used for ground.
+- A line that begins with a dot is a ‘control directive’ Control directives are used most frequently for specifying the type of analysis the simulator is to carry out.
+- An `.end` statement must be included at the end of the file.
+- With the exception of the Title and .end statements, the order in which the circuit file is defined is arbitrary.
+- All identifiers are case insensitive - the identifier ‘npn’ is equivalent to ‘NPN’ and to ‘nPn’.
+- Spaces and parenthesis are treated as white space.
+- Long lines may be continued on a succeeding line by beginning the next line with a ‘`+`' in the first column.
+
+In this example, the title of the circuit is ‘Small Signal Amplifier’. Three comment lines are included before the actual circuit description begins. The first device in the circuit is voltage source `Vin`, which is connected between node `Input` and ‘`0`' (ground). The parameters after the nodes specify that the source has an initial value of 0, a wave shape of `SIN`, and a `DC` offset, amplitude, and frequency of 0, .1, and 500 respectively. The next device in the circuit is resistor `R_Source`, which is connected between nodes `Input` and `Amp_In`, with a value of 100 Ohms. The remaining device lines in the file are interpreted similarly.
+
+The control directive that begins with `.tran` specifies that the simulator should carry out a simulation using the Transient analysis mode. In this example, the parameters to the transient analysis control directive specify that the maximum time-step allowed is 1 microsecond and that the circuit should be simulated for 0.01 seconds of circuit time.
+
+Other control cards are used for other analysis modes. For example, if a frequency response plot is desired, perhaps to determine the effect of the capacitor in the circuit, the following statement will instruct the simulator to perform a frequency analysis from 100 Hz to 10 MHz in decade intervals with ten points per decade.
+
+```spice
+.ac dec 10 100 10meg
+```
+
+To determine the quiescent operating point of the circuit, the following statement may be inserted in the file.
+
+```spice
+.op
+```
+
+A fourth analysis type supported by ngspice is swept DC analysis. An example control statement for the analysis mode is
+
+```spice
+.dc Vin -0.1 0.2 .05
+```
+
+This statement specifies a DC sweep that varies the source Vin from -100 millivolts to +200 millivolts in steps of 50 millivolts.
+
+### 22.1.1.2 Models and Subcircuits \{#models-and-subcircuits}
+
+The file discussed in the previous section illustrated the most basic syntax rules of a circuit description file. However, ngspice (and other SPICE-based simulators) include many other features that allow for accurate modeling of semiconductor devices such as diodes and transistors and for grouping elements of a circuit into a macro or ‘subcircuit’ description that can be reused throughout a circuit description. For instance, the file shown below is a representation of the schematic shown in Fig. [22.2](#cap-example-circuit-2).
+
+Examples for control of a behavioral resistor:
+
+```spice
+Small Signal Amplifier with Limit Diodes
+*
+* This circuit simulates a small signal amplifier
+* with a diode limiter.
+*
+.dc Vin -1 1 .05
+
+Vin       Input 0 DC            0
+R_source  Input Amp_In        100
+D_Neg     0 Amp_In            1n4148
+D_Pos     Amp_In 0            1n4148
+C1        Amp_In 0            1uF
+X1        Amp_In 0 Amp_Out    Amplifier
+R_Load    Amp_Out 0           1000
+
+.model 1n4148 D (is=2.495e-09 rs=4.755e-01 n=1.679e+00
++ tt=3.030e-09 cjo=1.700e-12 vj=1 m=1.959e-01 bv=1.000e+02
++ ibv=1.000e-04)
+
+.subckt Amplifier Input Common Output
+E1        (Output Common) (Input Common) -10
+R_Input   Input           Common 1meg
+.ends Amplifier
+
+.end
+```
+
+![Example Circuit 2](../../img/example-circuit-2.png)
+
+**Figure 22.2:** <Anchor id="cap-example-circuit-2" />Example Circuit 2
+
+This is the same basic circuit as in the initial example, with the addition of two components and some changes to the simulation file. The two diodes have been included to illustrate the use of device models, and the amplifier is implemented with a subcircuit. Additionally, this file shows the use of the swept DC control card.
+
+#### Device Models \{#device-models}
+
+Device models allow you to specify, when required, many of the parameters of the devices being simulated. In this example, model statements are used to define the silicon diodes. Electrically, the diodes serve to limit the voltage at the amplifier input to values between about $\pm$700 millivolts. The diode is simulated by first declaring the ‘instance’ of each diode with a device statement. Instead of attempting to provide parameter information separately for both diodes, the label ‘1n4148’ alerts the simulator that a separate model statement is included in the file that provides the necessary electrical specifications for the device (‘1n4148’ is the part number for the type of diode the model is meant to simulate).
+
+The model statement that provides this information is:
+
+```spice
+.model 1n4148 D (is=2.495e-09 rs=4.755e-01 n=1.679e+00
++ tt=3.030e-09 cjo=1.700e-12 vj=1 m=1.959e-01
++ bv=1.000e+02 ibv=1.000e-04)
+```
+
+The model statement always begins with the string `.model` followed by an identifier and the model type (D for diode, NPN for NPN transistors, etc).
+
+The optional parameters (‘`is`', ‘`rs`', ‘`n`', \\SpecialChar ldots) shown in this example configure the simulator's mathematical model of the diode to match the specific behavior of a particular part (e.g. a ‘`1n4148`').
+
+#### Subcircuits \{#subcircuits}
+
+In some applications, describing a device by embedding the required elements in the main circuit file, as is done for the amplifier in Fig. [22.1](#cap-example-circuit-1), is not desirable. A hierarchical approach may be taken by using subcircuits. An example of a subcircuit statement is shown in the second circuit file:
+
+```spice
+X1 Amp_In 0 Amp_Out
+```
+
+Amplifier Subcircuits are always identified by a device label beginning with ‘X’. Just as with other devices, all of the connected nodes are specified. Notice, in this example, that three nodes are used. Finally, the name of the subcircuit is specified. Elsewhere in the circuit file, the simulator looks for a statement of the form:
+
+```spice
+.subckt <Name> <Node1> <Node2> <Node3> ...
+```
+
+This statement specifies that the lines that follow are part of the Amplifier subcircuit, and that the three nodes listed are to be treated wherever they occur in the subcircuit definition as referring, respectively, to the nodes on the main circuit from which the subcircuit was called. Normal device, model, and comment statements may then follow. The subcircuit definition is concluded with a statement of the form:
+
+```spice
+.ends <Name>
+```
+
+### 22.1.1.3 XSPICE Code Models \{#xspice-code-models}
+
+In the previous example, the specification of the amplifier was accomplished by using a ngspice Voltage Controlled Voltage Source device. This is an idealization of the actual amplifier. Practical amplifiers include numerous non-ideal effects, such as offset error voltages and non-ideal input and output impedances. The accurate simulation of complex, real-world components can lead to cumbersome subcircuit files, long simulation run times, and difficulties in synthesizing the behavior to be modeled from a limited set of internal devices known to the simulator.
+
+To address these problems, XSPICE allows you to create Code Models that simulate complex, non-ideal effects without the need to develop a subcircuit design. For example, the following file provides simulation of the circuit in Fig. [22.2](#cap-example-circuit-2), but with the subcircuit amplifier replaced with a Code Model called ‘Amp’ that models several non-ideal effects including input and output impedance and input offset voltage.
+
+```spice
+Small Signal Amplifier
+*
+* This circuit simulates a small signal amplifier
+* with a diode limiter.
+*
+.dc Vin -1 1 .05
+
+Vin       Input 0             DC 0
+R_source  Input Amp_In        100
+D_Neg 0   Amp_In              1n4148
+D_Pos     Amp_In 0            1n4148
+C1        Amp_In 0            1uF
+A1        Amp_In 0 Amp_Out    Amplifier
+R_Load    Amp_Out 0           1000
+
+.model 1n4148 D (is=2.495e-09 rs=4.755e-01 n=1.679e+00
++ tt=3.030e-09 cjo=1.700e-12 vj=1 m=1.959e-01 bv=1.000e+02
++ ibv=1.000e-04)
+
+.model Amplifier Amp (gain = -10 in_offset = 1e-3
++                     rin = 1meg rout = 0.4)
+.end
+```
+
+A statement with a device label beginning with ‘A’ alerts the simulator that the device uses a Code Model. The model statement is similar in form to the one used to specify the diode. The model label ‘Amp’ directs XSPICE to use the code model with that name. Parameter information has been added to specify a gain of -10, an input offset of 1 millivolt, an input impedance of 1 meg ohm, and an output impedance of 0.4 ohm. Subsequent sections of this document detail the steps required to create such a Code Model and include it in the XSPICE simulator.
+
+### 22.1.1.4 Node Bridge Models \{#node-bridge-models}
+
+When a mixed-mode simulator is used, some method must be provided for translating data between the different simulation algorithms. XSPICE's Code Model support allows you to develop models that work under the analog simulation algorithm, the event-driven simulation algorithm, or both at once.
+
+In XSPICE, models developed for the express purpose of translating between the different algorithms or between different User-Defined Node types are called ‘Node Bridge’ models. For translations between the built-in analog and digital types, predefined node bridge models are included in the XSPICE Code Model Library.
+
+### 22.1.1.5 Practical Model Development \{#practical-model-development}
+
+In practice, developing models often involves using a combination of ngspice passive devices, device models, subcircuits, and XSPICE Code Models. XSPICE's Code Models may be seen as an extension to the set of device models offered in standard ngspice. The collection of over 40 predefined Code Models included with XSPICE provides you with an enriched set of modeling primitives with which to build subcircuit models. In general, you should first attempt to construct your models from these available primitives. This is often the quickest and easiest method.
+
+If you find that you cannot easily design a subcircuit to accomplish your goal using the available primitives, then you should turn to the code modeling approach. Because they are written in a general purpose programming language (C), code models enable you to simulate virtually any behavior for which you can develop a set of equations or algorithms.

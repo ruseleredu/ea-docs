@@ -1,0 +1,94 @@
+---
+title: "7.5 MESFETs"
+sidebar_label: "7.5 MESFETs"
+sidebar_position: 6
+custom_edit_url: null
+---
+
+## 7.5.1 MESFET devices \{#mesfet-devices}
+
+General form:
+
+```spice
+ZXXXXXXX ND NG NS MNAME <AREA> <OFF> <IC=VDS, VGS>
+```
+
+Examples:
+
+```spice
+Z1 7 2 3 ZM1 OFF
+```
+
+## 7.5.2 MESFET Models (NMF/PMF) \{#mesfet-models-nmf-pmf}
+
+```spice
+.model ZM1 NMF level=1
+.model MZMOD PMF level=4
+```
+
+These model statements will use the default parameters (level 1 listed below).
+
+## 7.5.3 Model by Statz e.a. \{#model-by-statz-e-a}
+
+The MESFET model **level 1** is derived from the GaAs FET model of Statz et al. as described in [\[11\]](../notes/to-do.mdx#key-11). The dc characteristics are defined by the parameters **`VTO`**, **`B`**, and **`BETA`**, which determine the variation of drain current with gate voltage, **`ALPHA`**, which determines saturation voltage, and **`LAMBDA`**, which determines the output conductance. The formula are given by:
+
+$$
+I_{d}=\begin{cases}
+\frac{\beta(V_{gs}-V_{TO})^{2}}{1+B(V_{gs}-V_{TO})}\left[1-\left(1-\alpha\frac{V_{ds}}{3}\right)^{3}\right](1+\lambda V_{ds}) & \mathrm{for\;}0<V_{ds}<\frac{3}{\alpha}\\
+\frac{\beta(V_{gs}-V_{TO})^{2}}{1+B(V_{gs}-V_{TO})}(1+\lambda V_{ds}) & \mathrm{for\;}V_{ds}\geq\frac{3}{\alpha}
+\end{cases}
+\tag{7.32}
+$$
+
+Two ohmic resistances, **`RD`** and **`RS`**, are included. Charge storage is modeled by total gate charge as a function of gate-drain and gate-source voltages and is defined by the parameters **`CGS`**, **`CGD`**, and **`PB`**.
+
+| Name | Parameter | Units | Default | Example | Area |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| VTO | Pinch-off voltage | $V$ | -2.0 | -2.0 |  |
+| BETA | Transconductance parameter | $\tfrac{A}{V^{2}}$ | 1.0e-4 | 1.0e-3 | \* |
+| B | Doping tail extending parameter | $\tfrac{1}{V}$ | 0.3 | 0.3 | \* |
+| ALPHA | Saturation voltage parameter | $\tfrac{1}{V}$ | 2 | 2 | \* |
+| LAMBDA | Channel-length modulation parameter | $\tfrac{1}{V}$ | 0 | 1.0e-4 |  |
+| RD | Drain ohmic resistance | $\Omega$ | 0 | 100 | \* |
+| RS | Source ohmic resistance | $\Omega$ | 0 | 100 | \* |
+| CGS | Zero-bias G-S junction capacitance | $F$ | 0 | 5pF | \* |
+| CGD | Zero-bias G-D junction capacitance | $F$ | 0 | 1pF | \* |
+| PB | Gate junction potential | $V$ | 1 | 0.6 |  |
+| KF | Flicker noise coefficient | - | 0 |  |  |
+| AF | Flicker noise exponent | - | 1 |  |  |
+| FC | Coefficient for forward-bias depletion capacitance formula | - | 0.5 |  |  |
+
+Device instance:
+
+```spice
+z1 2 3 0 mesmod area=1.4
+```
+
+Model:
+
+```spice
+.model mesmod nmf level=1 rd=46 rs=46 vt0=-1.3
++ lambda=0.03 alpha=3 beta=1.4e-3
+```
+
+## 7.5.4 Model by Ytterdal e.a. \{#model-by-ytterdal-e-a}
+
+**level 2** (and levels 3,4) Copyright 1993: T. Ytterdal, K. Lee, M. Shur and T. A. Fjeldly
+
+to be written
+
+M. Shur, T.A. Fjeldly, T. Ytterdal, K. Lee, "Unified GaAs MESFET Model for Circuit Simulation", Int. Journal of High Speed Electronics, vol. 3, no. 2, pp. 201-233, 1992
+
+## 7.5.5 hfet1 and hfet2 \{#hfet1-and-hfet2}
+
+**hfet1 level 5**
+
+Heterostructure Field Effect Transistor model as described in section 4.6 of the book
+
+K. Lee, M. Shur, T. A. Fjeldly and T. Ytterdal, Semiconductor Device Modeling for VLSI, 1993, Prentice Hall, New Jersey.
+
+Model parameters, equivalent circuit diagrams and device equations are also described in the [AIM-Spice reference manual](http://www.aimspice.com/downloads/aimspiceref.2020.100.pdf), section Device Models A.
+
+**hfet2 level6**
+
+The HFET level 2 model is a simplified version of the level 1 model. The model is optimized for speed and is suitable for simulation of digital circuits. To increase the speed, some of the features included in the level 1 model is not implemented for the level 2 model.

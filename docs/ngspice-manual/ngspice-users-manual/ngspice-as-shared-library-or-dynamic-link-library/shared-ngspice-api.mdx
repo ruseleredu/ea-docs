@@ -1,0 +1,337 @@
+---
+title: "15.3 Shared ngspice API"
+sidebar_label: "15.3 Shared ngspice API"
+sidebar_position: 4
+custom_edit_url: null
+---
+
+The sources for the ngspice shared library API are contained in a single C file (sharedspice.c) and a corresponding header file sharedspice.h. The type and function declarations are contained in sharedspice.h, which may be directly added to the calling application, if written in C or C++.
+
+## 15.3.1 structs and types defined for transporting data \{#subsec-structs-and-types}
+
+pvector\_info is returned by the exported function ngGet\_Vec\_Info (see [15.3.2.8](#subsec-pvector-info-ngget-vec-info-char)). Addresses of the vector name, type, real or complex data are transferred and may be read asynchronously during or after the simulation.
+
+vector\_info
+
+```c
+typedef struct vector_info {
+    char *v_name;           /* Same as so_vname */
+    int v_type;             /* Same as so_vtype */
+    short v_flags;          /* Flags (a combination of VF_*) */
+    double *v_realdata;     /* Real data */
+    ngcomplex_t *v_compdata;/* Complex data */
+    int v_length;           /* Length of the vector */
+} vector_info, *pvector_info;
+```
+
+The next two structures are used by the callback function SendInitData (see [15.3.3.5](#subsec-typedef-int-sendinitdata-pveci)). Each time a new plot is generated during simulation, e.g. when a sequence of op, ac or tran is used, or commands like `linearize` or `fft` are invoked, the function is called once by ngspice. Among its parameters you find a pointer to a struct vecinfoall, which includes an array of vecinfo, one for each vector. Pointers to the struct dvec, containing the vector, are included.
+
+vecinfo
+
+```c
+typedef struct vecinfo
+{
+   int number;       /* number of the vector, its position in the
+                        linked list of vectors, starts with 0 */
+   char *vecname;    /* name of the vector */
+   bool is_real;     /* TRUE if the vector has real data */
+   void *pdvec;      /* a void pointer to struct dvec *d,
+                        containing the data array of the vector */
+   void *pdvecscale; /* a void pointer to struct dvec *ds,
+                        the scale vector */
+} vecinfo, *pvecinfo;
+```
+
+vecinfoall
+
+```c
+typedef struct vecinfoall
+{
+    /* the plot */
+    char *name;
+    char *title;
+    char *date;
+    char *type;
+    int veccount;
+
+    /* the data as an array of vecinfo with
+       length equal to the number of vectors
+       in the plot */
+    pvecinfo *vecs;
+
+} vecinfoall, *pvecinfoall;
+```
+
+The next two structures are used by the callback function SendData (see [15.3.3.4](#subsec-typedef-int-senddata-pvecvalue)). Each time a new data point (e.g. time value and simulation output value(s)) is added to the vector structure of the current plot, the function **SendData** is called by ngspice, among its parameters the actual pointer pvecvaluesall, which contains an array of pointers to pvecvalues, one for each vector. Logic return values are of type `NG_BOOL`, which is typedefed to `int`.
+
+vecvalues
+
+```c
+typedef struct vecvalues {
+    char* name;      /* name of the vector */
+    double creal;    /* data value added to the vector */
+    double cimag;    /* data value added to the vector */
+    NG_BOOL is_scale;   /* if 'name' is the scale vector */
+    NG_BOOL is_complex; /* if the data are complex numbers */
+} vecvalues, *pvecvalues;
+```
+
+Pointer vecvaluesall to be found as parameter to callback function **SendData.**
+
+vecvaluesall
+
+```c
+typedef struct vecvaluesall {
+    int veccount;      /* number of vectors in plot */
+    int vecindex;      /* current index for all vectors in
+                          the plot, being equal to the
+                          number of accepted data points */
+    pvecvalues *vecsa; /* access to each vector in the plot,
+                          indexed from 0 to veccount - 1 */
+} vecvaluesall, *pvecvaluesall;
+```
+
+When a new simulation (op, dc, ac, tran etc.) is started, a new 'plot' structure (see [13.3](../interactive-interpreter/plots.mdx)) with its vectors is set up. Several data structures, as described above, are set up as well, belonging to this 'plot': pvecinfo with vecinfo for each vector, vecinfoall, vecvaluesall, pvecvalues, and vecvalues for each vector. Their pointers are kept constant during the current simulation, they are created anew when another simulation is executed.
+
+## 15.3.2 Exported functions \{#exported-functions}
+
+The functions listed in this chapter are the (only) symbols exported by the shared library.
+
+### 15.3.2.1 int ngSpice\_Init(SendChar\*, SendStat\*, ControlledExit\*, SendData\*, SendInitData\*, BGThreadRunning\*, void\*) \{#subsec-int-ngspice-init-sendchar-send}
+
+After caller has loaded ngspice.dll, the simulator has to be initialized by calling ngSpice\_Init(...). Address pointers of several callback functions (see [15.3.3](#subsec-callback-functions)), which are to be defined in the caller, are sent to ngspice.dll. The int return value is not used.
+
+#### Pointers to callback functions (details see [15.3.3](#subsec-callback-functions)): \{#pointers-to-callback-functions-details-see}
+
+- **SendChar\*** callback function for reading printf, fprintf, fputs (NULL allowed)
+- **SendStat\*** callback function for reading status string and percent value (NULL allowed)
+- **ControlledExit\*** callback function for transferring a flag to caller, generated by ngspice upon a call to function controlled\_exit. May be used by caller to detach ngspice.dll, if dynamically loaded or to try any other recovery method, or to exit. (required)
+- **SendData\*** callback function for sending an array of structs containing data values of all vectors in the current plot (simulation output) (NULL allowed)
+- **SendInitData\*** callback function for sending an array of structs containing info on all vectors in the current plot (immediately before simulation starts) (NULL allowed)
+- **BGThreadRunning\*** callback function for sending a boolean signal (true if thread is running) (NULL allowed)
+- **void\*** Using the void pointer, you may send the object address of the calling function ('self' or 'this' pointer) to ngspice.dll. This pointer will be returned unmodified by any callback function (see the \*void pointers in Chapt. [15.3.3](#subsec-callback-functions)). Callback functions are to be defined in the global section of the caller. Because they now have got the object address of the calling function, they may direct their actions to the calling object.
+
+### 15.3.2.2 int ngSpice\_Init\_Sync(GetVSRCData\* , GetISRCData\* , GetSyncData\* , int\*, void\*) \{#subsec-ngspice-init-sync}
+
+Request additional callbacks to obtain values for externally controlled sources and for specialized synchronisation and control of the transient analysis time-stepping loop.
+
+#### Pointers to callback functions: \{#pointers-to-callback-functions}
+
+- **GetVSRCData\*** callback function for retrieving a voltage source value from caller (details at [15.3.3.11](#getvsrcdata), NULL allowed)
+- **GetISRCData\*** callback function for retrieving a current source value from caller (details at [15.3.3.12](#subsec-getisrcdata), NULL allowed)
+- **GetSyncData\*** callback function for synchronization (details at [15.6.3.1](./ngspice-parallel.mdx#subsec-typedef-int-getsyncdata-double), NULL allowed)
+
+#### More pointers \{#more-pointers}
+
+- **int\*** pointer to integer unique to this shared library (defaults to 0)
+- **void\*** pointer to user-defined data, will not be modified, but handed over back to caller during Callback, e.g. address of calling object. If NULL is sent here, userdata info from ngSpice\_Init() will be kept, otherwise userdata will be overridden by new value from here.
+
+### 15.3.2.3 int ngSpice\_Init\_Evt(SendEvtData\*, SendInitEvtData\*, void\*) \{#int-ngspice-init-evt-sendevtdata-sendinitevtdata-void}
+
+Request callbacks that report on event nodes.
+
+#### Pointers to callback functions (details see [15.3.3.8](#subsec-sendevtdata)): \{#pointers-to-callback-functions-details-see-2}
+
+- **SendEvtData\*** callback function to receive a report of the data for a specific event node at each time 'step'
+- **SendInitEvtData\*** callback function to receive entries from the event node list during initialisation
+- **void\*** pointer to user-defined data, will not be modified, but handed over back to caller during Callback, e.g. address of calling object.
+
+### 15.3.2.4 int ngSpice\_Raw\_Evt(const char\* , SendRawEvtData\* , void\* ) \{#subsec-int-ngspice-raw-evt}
+
+Request callbacks that report all events for a specific event node. The callback function may be called multiple times at each timestep, making the full event history available for specific nodes.
+
+#### Pointers to callback functions and other arguments (details see [15.3.3.10](#subsec-sendrawevtdata)): \{#pointers-to-callback-functions-and-other-arguments-details}
+
+- **Node** name of an event node
+- **SendRawEvtData\*** callback funtion to receive a report of a single event on a specific event node at each time 'step'
+- **void\*** pointer to user-defined data, will not be modified, but handed over back to caller during Callback, e.g. address of calling object.
+
+### 15.3.2.5 int ngSpice\_Reset(void) \{#int-ngspice-reset-void}
+
+Reset the complete shared library: remove all data like using the 'quit' command, then also undo all initializations. Any allocated memory is freed. To restart ngspice, a new initialization ([15.3.2.1](#subsec-int-ngspice-init-sendchar-send)) is required.
+
+### 15.3.2.6 int ngSpice\_Command(char\*) \{#int-ngspice-command-char}
+
+Send a valid command (see the control or interactive commands) from caller to ngspice.dll. Will be executed immediately (as if in interactive mode). Some commands are rejected (e.g. 'plot', because there is no graphics interface). Command 'quit' will remove internal data, and then send a notice to caller via ngexit(). The function returns a '1' upon error, otherwise '0'.
+
+Sending `ngSpice_Command(NULL)` will clear the internal control structures. Each command sent to ngspice is stored in the control structures. If you run scripts with 10.000 or more commands, sending NULL from time to time will release this memory.
+
+### 15.3.2.7 bool ngSpice\_running (void) \{#bool-ngspice-running-void}
+
+Checks if ngspice is running in its background thread (returning 'true').
+
+### 15.3.2.8 pvector\_info ngGet\_Vec\_Info(char\*) \{#subsec-pvector-info-ngget-vec-info-char}
+
+uses the name of a vector (may be in the form 'vectorname' or \<plotname>.vectorname) as parameter and returns a pointer to a vector\_info struct. The caller may then directly assess the vector data (but better should not modify them).
+
+### 15.3.2.9 int ngSpice\_Circ(char\*\*) \{#subsec-int-ngspice-circ-char}
+
+sends an array of null-terminated char\* to ngspice.dll. Each char\* contains a single line of a circuit (Each line is like it is found in an input file \*.sp.). The last entry to char\*\* has to be NULL. Upon receiving the array, ngspice.dll will immediately parse the input and set up the circuit structure (as if the circuit is loaded from a file by the 'source' command). The function returns a '1' upon error, otherwise '0'.
+
+### 15.3.2.10 char\* ngSpice\_CurPlot(void) \{#subsec-char-ngspice-curplot-void}
+
+returns to the caller a pointer to the name of the current plot. For a definition of the term 'plot' see Chapt. [13.3](../interactive-interpreter/plots.mdx).
+
+### 15.3.2.11 char\*\* ngSpice\_AllPlots(void) \{#subsec-char-ngspice-allplots-void}
+
+returns to the caller a pointer to an array of all plots (listed by their typename).
+
+### 15.3.2.12 char\*\* ngSpice\_AllVecs(char\*) \{#subsec-char-ngspice-allvecs-char}
+
+returns to the caller a pointer to an array of all vector names in the plot named by the string in the argument.
+
+### 15.3.2.13 bool ngSpice\_SetBkpt(double) \{#bool-ngspice-setbkpt-double}
+
+see Chapt. [15.6](./ngspice-parallel.mdx).
+
+### 15.3.2.14 char \*ngCM\_Input\_Path(char\*) \{#char-ngcm-input-path-char}
+
+Some XSPICE code models are supposed to read their input data (e.g. digital stimulus data) from a file, like the Digital Source ([8.4.21](../mixed-mode-and-behavioral-modeling-with-xspice/digital-models.mdx#subsec-digital-source)). There is a certain search sequence for the location of this input file, e.g. the current directory or the directory of the previous input (e.g. the netlist). However, when the netlist is entered into shared ngspice via the function int ngSpice\_Circ(char\*\*) ([15.3.2.9](#subsec-int-ngspice-circ-char)), there will be no information available about a previous input directory. Therefore ngCM\_Input\_Path allows to send such directory information to the XSPICE code models. Its return string is the newly set directory path, if sent with argument NULL, it will return the currently available search path.
+
+### 15.3.2.15 int ngSpice\_LockRealloc(void) \{#int-ngspice-lockrealloc-void}
+
+### 15.3.2.16 int ngSpice\_UnlockRealloc(void) \{#int-ngspice-unlockrealloc-void}
+
+Locking and unlocking the realloc of output vectors during simulation. May be set before and unset after reading output vectors in the primary thread, while the simulation in the background thread is moving on.
+
+### 15.3.2.17 int ngSpice\_nospinit(void) \{#int-ngspice-nospinit-void}
+
+Set variable no\_spinit: do not search for or read initialization file `spinit`. The function has to be called before calling ngSpice\_Init() ([15.3.2.1](#subsec-int-ngspice-init-sendchar-send)).
+
+### 15.3.2.18 int ngSpice\_nospiceinit(void) \{#int-ngspice-nospiceinit-void}
+
+Set variable no\_spiceinit: do not search for or read user initialization file `.spiceinit`. The function has to be called before calling ngSpice\_Init() ([15.3.2.1](#subsec-int-ngspice-init-sendchar-send)).
+
+### 15.3.2.19 pevt\_shared\_data ngGet\_Evt\_NodeInfo(char\*) \{#pevt-shared-data-ngget-evt-nodeinfo-char}
+
+Get the event history of a node. The result becomes invalid, and memory is released, by any later call to this function. Results must be copied to build a full picture of event history. The caller is responsible for ensuring that memory is freed: if node\_name is NULL, previous data is deleted.
+
+### 15.3.2.20 char\*\* ngSpice\_AllEvtNodes(void) \{#char-ngspice-allevtnodes-void}
+
+get a list of all event nodes
+
+## 15.3.3 Callback functions \{#subsec-callback-functions}
+
+Callback functions are a means to return data from ngspice to the caller. These functions are defined as global functions in the caller, so to be reachable by the C-coded ngspice. They are declared according to the typedefs given below. ngspice receives their addresses from the caller upon initialization with the ngSpice\_Init(...) function (see [15.3.2.1](#subsec-int-ngspice-init-sendchar-send)). If the caller will not make use of a callback, it may send NULL instead of the address (except for ControlledExit, which is always required).
+
+If XSPICE is enabled, additional callback functions are made accessible by ngSpice\_Init\_Evt(...) to obtain digital event node data.
+
+If ngspice is run in the background thread ([15.4.2](./general-remarks-on-using-the-api.mdx#subsec-running-the-simulation)), the callback functions (defined in the caller) also are called from within that thread. One has to be carefully judging how this behavior might influence the caller, where now you have the primary and the background thread running in parallel. So make the callback function thread safe. The integer identification number is only used if you run several shared libraries in parallel (see Chapt. [15.6](./ngspice-parallel.mdx)). Three additional callback function are described in Chapt. [15.6.3](./ngspice-parallel.mdx#subsec-callback-functions-1).
+
+### 15.3.3.1 typedef int (SendChar)(char\*, int, void\*) \{#subsec-typedef-int-sendchar-char}
+
+- **char\*** string to be sent to caller output
+- **int** identification number of calling ngspice shared lib (default is 0, see Chapt. [15.6](./ngspice-parallel.mdx))
+- **void\*** return pointer received from caller during initialization, e.g. pointer to object having sent the request
+
+Sending output from stdout, stderr to caller. ngspice printf, fprintf, fputs, fputc functions are redirected to this function. The char\* string is generated by assembling the print outputs of the above mentioned functions according to the following rules: The string commences with ‘`stdout` ', if directed to stdout by ngspice (with ‘`stderr` ' respectively); all tokens are assembled in sequence, taking the printf format specifiers into account, until ‘`\n`' is hit. If `set addescape` is given in .spiceinit, the escape character `\` is added to any character from `$[]\"` found in the string.
+
+Each callback function has a void pointer as the last parameter. This is useful in object oriented programming. You may have sent the this (or self) pointer of the caller's class object to ngspice.dll during calling ngSpice\_Init ([15.3.2.1](#subsec-int-ngspice-init-sendchar-send)). The pointer is returned unmodified by each callback, so the callback function may identify the class object that has initialized ngspice.dll.
+
+### 15.3.3.2 typedef int (SendStat)(char\*, int, void\*) \{#typedef-int-sendstat-char-int-void}
+
+- **char\*** simulation status and value (in percent) to be sent to caller
+- **int** identification number of calling ngspice shared lib (default is 0, see Chapt. [15.6](./ngspice-parallel.mdx))
+- **void\*** return pointer received from caller
+
+sending simulation status to caller, e.g. the string `tran` 34.5%.
+
+### 15.3.3.3 typedef int (ControlledExit)(int, NG\_BOOL, NG\_BOOL, int, void\*) \{#subsec-typedef-int-controlledexit-int}
+
+- **int** exit status
+- **NG\_BOOL** if true: immediate unloading dll, if false: just set flag, unload is done when function has returned
+- **NG\_BOOL** if true: exit upon 'quit', if false: exit due to ngspice.dll error
+- **int** identification number of calling ngspice shared lib (default is 0, see Chapt. [15.6](./ngspice-parallel.mdx))
+- **void\*** return pointer received from caller
+
+asking for a reaction after controlled exit.
+
+### 15.3.3.4 typedef int (SendData)(pvecvaluesall, int, int, void\*) \{#subsec-typedef-int-senddata-pvecvalue}
+
+- **vecvaluesall\*** pointer to array of structs containing actual values from all vectors
+- **int** number of structs (one per vector)
+- **int** identification number of calling ngspice shared lib (default is 0, see Chapt. [15.6](./ngspice-parallel.mdx))
+- **void\*** return pointer received from caller
+
+send back actual vector data.
+
+### 15.3.3.5 typedef int (SendInitData)(pvecinfoall, int, void\*) \{#subsec-typedef-int-sendinitdata-pveci}
+
+- **vecinfoall\*** pointer to array of structs containing data from all vectors right after initialization
+- **int** identification number of calling ngspice shared lib (default is 0, see Chapt. [15.6](./ngspice-parallel.mdx))
+- **void\*** return pointer received from caller
+
+send back initialization vector data.
+
+### 15.3.3.6 typedef int (BGThreadRunning)(NG\_BOOL, int, void\*) \{#subsec-typedef-int-bgthreadrunning-bo}
+
+- **NG\_BOOL** false if background thread is running, otherwise true
+- **int** identification number of calling ngspice shared lib (default is 0, see Chapt. [15.6](./ngspice-parallel.mdx))
+- **void\*** return pointer received from caller
+
+indicate if background thread is running
+
+### 15.3.3.7 typedef int ngSpice\_Decode\_Evt)(void\*, int, double \*, const \*\*) \{#subsec-ngspice-decode-evt}
+
+- **void\*** pointer to event data, typically received from an event callback (see [15.3.3.10](#subsec-sendrawevtdata))
+- **int** identifies data type, 0 for digital node values
+- **double\*** pointer to receive the “plot value” for the data, usually zero or one for a digital node
+- **char\*\*** pointer to a char\* variable the will receive a pointer to a read-only string description of the input value
+
+Decodes an event value for display.
+
+#### Callback functions addresses received from caller with ngSpice\_Init\_Evt() function: \{#callback-functions-addresses-received-from-caller-with}
+
+### 15.3.3.8 typedef int (SendEvtData)(int, double, double, char \*, void \*, int, int, int, void\*) \{#subsec-sendevtdata}
+
+- **int** node index
+- **double** actual simulation time
+- **double** a real value for specified structure component for plotting purposes
+- **char\*** a string value for specified structure component for printing
+- **void\*** a binary data structure
+- **int** size of the binary data structure
+- **int** the mode (op, dc, tran) we are in
+- **int** identification number of calling ngspice shared lib
+- **void\*** return pointer received from caller
+
+Upon a time step finished, called per node.
+
+### 15.3.3.9 typedef int (SendInitEvtData)(int, int, char\*, char\*, int, void\*) \{#typedef-int-sendinitevtdata-int-int-char-char-int-void}
+
+- **int** node index
+- **int** maximum node index, number of nodes
+- **char\*** node name
+- **char\*** udn-name, node type
+- **int** identification number of calling ngspice shared lib
+- **void\*** return pointer received from caller
+
+Upon initialization, called once per event node to build up a dictionary of nodes.
+
+### 15.3.3.10 typedef int (SendRawEvtData)(double, void\*, void\*, int) \{#subsec-sendrawevtdata}
+
+- **double** event time
+- **void\*** pointer to the new node value, usually a struct Digital\_t. See ngSpice\_Decode\_Evt() ([15.3.3.7](#subsec-ngspice-decode-evt)).
+- **void\*** return pointer received from caller
+- **int** zero if another call for the same node will follow, 1 on the final call for this node and timestep
+
+Called for each event at each time step as requested by ngSpice\_Raw\_Evt() ([15.3.2.4](#subsec-int-ngspice-raw-evt)).
+
+### 15.3.3.11 typedef int (GetVSRCData)(double\*, double, char\*, int, void\*) \{#getvsrcdata}
+
+- **double\*** return voltage value
+- **double** actual time
+- **char\*** node name
+- **int** identification number of calling ngspice shared lib
+- **void\*** return pointer received from caller
+
+Ask for a VSRC EXTERNAL voltage value. The independent voltage source (see Chapt. [4.1](../voltage-and-current-sources/independent-sources-for-voltage-or-current.mdx)) with EXTERNAL option ([4.1.9](../voltage-and-current-sources/independent-sources-for-voltage-or-current.mdx#subsec-external-voltage-or)) sets a voltage value to the node defined in the netlist and named here at the time returned by the simulator.
+
+### 15.3.3.12 typedef int (GetISRCData)(double\*, double, char\*, int, void\*) \{#subsec-getisrcdata}
+
+- **double\*** return current value
+- **double** actual time
+- **char\*** node name
+- **int** identification number of calling ngspice shared lib
+- **void\*** return pointer received from caller
+
+Ask for ISRC EXTERNAL value. The independent current source (see [4.1](../voltage-and-current-sources/independent-sources-for-voltage-or-current.mdx)) with EXTERNAL option ([4.1.9](../voltage-and-current-sources/independent-sources-for-voltage-or-current.mdx#subsec-external-voltage-or)) allows setting a current value to the node defined by the netlist and named here at the time returned by the simulator.

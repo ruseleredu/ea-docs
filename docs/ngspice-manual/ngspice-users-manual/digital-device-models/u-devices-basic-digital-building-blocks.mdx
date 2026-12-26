@@ -1,0 +1,100 @@
+---
+title: "10.1 U devices (basic digital building blocks)"
+sidebar_label: "10.1 U devices (basic digital building blocks)"
+sidebar_position: 2
+custom_edit_url: null
+---
+
+If PS compatibility mode is set, ngspice supports .subckt statements which contain entirely U\* instances of digital gates, flip-flops, latches, LOGICEXP and PINDLY behavioral primitives (see chapter [10.1.2](#subsec-list-of-devices) for the list), and timing models. Typical rise/fall delays are estimated from the timing models and PINDLY statements. CONSTRAINT primitives and io models are ignored. Other U\* instances (such as RAM, ROM, STIM and PLAs) in a .subckt are not supported, and such .subckt will not be converted to XSPICE digital primitives.
+
+These U devices are not meant to immediately describe digital circuits like the 74xx or 40xx series. However they are used in subcircuits to generate models for such circuits (see chapter [10.2](./support-for-standard-digital-devices.mdx)). Their syntax is mostly compatible to the Micro-Cap and PSPICE simulators.
+
+## 10.1.1 General format \{#general-format}
+
+General form:
+
+```spice
+U<name> <basic type> [(<parameter value>*)]
++<digital power node> <digital ground node> <node>*
++<timing model name> <I/O model name>
++[MNTYMXDLY=<delay select value>]
++[IO_LEVEL=<interface subcircuit select value>]
+```
+
+Example:
+
+```spice
+U2 AND(2) $G_DPWR $G_DGND  4 5 6
++ M2 IOM2 IO_LEVEL=0 MNTYMXDLY=2
+
+.MODEL M2 UGATE ()
+.MODEL IOM2 UIO (INLD=0 OUTLD=0 DRVH=50 DRVL=50
++ ATOD1="ATOD1" DTOA1="DTOD1" ATOD2="ATOD2" DTOA2="DTOD2"
++ ATOD3="ATOD3" DTOA3="DTOD3" ATOD4="ATOD4" DTOA4="DTOD4"
++ TSWLH1=0 TSWLH2=0 TSWLH3=0 TSWLH4=0
++ TSWHL1=0 TSWHL2=0 TSWHL3=0 TSWHL4=0 DIGPOWER="DIGPOWER")
+```
+
+## 10.1.2 List of devices available in ngspice (basic types) \{#subsec-list-of-devices}
+
+```text
+Standard gates:
+BUF        buffer
+INV        inverter
+AND        AND gate
+NAND       NAND gate
+OR         OR gate
+NOR        NOR gate
+XOR        exclusive OR gate
+NXOR       exclusive NOR gate
+BUFA       buffer array
+INVA       inverter array
+ANDA       AND gate array
+NANDA      NAND gate array
+ORA        OR gate array
+NORA       NOR gate array
+XORA       exclusive OR gate array
+NXORA      exclusive NOR gate array
+AO         AND-OR compound gate
+OA         OR-AND compound gate
+AOI        AND-NOR compound gate
+OAI        OR-NAND compound gate
+
+Tristate gates:
+BUF3       buffer
+INV3       inverter
+AND3       AND gate
+NAND3      NAND gate
+OR3        OR gate
+NOR3       NOR gate
+XOR3       exclusive OR gate
+NXOR3      exclusive NOR gate
+BUF3A      buffer array
+INV3A      inverter array
+AND3A      AND gate array
+NAND3A     NAND gate array
+OR3A       OR gate array
+NOR3A      NOR gate array
+XOR3A      exclusive OR gate array
+NXOR3A     exclusive NOR gate array
+
+Flip-flops and latches:
+DFF        D-type flip-flop, positive-edge triggered
+JKFF       J-K flip-flop, negative-edge triggered
+DLTCH      D-type latch
+SRFF       S-R flip-flop
+
+Delay lines:
+DLYLINE    Delay line
+
+Behavioral primitives:
+LOGICEXP   Combinational logic expressions
+PINDLY     Output buffers and tristate buffers with estimated delays
+```
+
+## 10.1.3 URC transmission line versus U devices \{#subsec-urc-transmission-line}
+
+For the first time ngspice may have a naming conflict, in that the reference designator U is used for two different devices, the Uniformly distributet RC line and the U devices, our digital basic types or primitives.
+
+- **U-devices** require the compatibility mode flag ([12.11.1](../starting-ngspice/compatibility.mdx#subsec-compatibility-mode)) set to `PS`. In addition U devices are recognized only when they occur inside of a subcircuit. Finally the basic type (second token in the U instance line) has to fit to the list of basic types given in the table above.
+- **URC** in any other case ngspice will assume an URC (uniformly distributed) transmission line.

@@ -1,0 +1,55 @@
+---
+title: "26.12 MODELS"
+sidebar_label: "26.12 MODELS"
+sidebar_position: 13
+custom_edit_url: null
+---
+
+Specify which physical models should be simulated
+
+SYNOPSIS
+
+```spice
+models [model flags]
+```
+
+## 26.12.1 DESCRIPTION \{#description}
+
+The models card indicates which physical effects should be modeled during a simulation. Initially, none of the effects are included. A flag can be set false by preceding by a caret.
+
+## 26.12.2 Parameters \{#parameters}
+
+| Name | Type | Description |
+| :---: | :---: | :---: |
+| BGN | Flag | Bandgap narrowing |
+| SRH | Flag | Shockley-Reed-Hall recombination |
+| ConcTau | Flag | Concentration-dependent SRH lifetimes |
+| Auger | Flag | Auger recombination |
+| Avalanche | Flag | Local avalanche generation |
+| TempMob | Flag | Temperature-dependent mobility |
+| ConcMob | Flag | Concentration-dependent mobility |
+| FieldMob | Flag | Lateral-field-dependent mobility |
+| TransMob | Flag | Transverse-field-dependent surface mobility |
+| SurfMob | Flag | Activate surface mobility model |
+
+## 26.12.3 Examples \{#examples}
+
+Turn on bandgap narrowing, and all of the generation-recombination effects:
+
+```spice
+models bgn srh conctau auger aval
+```
+
+Amend the first card by turning on lateral- and transverse-field-dependent mobility in surface charge layers, and lateral-field-dependent mobility in the bulk. Also, this line turns avalanche generation modeling off.
+
+```spice
+models surfmob transmob fieldmob ^aval
+```
+
+## 26.12.4 See also \{#see-also}
+
+material, mobility
+
+## 26.12.5 Bugs \{#bugs}
+
+The local avalanche generation model for 2D devices does not compute the necessary contributions to the device-level Jacobian matrix. If this model is used, it may cause convergence difficulties and it will cause AC analyses to produce incorrect results.

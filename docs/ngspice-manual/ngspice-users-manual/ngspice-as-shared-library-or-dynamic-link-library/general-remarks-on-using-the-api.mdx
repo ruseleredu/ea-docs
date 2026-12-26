@@ -1,0 +1,133 @@
+---
+title: "15.4 General remarks on using the API"
+sidebar_label: "15.4 General remarks on using the API"
+sidebar_position: 5
+custom_edit_url: null
+---
+
+## 15.4.1 Loading a netlist \{#subsec-loading-a-netlist}
+
+Basically the input to shared ngspice is the same as if you would start a ngspice batch job, e.g. you enter a netlist and the simulation command (any .dot analysis command like `.tran`, `.op`, or `.dc` etc. as found in Chapt. [11.3](../analyses-and-output-control-batch-mode/analyses.mdx)), as well as suitable options.
+
+Typically you should **not** include a `.control` section in your input file. Any script described in a `.control` section for standard ngspice should better be emulated by the caller and be sent directly to ngspice.dll. Start the simulation according to Chapt. [15.4.2](#subsec-running-the-simulation) in an extra thread.
+
+As an alternative, only the netlist has to be entered (without analysis command), then you may use any interactive command as listed in Chapt. [13.5](../interactive-interpreter/commands.mdx) (except for the plot command).
+
+However, for users without direct access to source code commands (e.g. KiCad users), it might be advantageous to add a .control section to their netlist simulation dot commands. please be careful and check for chapter [15.4.1.4](#subsec-using-a-control).
+
+The ‘typical usage’ examples given below are part of a caller written in C.
+
+### 15.4.1.1 Loading from file \{#loading-from-file}
+
+As with interactive ngspice, you may use the ngspice internal command source ([13.5.88](../interactive-interpreter/commands.mdx#subsec-source-read-a)) to load a complete netlist from a file.
+
+Typical usage:
+
+```c
+ngSpice_Command("source ../examples/adder_mos.cir");
+```
+
+### 15.4.1.2 Loading line by line \{#loading-line-by-line}
+
+As with interactive ngspice, you may use the ngspice internal command circbyline ([13.5.14](../interactive-interpreter/commands.mdx#subsec-circbyline-enter-a)) to send a netlist line by line to the ngspice circuit parser.
+
+Typical usage:
+
+```c
+ngSpice_Command("circbyline fail test");
+ngSpice_Command("circbyline V1 1 0 1");
+ngSpice_Command("circbyline R1 1 0 1");
+ngSpice_Command("circbyline .dc V1 0 1 0.1");
+ngSpice_Command("circbyline .end");
+```
+
+The first line is a title line, which will be ignored during circuit parsing. As soon as the line `.end` has been sent to ngspice, circuit parsing commences.
+
+### 15.4.1.3 Loading as a string array \{#loading-as-a-string-array}
+
+Typical usage:
+
+```c
+circarray = (char**)malloc(sizeof(char*) * 7);
+circarray[0] = strdup("test array");
+circarray[1] = strdup("V1 1 0 1");
+circarray[2] = strdup("R1 1 2 1");
+circarray[3] = strdup("C1 2 0 1 ic=0");
+circarray[4] = strdup(".tran 10u 3 uic");
+circarray[5] = strdup(".end");
+circarray[6] = NULL;
+ngSpice_Circ(circarray);
+```
+
+An array of char pointers is malloc'd, each netlist line is then copied to the array. strdup will care for the memory allocation. The first entry to the array is a title line, the last entry has to contain NULL. ngSpice\_Circ(circarray); sends the array to ngspice, where circuit parsing is started immediately. Don't forget to free the array after sending it, to avoid a memory leak.
+
+For the latter two options to load a netlist, there is some caveat though. When sending the netlist from caller to shared ngspice, ngspice will not get any automatic notion of a potential input directory, as is possible and used with standard ngspice. You will either have to set the environmental variable NGSPICE\_INPUT\_DIR to the input file path, especially when in the netlist other `.include ./nextinput.inc` commands with relative paths are used or you are using XSPICE code models that require loading an input file. Or you may set the variable `sourcepath` ([13.7](../interactive-interpreter/internally-predefined-variables.mdx)) in `.spiceinit`. The command<br /> `set sourcepath = ( D:/mypath/input $sourcepath )`<br />will add `D:/mypath/input` to the front of the path list, only this leading path entry is sent to the code models.
+
+### 15.4.1.4 Using a .control section \{#subsec-using-a-control}
+
+If the simulation is started with the background thread (command `bg_run`), the .control section commands are executed immediately after `bg_run` has been given, i.e. typically before the simulation has finished. This often is not very useful because you want to evaluate the simulation results. If the predefined variable controlswait is set in .spiceinit or spice.rc, the command execution is delayed until the background thread has returned (aka the simulation has finished). If `set controlswait` is given inside of the .control section, only the commands following this statement are delayed.
+
+## 15.4.2 Running the simulation \{#subsec-running-the-simulation}
+
+The following commands are used to start the simulator in its own thread, halt the simulation and resume it again. The extra (background) thread enables the caller to continue with other tasks in the main thread, e.g. watching its own event loop. Of course you have to take care that the caller will not exit before ngspice is finished, otherwise you immediately will lose all data. After having halted the simulator by suspending the background thread, you may assess data, change ngspice parameters, or read output data using the caller's main thread, before you resume simulation using a background thread again. While the background thread is running, ngspice will reject any other command sent by ngSpice\_Command.
+
+Typical usage:
+
+```c
+ngSpice_Command("bg_run");
+...
+ngSpice_Command("bg_halt");
+...
+ngSpice_Command("bg_resume");
+```
+
+Basically you may send the commands 'run' or 'resume' (no prefix bg\_), starting ngspice within the main thread. The caller then has to wait until ngspice returns from simulation. A command 'halt' is not available then.
+
+After simulation is finished (test with callback [15.3.3.6](./shared-ngspice-api.mdx#subsec-typedef-int-bgthreadrunning-bo)), you may send other commands from Chapt. [13.5](../interactive-interpreter/commands.mdx), emulating any `.control` script. These commands are executed in the main thread, which should be okay because execution time is typically short.
+
+## 15.4.3 Accessing data \{#subsec-accessing-data}
+
+### 15.4.3.1 Synchronous access \{#synchronous-access}
+
+The callback functions **SendInitData** ([15.3.3.5](./shared-ngspice-api.mdx#subsec-typedef-int-sendinitdata-pveci)) and **SendData** ([15.3.3.4](./shared-ngspice-api.mdx#subsec-typedef-int-senddata-pvecvalue)) allow access to simulator output data synchronized with the simulation progress.
+
+Each time a new plot is generated during simulation, e.g. when a sequence of op, ac and tran is used or commands like `linearize` or `fft` are invoked, the callback **SendInitData** is called by ngspice. Immediately after setting up the vector structure of the new plot, the function is called once. Its parameter is a pointer to the structure vecinfoall ([15.3.1](./shared-ngspice-api.mdx#subsec-structs-and-types)), which contains an array of structures vecinfo, one for each vector in the actual plot. You may simply use vecname to get the name of any vector. This time the vectors are still empty, but pointers to the vector structure are available.
+
+Each time a new data point (e.g. time value and simulation output value(s)) is added to the vector structure of the current plot, the function **SendData** is called by ngspice. This allows you to immediately access the simulation output synchronized with the simulation time, e.g. to interface it to a runtime plot or to use it for some controlled simulation by stopping the simulation based on a condition, altering parameters and resume the simulation. **SendData** returns a structure vecvaluesall as parameter, which contains an array of structures vecvalues, one for each vector.
+
+Some code to demonstrate the callback function usage is referenced below ([15.5](./example-applications.mdx)).
+
+### 15.4.3.2 Asynchronous access \{#asynchronous-access}
+
+During simulation, while the background thread is running, or after it is finished, you may use the functions **ngSpice\_CurPlot** ([15.3.2.10](./shared-ngspice-api.mdx#subsec-char-ngspice-curplot-void)), **ngSpice\_AllPlots** ([15.3.2.11](./shared-ngspice-api.mdx#subsec-char-ngspice-allplots-void)), **ngSpice\_AllVecs** ([15.3.2.12](./shared-ngspice-api.mdx#subsec-char-ngspice-allvecs-char)) to retrieve information about vectors available, and function **ngGet\_Vec\_Info** ([15.3.2.8](./shared-ngspice-api.mdx#subsec-pvector-info-ngget-vec-info-char)) to obtain data from a vector and its corresponding scale vector. The timing of the caller and the simulation progress are independent from each other and not synchronized.
+
+Again some code to demonstrate the callback function usage is referenced below ([15.5](./example-applications.mdx)).
+
+### 15.4.3.3 XSPICE event node data \{#xspice-event-node-data}
+
+After starting the simulation, in a first step the callback function **SendInitEvtData** is called once for each event node. All nodes are numbered in ascending order. The first function argument is the actual node number, the second sets the total amount of nodes, then node name and node type follow. You may set up an array to store name and type, indexed by the node number.
+
+During simulation, after each time step ngspice checks if a node has changed. If so, **SendEvtData** is called for each node that changed, returning the simulation time, the node number, and the node value as a char\* string, consisting of one out of 0s, 1s, Us, 0r, 1r, Ur, 0z, 1z, Uz, 0u, 1u, Uu (see [8.6.1](../mixed-mode-and-behavioral-modeling-with-xspice/predefined-node-types-for-event-driven-simulation.mdx#subsec-digital-node-type)). The double real value and the void\* binary data structure arguments are for future enhancements of the data interface. The int mode returns 0 for op, 1 for dc, 2 for ac , and 3 for tran simulation. The final int is useful to identify the ngspice lib by number if you run several in parallel (see [15.6](./ngspice-parallel.mdx)). The final \*void just returns the pointer received from caller. e.g. to identify the calling object. To receive all event data for a node, rather than the final value at the end of a time step, use **ngSpice\_Raw\_Evt()** ([15.3.2.4](./shared-ngspice-api.mdx#subsec-int-ngspice-raw-evt)).
+
+## 15.4.4 Altering model or device parameters \{#altering-model-or-device-parameters}
+
+After halting ngspice by stopping the background thread ([15.4.2](#subsec-running-the-simulation)), nearly all ngspice commands are available. Especially **alter** ([13.5.3](../interactive-interpreter/commands.mdx#subsec-alter-change-a)) and **altermod** ([13.5.4](../interactive-interpreter/commands.mdx#subsec-altermod-change-a)) may be used to change device or model parameters. After the modification, the simulation may be resumed immediately. Changes to a circuit netlist, however, are not possible. You would need to load a complete new netlist ([15.4.1](#subsec-loading-a-netlist)) and restart the simulation from the beginning.
+
+## 15.4.5 Output \{#output}
+
+After the simulation is finished, use the ngspice commands **write** ([13.5.109](../interactive-interpreter/commands.mdx#subsec-write-write-data)) or **wrdata** ([13.5.108](../interactive-interpreter/commands.mdx#subsec-wrdata-write-data)) to output data to a file as usual, use the **print** command ([13.5.59](../interactive-interpreter/commands.mdx#subsec-print-print-values)) to retrieve data via callback **SendChar** ([15.3.3.1](./shared-ngspice-api.mdx#subsec-typedef-int-sendchar-char)), or refer to accessing the data as described in Chapt. [15.4.3](#subsec-accessing-data).
+
+Typical usage:
+
+```c
+ngSpice_Command("write testout.raw V(2)");
+ngSpice_Command("print V(2)");
+```
+
+## 15.4.6 Error handling \{#error-handling}
+
+There are several occasions where standard ngspice suffers from an error, cannot recover internally and then exits. If this is happening to the shared module this would mean that the parent application, the caller, is also forced to exit. Therefore (if not suffering from a segfault) ngspice.dll will call the function `controlled_exit` as usual, this now calls the callback function 'ControlledExit' ([15.3.3.3](./shared-ngspice-api.mdx#subsec-typedef-int-controlledexit-int)), which hands over the request for exiting to the caller. The caller now has the task to handle the exit code for ngspice.
+
+If ngspice has been linked at runtime by dlopen/LoadLibrary (see [15.2.2](./linking-shared-ngspice-to-a-calling-application.mdx#subsec-linking-at-runtime)), the callback may close all threads, and then detach ngspice.dll by invoking dlclose/FreeLibrary. The caller may then restart ngspice by another loading and initialization ([15.3.2.1](./shared-ngspice-api.mdx#subsec-int-ngspice-init-sendchar-send)).
+
+If ngspice is included during linking the caller (see [15.2.1](./linking-shared-ngspice-to-a-calling-application.mdx#subsec-linking-during-creating)), there is not yet a good and general solution to error handling, if the error is non-recoverable from inside ngspice.

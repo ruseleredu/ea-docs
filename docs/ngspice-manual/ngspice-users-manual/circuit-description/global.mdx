@@ -1,0 +1,20 @@
+---
+title: "2.7 .GLOBAL"
+sidebar_label: "2.7 .GLOBAL"
+sidebar_position: 8
+custom_edit_url: null
+---
+
+General form:
+
+```spice
+.GLOBAL nodename1 [ nodename2 ... ]
+```
+
+Examples:
+
+```spice
+.GLOBAL gnd vcc
+```
+
+Nodes defined in the .GLOBAL statement are available to all circuit and subcircuit blocks independently from any circuit hierarchy. After parsing the circuit, these nodes are accessible from top level.

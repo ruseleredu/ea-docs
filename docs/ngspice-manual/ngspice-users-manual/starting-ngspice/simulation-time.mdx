@@ -1,0 +1,22 @@
+---
+title: "12.9 Simulation time"
+sidebar_label: "12.9 Simulation time"
+sidebar_position: 10
+custom_edit_url: null
+---
+
+Simulating large circuits may take an considerable amount of CPU time. If this is of importance, you should compile ngspice with the flags for optimum speed, set during configuring ngspice compilation. Under Linux, MINGW, CYGWIN, and macOS there are bash scripts for compiling in the main directory of the ngspice distribution, see chapter [28](../../miscellaneous/compilation-notes/index.mdx). The -O2 optimization flag for compiling and linking is used.
+
+Under MS Visual Studio, you will have to select the **releaseOMP** or release versions, which includes optimization for speed.
+
+Several simulation periods contribute to CPU time usage. There is the setup period, especially time consuming when externally contributed PDKs have to be resolved, or large circuits are loaded. Due to its data structure the KLU matrix solver ([11.1.1](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx#subsec-general-options)) may be advantageous here. A lengthy (transient) simulation comprises of two activities: solving the matrix and solving the non-linear device equations. Again, KLU is often faster than Sparse while solving the matrix. Device evaluation, especially for MOS transistors, is sped up by parallel processing with OpenMP ([12.10](./ngspice-on-multi-core-processors-using-openmp.mdx)). Finally data evaluation may take some additional time.
+
+Setting `no_auto_braces` in spinit or .spiceinit will speed up the loading of large PDKs by avoiding to check for unquoted parameters, so assumes that all parameters are quoted correctly by \{ \} or ' '.
+
+In its standard configuration ngspice limits the maximum time step for transient simulation to `tstep` of the tran command ([11.3.10](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-tran-transient-analysis)). Sometimes a significant speedup of the simulation is achievable by setting the variable `nostepsizelimit`. Now the simulator selects a time step as large as the truncation error correction allows, limited only by giving a `tmax` in the tran command. Sometimes convergence issue arise, or wave forms are distorted, when selecting this option.
+
+The new voltage-based truncation error correction ([12.12](./transient-simulation-time-steps-with-voltage-based.mdx)) has the potential to further optimize the simulation speed.
+
+XSPICE (see Chapt. [8](../mixed-mode-and-behavioral-modeling-with-xspice/index.mdx) and [II](../../xspice-software-users-manual/index.mdx)) is enabled as part of your compilation configuration. Then the value of **trtol** (see [11.1.4](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx#des-trtol)) is set internally to 1 (instead of default 7) for higher precision if XSPICE code model 'A' devices included in the circuit. This may double or even triple the CPU time needed for any transient simulation, because the amount of time steps and thus iteration steps is more than doubled.
+
+You may enforce higher speed during XSPICE usage by setting the variable xtrtol in your .spiceinit initialization file or in the `.control` section in front of the tran command (via `set xtrtol=2` using the set command [13.5.73](../interactive-interpreter/commands.mdx#subsec-set-set-the)) and override the above trtol reduction. Beware however of precision or convergence issues if you use XSPICE 'A' devices, especially if xtrtol is set to values larger than 2.

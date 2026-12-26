@@ -1,0 +1,283 @@
+---
+title: "7.3 BJT"
+sidebar_label: "7.3 BJT"
+sidebar_position: 4
+custom_edit_url: null
+---
+
+import Anchor from '../../_anchor.js';
+
+## 7.3.1 Bipolar Junction Transistors (BJTs) \{#bipolar-junction-transistors-bjts}
+
+General form:
+
+```spice
+QXXXXXXX nc nb ne <ns> <tj> mname <area=val> <areac=val>
++ <areab=val> <m=val> <off> <ic=vbe,vce> <temp=val>
++ <dtemp=val>
+```
+
+Examples:
+
+```spice
+Q23 10 24 13 QMOD IC=0.6, 5.0
+Q50A 11 26 4 20 MOD1
+```
+
+**`nc`**, **`nb`**, and **`ne`** are the collector, base, and emitter nodes, respectively. **`ns`** is the (optional) substrate node. When unspecified, ground is used. **`tj`** is the (optional) junction temperature node, available in the VBIC model (see [7.3.4](#subsec-vbic-model)). **`mname`** is the model name, **`area`**, **`areab`**, **`areac`** are the area factors (emitter, base and collector respectively), and **`off`** indicates an (optional) initial condition on the device for the dc analysis. If the area factor is omitted, a value of 1.0 is assumed.
+
+The (optional) initial condition specification using **`ic=vbe,vce`** is intended for use with the **`uic`** option on a `.tran` control line, when a transient analysis is desired to start from other than the quiescent operating point. See the `.ic` control line description for a better way to set transient initial conditions. The (optional) **`temp`** value is the temperature where this device is to operate, and overrides the temperature specification on the `.option` control line. Using the **`dtemp`** option one can specify the instance's temperature relative to the circuit temperature.
+
+## 7.3.2 BJT Models (NPN/PNP) \{#bjt-models-npn-pnp}
+
+Ngspice provides three different BJT device models, which are selected by the `.model` card.
+
+```spice
+.model QMOD1 PNP
+.model QMOD3 NPN level=4
+```
+
+These are the minimal versions, using default parameters supplied by ngspice. Further optional parameters listed in the table below may replace the ngspice default parameters. The **`LEVEL`** keyword specifies the model to be used:
+
+- **`LEVEL`**=1: This is the original SPICE BJT model, and it is the default model if the **`LEVEL`** keyword is not specified on the `.model` line. By activating certain parameter a modified version of the original SPICE BJT that models both vertical and lateral devices, includes temperature corrections of collector, emitter and base resistors and allow modeling of quasi-saturation effects.
+- **`LEVEL`**=4: Advanced VBIC model (see [7.3.4](#subsec-vbic-model) and [http://www.designers-guide.org/VBIC/](http://www.designers-guide.org/VBIC/) for details)
+- **`LEVEL`**=8: HICUM/L2 model (see [the official website](https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html) for details)
+
+## 7.3.3 Gummel-Poon Models \{#gummel-poon-models}
+
+The bipolar junction transistor model in ngspice is an adaptation of the integral charge control model of Gummel and Poon. This modified Gummel-Poon model extends the original model to include several effects at high bias levels. The model automatically simplifies to the simpler Ebers-Moll model when certain parameters are not specified. The parameter names used in the modified Gummel-Poon model have been chosen to be more easily understood by the user, and to reflect better both physical and circuit design thinking.
+
+The dc model is defined by the parameters **`IS`**, **`BF`**, **`NF`**, **`ISE`**, **`IKF`**, and **`NE,`** which determine the forward current gain characteristics, **`IS`**, **`BR`**, **`NR`**, **`ISC`**, **`IKR`**, and **`NC`**, which determine the reverse current gain characteristics, and **`VAF`** and **`VAR`**, which determine the output conductance for forward and reverse regions.
+
+A more accurate model for transport current components is possible by specification of model parameter **`IBE`** and **`IBC`** instead of **`IS`**.
+
+Parameter <strong>`NKF(NK)`</strong>was introduced for more accurate high current beta rolloff modelling.
+
+The BJT model has among the standard temperature parameters an extension compatible with most foundry provided process design kits (see parameter table below **`TLEV`**).
+
+The BJT model includes the substrate saturation current **`ISS`**. Three ohmic resistances **`RB`**, **`RC`**, and **`RE`** are included, where **`RB`** can be high current dependent. Base charge storage is modeled by forward and reverse transit times, **`TF`** and **`TR`**, where the forward transit time **`TF`** can be bias dependent if desired. Nonlinear depletion layer capacitances are defined with **`CJE`**, **`VJE`**, and **`NJE`** for the B-E junction, **`CJC`**, **`VJC`**, and **`NJC`** for the B-C junction and **`CJS`**, **`VJS`**, and **`MJS`** for the C-S (collector-substrate) junction.
+
+The BJT model support a substrate capacitance that is connected to the device's base or collector, to model lateral or vertical devices dependent on the parameter **`SUBS`**. The temperature dependence of the saturation currents, **`IS`** and **`ISS`**, is determined by the energy-gap, **`EG`**, and the saturation current temperature exponent, **`XTI`**.
+
+In the new model, additional base current temperature dependence is modeled by the beta temperature exponent **`XTB`**. The values specified are assumed to have been measured at the temperature **`TNOM`**, which can be specified on the `.options` control line or overridden by a specification on the `.model` line.
+
+The BJT parameters used in the modified Gummel-Poon model are listed below. The parameter names used in earlier versions of SPICE2 are still accepted.
+
+### Gummel-Poon BJT Parameters (incl. model extensions) \{#gummel-poon-bjt-parameters-incl-model-extensions}
+
+| Name | Parameters | Units | Default | Example | Scale factor |
+| :---: | --- | :---: | :---: | :---: | :---: |
+| SUBS | Substrate connection: 1 for vertical geometry, -1 for lateral geometry |  | 1 |  |  |
+| IS | Transport saturation current | $A$ | 1.0e-16 | 1.0e-15 | area |
+| IBE | Base-Emitter saturation current | $A$ | 0.0 | 1.0e-16 | area |
+| IBC | Base-Collector saturation current | $A$ | 0.0 | 1.0e-16 | areab,areac |
+| ISS | Reverse saturation current, substrate-to-collector for vertical device or substrate-to-base for lateral | $A$ | 0.0 | 1.0e-15 | area |
+| BF | Ideal maximum forward beta. | - | 100 | 100 |  |
+| NF | Forward current emission coefficient | - | 1.0 | 1 |  |
+| VAF (VA) | Forward Early voltage | $V$ | $\infty$ | 200 |  |
+| IKF | Corner for forward beta current roll-off | $A$ | $\infty$ | 0.01 | area |
+| NKF(NK) | High current Beta rolloff exponent | - | 0.5 | 0.9 |  |
+| ISE | B-E leakage saturation current. | $A$ | 0.0 | 1e-13 | area |
+| NE | B-E leakage emission coefficient | - | 1.5 | 2 |  |
+| BR | Ideal maximum reverse beta | - | 1 | 0.1 |  |
+| NR | Reverse current emission coefficient | - | 1 | 1 |  |
+| VAR (VB) | Reverse Early voltage | $V$ | $\infty$ | 200 |  |
+| IKR | Corner for reverse beta high current roll-off | $A$ | $\infty$ | 0.01 | area |
+| ISC | B-C leakage saturation current (scale is ‘areab’ for vertical devices and ‘areac’ for lateral) | $A$ | 0.0 | 1e-13 | areab,areac |
+| NC | B-C leakage emission coefficient | - | 2 | 1.5 |  |
+| RB | Zero bias base resistance | $\Omega$ | 0 | 100 | 1/area |
+| IRB | Current where base resistance falls halfway to its min value | $A$ | $\infty$ | 0.1 | area |
+| RBM | Minimum base resistance at high currents | $\Omega$ | RB | 10 | 1/area |
+| RE | Emitter resistance | $\Omega$ | 0 | 1 | 1/area |
+| RC | Collector resistance | $\Omega$ | 0 | 10 | 1/area |
+| CJE | B-E zero-bias depletion capacitance | $F$ | 0 | 2pF | area |
+| VJE (PE) | B-E built-in potential | $V$ | 0.75 | 0.6 |  |
+| MJE (ME) | B-E junction exponential factor | - | 0.33 | 0.33 |  |
+| TF | Ideal forward transit time | sec | 0 | 0.1ns |  |
+| XTF | Coefficient for bias dependence of TF | - | 0 |  |  |
+| VTF | Voltage describing VBC dependence of TF | $V$ | $\infty$ |  |  |
+| ITF | High-current parameter for effect on TF | $A$ | 0 | - | area |
+| PTF | Excess phase at freq=$\dfrac{1}{2\pi TF}$ Hz | deg | 0 |  |  |
+| CJC | B-C zero-bias depletion capacitance (scale is ‘areab’ for vertical devices and ‘areac’ for lateral) | $F$ | 0 | 2pF | areab,areac |
+| VJC (PC) | B-C built-in potential | $V$ | 0.75 | 0.5 |  |
+| MJC | B-C junction exponential factor | - | 0.33 | 0.5 |  |
+| XCJC | Fraction of B-C depletion capacitance connected to internal base node | - | 1 |  |  |
+| TR | Ideal reverse transit time | sec | 0 | 10ns |  |
+| CJS | Zero-bias collector-substrate capacitance (scale is ‘areac’ for vertical devices and ‘areab’ for lateral) | $F$ | 0 | 2pF | areab,areac |
+| VJS (PS) | Substrate junction built-in potential | $V$ | 0.75 |  |  |
+| MJS (MS) | Substrate junction exponential factor | - | 0 | 0.5 |  |
+| XTB | Forward and reverse beta temperature exponent | - | 0 |  |  |
+| EG | Energy gap for temperature effect on IS | $eV$ | 1.11 |  |  |
+| XTI | Temperature exponent for effect on IS | - | 3 |  |  |
+| KF | Flicker-noise coefficient | - | 0 |  |  |
+| AF | Flicker-noise exponent | - | 1 |  |  |
+| FC | Coefficient for forward-bias depletion capacitance formula | - | 0.5 | 0 |  |
+| TNOM (TREF) | Parameter measurement temperature | $°C$ | 27 | 50 |  |
+| TLEV | BJT temperature equation selector | - | 0 |  |  |
+| TLEVC | BJT capac. temperature equation selector | - | 0 |  |  |
+| TRE1 | 1st order temperature coefficient for RE | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TRE2 | 2nd order temperature coefficient for RE | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TRC1 | 1st order temperature coefficient for RC | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TRC2 | 2nd order temperature coefficient for RC | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TRB1 | 1st order temperature coefficient for RB | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TRB2 | 2nd order temperature coefficient for RB | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TRBM1 | 1st order temperature coefficient for RBM | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TRBM2 | 2nd order temperature coefficient for RBM | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TBF1 | 1st order temperature coefficient for BF | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TBF2 | 2nd order temperature coefficient for BF | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TBR1 | 1st order temperature coefficient for BR | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TBR2 | 2nd order temperature coefficient for BR | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TIKF1 | 1st order temperature coefficient for IKF | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TIKF2 | 2nd order temperature coefficient for IKF | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TIKR1 | 1st order temperature coefficient for IKR | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TIKR2 | 2nd order temperature coefficient for IKR | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TIRB1 | 1st order temperature coefficient for IRB | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TIRB2 | 2nd order temperature coefficient for IRB | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TNC1 | 1st order temperature coefficient for NC | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TNC2 | 2nd order temperature coefficient for NC | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TNE1 | 1st order temperature coefficient for NE | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TNE2 | 2nd order temperature coefficient for NE | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TNF1 | 1st order temperature coefficient for NF | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TNF2 | 2nd order temperature coefficient for NF | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TNR1 | 1st order temperature coefficient for IKF | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TNR2 | 2nd order temperature coefficient for IKF | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TVAF1 | 1st order temperature coefficient for VAF | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TVAF2 | 2nd order temperature coefficient for VAF | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TVAR1 | 1st order temperature coefficient for VAR | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TVAR2 | 2nd order temperature coefficient for VAR | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| CTC | 1st order temperature coefficient for CJC | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| CTE | 1st order temperature coefficient for CJE | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| CTS | 1st order temperature coefficient for CJS | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TVJC | 1st order temperature coefficient for VJC | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TVJE | 1st order temperature coefficient for VJE | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TITF1 | 1st order temperature coefficient for ITF | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TITF2 | 2nd order temperature coefficient for ITF | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TTF1 | 1st order temperature coefficient for TF | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TTF2 | 2nd order temperature coefficient for TF | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TTR1 | 1st order temperature coefficient for TR | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TTR2 | 2nd order temperature coefficient for TR | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TMJE1 | 1st order temperature coefficient for MJE | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TMJE2 | 2nd order temperature coefficient for MJE | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+| TMJC1 | 1st order temperature coefficient for MJC | $\tfrac{1}{°C}$ | 0.0 | 1e-3 |  |
+| TMJC2 | 2nd order temperature coefficient for MJC | $\tfrac{1}{°C^{2}}$ | 0.0 | 1e-5 |  |
+
+### Quasi-Saturation Model extension \{#quasi-saturation-model-extension}
+
+By defining parameter **`RCO`**, **`VO`**, **`GAMMA`** and **`QCO`** an extension of the Gummel-Poon model will be switched on to model bipolar junction transistors that exhibit quasi-saturation effects. A description can be found in [\[24\]](../notes/to-do.mdx#key-24).
+
+| Name | Parameters | Units | Default | Example | Scale factor |
+| :---: | --- | :---: | :---: | :---: | :---: |
+| RCO | Epitaxial region resistance | $\Omega$ | 0 | 0.45 | 1/area |
+| VO | Carrier mobility knee voltage | V | 10 | 4.16 |  |
+| GAMMA | Epitaxial region doping factor | $-$ | 1e-11 | 1.0e-15 |  |
+| QCO | Epitaxial region charge factor | C | 0.0 | 3.4E-11 |  |
+| VG | Energy gap QS temp. depend. | V | 1.206 | 1.2 |  |
+| CN | Temperature exponent of RCI |  | 2.42 NPN 2.2 PNP |  |  |
+| D | Temperature exponent of VO |  | .87 NPN .52 PNP |  |  |
+
+The Collector current output characteristic shows a special moderate transition in the BJT saturation region, see figure [7.2](#fig-quasi-saturation-output-characteristic). Furthermore DC current gain and the unity gain frequency fT falls sharply.
+
+![Output characteristic with and w/o Quasi-Saturation](../../img/bjt-qs-output.png)
+
+**Figure 7.2:** <Anchor id="fig-quasi-saturation-output-characteristic" />Output characteristic with and w/o Quasi-Saturation
+
+## 7.3.4 VBIC Model \{#subsec-vbic-model}
+
+The VBIC model is an extended development of the Standard Gummel-Poon (SGP) model with the focus of integrated bipolar transistors in today’s modern semiconductor technologies. With the implemented modified Quasi-Saturation model from Kull and Nagel it is also possible to model the special output characteristic of discrete switching and RF transistors. It is a improved alternative to the SGP model for silicon, SiGe and III-V HBT devices.
+
+VBIC Capabilities compared to Standard Gummel-Poon Model:
+
+- Integrated substrate transistor for parasitic devices in integrated processes
+- Weak avalanche and base-emitter breakdown model
+- Improved Early effect modeling
+- Physical separation of Ic and Ib
+- Improved depletion capacitance model
+- Improved temperature modeling
+- Self-heating modeling
+
+### VBIC self-heating model \{#vbic-self-heating-model}
+
+This model has implemented a simple 1-pole thermal network to cover self-heating effects. That means that the power dissipation is gathered in all branches of the device model and is conducted as an equivalent current Ith into one model node dt. This node has a resistor Rth and capacitor Cth parallel connection to ground. Because the resistor plays the role of the thermal resistance from junction to case the arising voltage at node dt is equivalent the BJT junctions temperature. The model realisizes that this temperature rise leads to deviations for internal resistors, currents and capacitors values, calculated by temperature update equations. This process is included into the ngspice iteration schema for all analyses and is controlled by the model parameter **`SELFT`** (**`SELFT`**`=0`: self heating calculation is off (default value), **`SELFT`**`=1`: self-heating is on). In addition the model parameter **`RTH`** has to be given.
+
+The simple thermal network of the VBIC model is shown in Fig. [7.3](#fig-vbic-thermal-network).
+
+![VBIC thermal network](../../img/vbic-thermal-network.png)
+
+**Figure 7.3:** <Anchor id="fig-vbic-thermal-network" />VBIC thermal network
+
+How to instantiate the bipolar VBIC model (only minimal version) with self-heating:
+
+```spice
+vc c 0 0
+vb b 0 1
+ve e 0 0
+vs s 0 0
+Q1 c b e s dt mod1 area=1
+.model mod1 npn Level=4 selft=1 rth=100
+```
+
+Of course it is possible to connect an more accurate thermal network to the node dt. The following example is showing a simplified thermal network covering the thermal resistances and capacitances of junction-case and case-ambient transitions induced by a heat-sink.
+
+```spice
+Q1 c b e s dt mod2
+.model mod2 npn Level=9 selft=1 rth=20
+X1 dt tamb junction-ambient
+VTamb tamb 0 30
+.subckt junction-ambient jct amb
+rjc jct 1 0.4
+ccs 1 0 5m
+rcs 1 2 0.1
+csa 2 0 30m
+rsa 2 amb 1.3
+.ends
+```
+
+## 7.3.5 BJT models available via OpenVAF/OSDI \{#bjt-models-available-via-openvaf-osdi}
+
+Verilog-A compact BJT models are available via the OSDI interface (see chapter [9](../verilog-a-compact-device-models/index.mdx)), with N instances and native model cards, or with Q instances after binding a level with `osdi_bind` (see [9.6](../verilog-a-compact-device-models/model-cards-with-a-level-osdi-bind.mdx)). Some of them are:
+
+### 7.3.5.1 HICUM level 0 \{#hicum-level-0}
+
+HICUM/L0 is being developed to reduce the simulation and design time especially for larger circuits. It addresses, compared to the SPICE Gummel-Poon model, modern BJT and HBT technologies by including more accurate formulations for important physical effects such as forward transit time, base-collector punch-through and collector impact ionization.
+
+### 7.3.5.2 HICUM level 2 \{#hicum-level-2}
+
+HICUM/L2 stands for HIgh CUrrent Model and targets the design of bipolar transistor circuits at high-frequencies and high-current densities using a wide range of Si, SiGe or III-V based process technologies. The compact model that contains accurate formulations of all known physical effects, enables geometry scaling and statistical modeling, and covers a wide temperature, operating and frequency range. The model has been shown to be applicable to many process generations of SiGe HBTs and also to InP HBTs, including high-speed and high-voltage device designs.
+
+HICUML2 captures most to all known physical effects relevant in HBTs, in example:
+
+- substrate transistor
+- avalanche effect
+- physics based transfer current model
+- self-heating
+- accurate modeling of the temperature dependence
+- excess phase between base and collector current
+
+More information regarding the model and its parameters can be found on the [website](https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html).
+
+The equivalent circuit of the model is shown in fig. [7.4](#fig-hicum). The model is employed in many PDKs for state-of-the-art SiGe and InP HBTs and is actively developed at TU Dresden.
+
+![The equivalent circuit of HICUM/L2 without the self-heating, NQS and noise correlation networks.](../../img/hicum-manual.png)
+
+<Anchor id="fig-hicum" />
+
+**Figure 7.4:** The equivalent circuit of HICUM/L2 without the self-heating, NQS and noise correlation networks.
+
+By connecting the T and S nodes of the device to other circuit elements, the thermal and substrate network can be modified by the user. Note that both self-heating and the avalanche effect may cause convergency issues if the operating region is too extreme.
+
+The HICUM/L2 model can be initiated like this example:
+
+```spice
+vc c 0 0
+vb b 0 1
+ve e 0 0
+vs s 0 0
+N1 c b e s t mod1 area=1
+.model mod1 hicumL2_va
+```
+
+Self-heating is activated by model parameters **`FLSH`**, **`RTH`** and connecting T node of the device instance. **`FLSH`** = 1 will only consider main thermal contributions of IC and IB, **`FLSH`** = 2 include all power dissipations of the transistor.
+
+### 7.3.5.3 MEXTRAM 504 and 505 \{#mextram-504-and-505}
+
+MEXTRAM is an advanced compact model for the description of bipolar transistors. It contains many features that the widely-used Gummel-Poon model lacks. Mextram can be used for advanced processes like double-poly or even SiGe transistors and for high-voltage power devices.

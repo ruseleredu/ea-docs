@@ -1,0 +1,62 @@
+---
+title: "1.1 Simulation Algorithms"
+sidebar_label: "1.1 Simulation Algorithms"
+sidebar_position: 2
+custom_edit_url: null
+---
+
+Computer-based circuit simulation is often used as a tool by designers, test engineers, and others who want to analyze the operation of a design without examining the physical circuit. Simulation allows you to change quickly the parameters of many of the circuit elements to determine how they affect the circuit response. Often it is difficult or impossible to change these parameters in a physical circuit.
+
+However, to be practical, a simulator must execute in a reasonable amount of time. The key to efficient execution is choosing the proper level of modeling abstraction for a given problem. To support a given modeling abstraction, the simulator must provide appropriate algorithms.
+
+Historically, circuit simulators have supported either an analog simulation algorithm or a digital simulation algorithm. Ngspice inherits the XSPICE framework and supports both analog and digital algorithms and is a ‘mixed-mode’ simulator.
+
+## 1.1.1 Analog Simulation \{#analog-simulation}
+
+Analog simulation focuses on the linear and non-linear behavior of a circuit over a continuous time or frequency interval. The circuit response is obtained by iteratively solving Kirchhoff's Laws for the circuit at time steps selected to ensure the solution has converged to a stable value and that numerical approximations of integrations are sufficiently accurate. Since Kirchhoff's laws form a set of simultaneous equations, the simulator operates by solving a matrix of equations at each time point. This matrix processing generally results in slower simulation times when compared to digital circuit simulators.
+
+The response of a circuit is a function of the applied sources. Ngspice offers a variety of source types including DC, sine-wave, and pulse. In addition to specifying sources, the user must define the type of simulation to be run. This is termed the ‘mode of analysis’. Analysis modes include DC analysis, AC analysis, and transient analysis. For DC analysis, the time-varying behavior of reactive elements is neglected and the simulator calculates the DC solution of the circuit. Swept DC analysis may also be accomplished with ngspice. This is simply the repeated application of DC analysis over a range of DC levels for the input sources. For AC analysis, the simulator determines the response of the circuit, including reactive elements to small-signal sinusoidal inputs over a range of frequencies. The simulator output in this case includes amplitudes and phases as a function of frequency. For transient analysis, the circuit response, including reactive elements, is analyzed to calculate the behavior of the circuit as a function of time.
+
+## 1.1.2 Matrix solvers \{#matrix-solvers}
+
+Since version 42 ngspice offers two matrix solvers. Spice3f5 originally has used the solver Sparse 1.3, which has proven to be robust for all simulation tasks [\[26\]](../notes/to-do.mdx#key-26). It is especially suited for simulating behavioral models. Optionally, to speed up the simulation of large circuits with thousands of transistors, the KLU matrix solver [\[27\]](../notes/to-do.mdx#key-27), [\[28\]](../notes/to-do.mdx#key-28) may be selected (see chapter [11.1.1](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx#subsec-general-options)).
+
+## 1.1.3 Device Models for Analog Simulation \{#device-models-for-analog-simulation}
+
+There are three models for bipolar junction transistors, all based on the integral-charge model of Gummel and Poon; however, if the Gummel-Poon parameters are not specified, the basic model (BJT) reduces to the simpler Ebers-Moll model. In either case and in either model, charge storage effects, ohmic resistances, and a current-dependent output conductance may be included. The second bipolar model BJT2 adds dc current computation in the substrate diode. The third model (VBIC) contains further enhancements for advanced bipolar devices.
+
+The semiconductor diode model can be used for either junction diodes or Schottky barrier diodes. There are two models for JFET: the first (JFET) is based on the model of Shichman and Hodges, the second (JFET2) is based on the Parker-Skellern model. All the original six MOSFET models are implemented: MOS1 is described by a square-law I-V characteristic, MOS2 [\[28\]](../notes/to-do.mdx#key-28) is an analytical model, while MOS3 [\[28\]](../notes/to-do.mdx#key-28) is a semi-empirical model; MOS6 [\[2\]](../notes/to-do.mdx#key-2) is a simple analytic model accurate in the short channel region; MOS9, is a slightly modified Level 3 MOSFET model - not to confuse with Philips level 9; BSIM 1 [\[3\]](../notes/to-do.mdx#key-3), [\[4\]](../notes/to-do.mdx#key-4); BSIM2 [\[5\]](../notes/to-do.mdx#key-5) are the old BSIM (Berkeley Short-channel IGFET Model) models. MOS2, MOS3, and BSIM include second-order effects such as channel-length modulation, subthreshold conduction, scattering-limited velocity saturation, small-size effects, and charge controlled capacitances. The recent MOS models for submicron devices are the BSIM3 ([Berkeley BSIM3 web page](http://bsim.berkeley.edu/models/bsim3/)) and BSIM4 ([Berkeley BSIM4 web page](http://bsim.berkeley.edu/models/bsim4/)) models. Silicon-on-insulator MOS transistors are described by the SOI models from the BSIMSOI family ([Berkeley BSIMSOI web page](http://bsim.berkeley.edu/models/bsimsoi/)) and the STAG [\[18\]](../notes/to-do.mdx#key-18) model. There is some support for a couple of HFET models and one model for MESA devices. Verilog-A models are made available via the OpenVAF/OSDI interface (see chapter [9](../verilog-a-compact-device-models/index.mdx)).
+
+## 1.1.4 Digital Simulation \{#digital-simulation}
+
+Digital circuit simulation differs from analog circuit simulation in several respects. A primary difference is that a solution of Kirchhoff's laws is not required. Instead, the simulator must only determine whether a change in the logic state of a node has occurred and propagate this change to connected elements. Such a change is called an ‘event’.
+
+When an event occurs, the simulator examines only those circuit elements that are affected by the event. As a result, matrix analysis is not required in digital simulators. By comparison, analog simulators must iteratively solve for the behavior of the entire circuit because of the forward and reverse transmission properties of analog components. This difference results in a considerable computational advantage for digital circuit simulators, which is reflected in the significantly greater speed of digital simulations.
+
+## 1.1.5 Mixed-Signal Simulation \{#mixed-signal-simulation}
+
+Modern circuits often contain a mix of analog and digital circuits. To simulate such circuits efficiently and accurately, a mix of analog and digital simulation techniques is required. When analog simulation algorithms are combined with digital simulation algorithms, the result is termed ‘mixed-mode simulation’.
+
+Two basic methods of implementing mixed-mode simulation used in practice are the ‘native mode’ and ‘glued mode’ approaches. Native mode simulators implement both an analog algorithm and a digital algorithm in the same executable. Glued mode simulators actually use two simulators, one of which is analog and the other digital. This type of simulator must define an input/output protocol so that the two executables can communicate with each other effectively. The communication constraints tend to reduce the speed, and sometimes the accuracy, of the complete simulator. On the other hand, the use of a glued mode simulator allows the component models developed for the separate executables to be used without modification.
+
+Ngspice is a native mode simulator providing both analog and event-based simulation in the same executable. The underlying algorithms of ngspice (coming from XSPICE and its Code Model Subsystem) allow use of all the standard SPICE models, provide a pre-defined collection of the most common analog and digital functions, and provide an extensible base on which to build additional models.
+
+### 1.1.5.1 User-Defined Nodes \{#user-defined-nodes}
+
+Ngspice supports creation of ‘User-Defined Node’ types. User-Defined Node types allow you to specify nodes that propagate data other than voltages, currents, and digital states. Like digital nodes, User-Defined Nodes use event-driven simulation, but the state value may be an arbitrary data type. A simple example application of User-Defined Nodes is the simulation of a digital signal processing filter algorithm. In this application, each node could assume a real or integer value. More complex applications may define types that involve complex data such as digital data vectors or even non-electronic data.
+
+Ngspice digital simulation is actually implemented as a special case of this User-Defined Node capability where the digital state is defined by a data structure that holds a Boolean logic state and a strength value.
+
+## 1.1.6 Mixed-Level Simulation (Electronic and TCAD) \{#subsec-mixed-level-simulation-electron}
+
+Ngspice implements mixed-level simulation through the merging of its code with CIDER (details see Chapt. [26](../../cider/cider-users-manual/index.mdx)).
+
+CIDER is a mixed-level circuit and device simulator that provides a direct link between technology parameters and circuit performance. A mixed-level circuit and device simulator can provide greater simulation accuracy than a stand-alone circuit or device simulator by numerically modeling the critical devices in a circuit. Compact models can be used for noncritical devices.
+
+CIDER couples ngspice to a internal C-based device simulator, thus providing circuit analyses, compact models for semiconductor devices, and an interactive user interface. CIDER provides accurate, one- and two-dimensional numerical device models based on the solution of Poisson's equation, and the electron and hole current-continuity equations. CIDER incorporates many of the same basic physical models found in the the Stanford two-dimensional device simulator PISCES \[PINT85\]. Input to CIDER consists of a SPICE-like description of the circuit and its compact models, and PISCES-like descriptions of the structures of numerically modeled devices. As a result, CIDER should seem familiar to designers already accustomed to these two tools.
+
+The CIDER input format has great flexibility and allows increased access to physical model parameters. New physical models have been added to allow simulation of state-of-the-art devices. These include transverse field mobility degradation \[GATE90\] that is important in scaled-down MOSFETs and a polysilicon model for poly-emitter bipolar transistors. Temperature dependence has been included for most physical models over the range from -50°C to 150°C. The numerical models can be used to simulate all the basic types of semiconductor devices: resistors, MOS capacitors, diodes, BJTs, JFETs and MOSFETs. BJTs and JFETs can be modeled with or without a substrate contact. Support has been added for the management of device internal states. Post-processing of device states can be performed using the control language user interface of ngspice. Previously computed states can be loaded into the program to provide accurate initial guesses for subsequent analyses.
+
+Details of the basic semiconductor equations and the physical models used by CIDER are not provided in this manual. Unfortunately, no other single source exists that describes all of the relevant background material. Comprehensive reviews of device simulation can be found in \[PINT90\] and the book \[SELB84\]. CODECS (predecessor to CIDER) and its inversion-layer mobility model are described in \[MAYA88\] and \[LGATE90\], respectively. PISCES and its models are described in \[PINT85\]. Temperature dependencies for the PISCES models used by CIDER are available in \[SOLL90\].
+
+For Linux users the cooperation of the TCAD software GSS with ngspice might be of interest, see [https://ngspice.sourceforge.io/gss.html](https://ngspice.sourceforge.io/gss.html). This project is no longer maintained however, but has moved into the Genius simulator, still available as open source [cogenda genius](http://www.cogenda.com/article/download).

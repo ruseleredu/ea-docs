@@ -1,0 +1,262 @@
+---
+title: "2.11 .PARAM Parametric netlists"
+sidebar_label: "2.11 .PARAM Parametric netlists"
+sidebar_position: 12
+custom_edit_url: null
+---
+
+Ngspice allows for the definition of parametric attributes in the netlists. This is an enhancement of the ngspice front-end that adds arithmetic functionality to the circuit description language.
+
+## 2.11.1 .param line \{#subsec-param}
+
+General form:
+
+```spice
+.param <ident> = <expr>  <ident> = <expr> ...
+```
+
+Examples:
+
+```spice
+.param pippo=5
+.param po=6 pp=7.8 pap={AGAUSS(pippo, 1, 1.67)}
+.param pippp={pippo + pp}
+.param p={pp}
+.param pop='pp+p'
+```
+
+This line assigns numerical values to identifiers. More than one assignment per line is possible using a separating space. Parameter identifier names must begin with an alphabetic character. The other characters must be either alphabetic, a number, or `! # $ % [ ] _` as special characters. The variables **time**, **temper**, and **hertz** (see [5.1.1](../non-linear-dependent-sources-behavioral-sources/bxxxx-nonlinear-dependent-source-asrc.mdx#subsec-syntax-and-usage)) are not valid identifier names. Other restrictions on naming conventions apply as well, see [2.11.6](#subsec-reserved-words).
+
+The `.param` lines inside subcircuits are copied per call, like any other line. All assignments are executed sequentially through the expanded circuit. Before its first use, a parameter name must have been assigned a value. Expressions defining a parameter should be put within braces `{p+p2}`, or alternatively within single quotes `'AGAUSS(pippo, 1, 1.67)'`. An assignment cannot be self-referential, something like `.param pip = 'pip+3'` will not work.
+
+The current ngspice version does not always need quotes or braces in expressions, especially when spaces are used sparingly. However, it is recommended to do so, as the following examples demonstrate.
+
+```spice
+.param a = 123 * 3    b = sqrt(9) $ doesn't work, a <= 123
+.param a = '123 * 3'  b = sqrt(9) $ ok.
+.param c = a + 123   $ won't work
+.param c = 'a + 123' $ ok.
+.param c = a+123     $ ok.
+```
+
+Parameters may also have string values, but support is limited. String-valued parameters can be defined by `.param` and used in the same ways as numeric parameters. The only operation on string values is concatenation and that is possible only in top-level `.param` assignments.
+
+```spice
+.param str1="first" str2="second"
+.param both={str1}" and "str2
+```
+
+## 2.11.2 Brace expressions in circuit elements: \{#subsec-brace-expressions}
+
+General form:
+
+```text
+{ <expr> }
+```
+
+Examples:
+
+These are allowed in `.model` lines and in device lines. A SPICE number is a floating point number with an optional scaling suffix, immediately glued to the numeric tokens (see Chapt. [2.11.5](#subsec-syntax-of-expressions)). Brace expressions (\{..\}) cannot be used to parameterize node names or parts of names. All identifiers used within an `<expr>` must have known values at the time when the line is evaluated, else an error is flagged.
+
+## 2.11.3 Subcircuit parameters \{#subsec-subcircuit-parameters}
+
+General form:
+
+```spice
+.subckt <identn> node node ...  <ident>=<value> <ident>=<value> ...
+```
+
+Examples:
+
+```spice
+.subckt myfilter in out rval=100k cval=100nF
+```
+
+**`<identn>`** is the name of the subcircuit given by the user. **`node`** is an integer number or an identifier, for one of the external nodes. The first **`<ident>=<value>`** introduces an optional section of the line. Each **`<ident>`** is a formal parameter, and each **`<value>`** is either a SPICE number or a brace expression. Inside the `.subckt` ... `.ends` context, each formal parameter may be used like any identifier that was defined on a `.param` control line. The **`<value>`** parts are default values of the parameters.
+
+The syntax of a subcircuit call (invocation) is:
+
+General form:
+
+```spice
+X<name> node node ... <identn> <ident>=<value> <ident>=<value> ...
+```
+
+Examples:
+
+```text
+X1 input output myfilter rval=1k
+```
+
+Here **`<name>`** is the symbolic name given to that instance of the subcircuit, **`<identn>`** is the name of a subcircuit defined beforehand. **`node node ...`** is the list of actual nodes where the subcircuit is connected. **`<value>`** is either a SPICE number or a brace expression **`{ <expr> }`** .
+
+Subcircuit example with parameters:
+
+```spice
+.param amplitude= 1V
+*
+.subckt myfilter in out rval=100k cval=100nF
+Ra in p1   {2*rval}
+Rb p1 out  {2*rval}
+C1 p1 0    {2*cval}
+Ca in p2   {cval}
+Cb p2 out  {cval}
+R1 p2 0    {rval}
+.ends myfilter
+*
+X1 input output myfilter rval=1k cval=1n
+V1 input 0 AC {amplitude}
+.end
+```
+
+Parameters may be strings, which have to be enclosed by double quotes. During text replacement of a named parameter, using the braces \{\}, the double quotes are not included, so have to be added if required, e.g. like `input_file="{...}"`.
+
+Subcircuit example with string parameters:
+
+```spice
+.param myfile = "indata.txt"
+*
+.subckt mysource1 n1 n2 infile = "indata.txt"
+a1 [n1 n2] input_vector
+.model input_vector d_source(input_file = "{infile}")
+.ends
+*
+.subckt mysource2 n1 n2 infile = {myfile}
+a1 [n1 n2] input_vector
+.model input_vector d_source(input_file = "{infile}")
+.ends
+*
+X1 d1 d2 mysource1
+X2 d3 d4 mysource2
+```
+
+## 2.11.4 Symbol scope \{#symbol-scope}
+
+*All subcircuit and model names are considered global and must be unique.* The `.param` symbols that are defined outside of any `.subckt` ... `.ends` section are global. Inside such a section, the pertaining `params:` symbols and any `.param` assignments are considered local: they mask any global identical names, until the `.ends` line is encountered. You cannot reassign to a global number inside a `.subckt`, a local copy is created instead. Scope nesting works up to a level of 10. For example, if the main circuit calls A that has a formal parameter xx, A calls B that has a param. xx, and B calls C that also has a formal param. xx, there will be three versions of ‘xx’ in the symbol table but only the most local one - belonging to C - is visible.
+
+## 2.11.5 Syntax of expressions \{#subsec-syntax-of-expressions}
+
+```spice
+<expr> ( optional parts within [...] )
+```
+
+An expression may be one of:
+
+```spice
+<atom> where <atom> is either a spice number or an identifier
+<unary-operator> <atom>
+<function-name> ( <expr> [ , <expr> ...] )
+<atom> <binary-operator> <expr>
+( <expr> )
+```
+
+As expected, atoms, built-in function calls and stuff within parentheses are evaluated before the other operators. The operators are evaluated following a list of precedence close to the one of the C language. For equal precedence binary ops, evaluation goes left to right. Most functions operate on real values only!
+
+| Operator | Alias | Precedence | Description |
+| :---: | :---: | :---: | :---: |
+| `-` |  | 1 | unary - |
+| `!` |  | 1 | unary not |
+| `**` | `^` | 2 | power, like pwr |
+| `*` |  | 3 | multiply |
+| `/` |  | 3 | divide |
+| `%` |  | 3 | modulo |
+| `\` |  | 3 | integer divide |
+| `+` |  | 4 | add |
+| `-` |  | 4 | subtract |
+| `==` |  | 5 | equality |
+| `!=` | `<>` | 5 | non-equal |
+| `<=` |  | 5 | less or equal |
+| `>=` |  | 5 | greater or equal |
+| `<` |  | 5 | less than |
+| `>` |  | 5 | greater than |
+| `&&` |  | 6 | boolean and |
+| `\|\|` |  | 7 | boolean or |
+| `c?x:y` |  | 8 | ternary operator |
+
+The evaluation of the power functions \*\* or ^ depends on the compatibility mode ([12.11.1](../starting-ngspice/compatibility.mdx#subsec-compatibility-mode)) chosen.
+
+Power function source code implementation:
+
+```spice
+compatmode hs: x>0 pow(x, y); x<0 pow(x, round(y)); X=0 0
+compatmode lt: x>0 pow(x, y); x<0 pow(x, y)
+    if y is close to integer; else 0
+```
+
+The number zero is used to represent boolean False. Any other number represents boolean True. The result of logical operators is 1 or 0. An example input file is shown below:
+
+Example input file with logical operators:
+
+```spice
+* Logical operators
+
+v1or   1 0  {1 || 0}
+v1and  2 0  {1 && 0}
+v1not  3 0  {! 1}
+v1mod  4 0  {5 % 3}
+v1div  5 0  {5 \ 3}
+v0not  6 0  {! 0}
+
+.control
+op
+print allv
+.endc
+
+.end
+```
+
+| Built-in function | Notes |
+| :---: | :---: |
+| sqrt(x) | `y = sqrt(x)` |
+| sin(x), cos(x), tan(x) |  |
+| sinh(x), cosh(x), tanh(x) |  |
+| asin(x), acos(x), atan(x) |  |
+| asinh(x), acosh(x), atanh(x) |  |
+| arctan(x) | `atan(x)`, kept for compatibility |
+| exp(x) |  |
+| ln(x), log(x) |  |
+| abs(x) |  |
+| nint(x) | Nearest integer, half integers towards even |
+| int(x) | Nearest integer rounded towards 0 |
+| floor(x) | Nearest integer rounded towards `-∞` |
+| ceil(x) | Nearest integer rounded towards `+∞` |
+| pow(x,y) | x raised to the power of y (pow from C runtime library) |
+| pwr(x,y) | `pow(fabs(x), y)` |
+| min(x, y) |  |
+| max(x, y) |  |
+| sgn(x) | `1.0 for x > 0, 0.0 for x == 0, -1.0 for x < 0` |
+| ternary\_fcn(x, y, z) | `x ? y : z` |
+| gauss(nom, rvar, sigma) | nominal value plus variation drawn from Gaussian distribution with mean 0 and standard deviation rvar (relative to nominal), divided by sigma |
+| agauss(nom, avar, sigma) | nominal value plus variation drawn from Gaussian distribution with mean 0 and standard deviation avar (absolute), divided by sigma |
+| unif(nom, rvar) | nominal value plus relative variation (to nominal) uniformly distributed between +/-rvar |
+| aunif(nom, avar) | nominal value plus absolute variation uniformly distributed between +/-avar |
+| limit(nom, avar) | nominal value +/-avar, depending on random number in \[-1, 1\[ being `> 0` or `< 0` |
+| var(name) | returns the value of an interpreter variable, or zero if the variable does not exist. The argument is evaluated as a string expression, but used directly if that fails. |
+| vec(name) | similar to var(), but returns the first value of a vector in the current plot, or the const plot if that fails. It may be used to access the named constants from the const plot, for example “vec(pi)”. |
+
+The scaling suffixes (any decorative alphanumeric string may follow):
+
+| suffix | value |
+| :---: | :---: |
+| g | 1e9 |
+| meg | 1e6 |
+| k | 1e3 |
+| m | 1e-3 |
+| u | 1e-6 |
+| n | 1e-9 |
+| p | 1e-12 |
+| f | 1e-15 |
+
+Note: there are intentional redundancies in expression syntax, e.g. `x^y` , `x**y` and `pwr(x,y)` all have nearly the same result.
+
+## 2.11.6 Reserved words \{#subsec-reserved-words}
+
+In addition to the above function names and to the verbose operators ( `not and or div mod` ), other words are reserved and cannot be used as parameter names: `or`, `defined`, `sqr`, `sqrt`, `sin`, `cos`, `exp`, `ln`, `log, log10, arctan`, `abs`, `pwr`, `time`, `temper`, `hertz`.
+
+## 2.11.7 A word of caution on the three ngspice expression parsers \{#a-word-of-caution-on-the-three-ngspice-expression-parsers}
+
+The historical parameter notation using `&` as the first character of a line as equivalence to `.param`. is deprecated and will be removed in a coming release.
+
+Confusion may arise in ngspice because of its multiple numerical expression features. The `.param` lines and the brace expressions (see [2.11.1](#subsec-param) and [2.11.2](#subsec-brace-expressions)) are evaluated in the front-end, that is, just after the subcircuit expansion. (Technically, the X lines are kept as comments in the expanded circuit so that the actual parameters can be correctly substituted). Therefore, after the netlist expansion and before the internal data setup, all number attributes in the circuit are known constants. However, there are circuit elements in Spice that accept arithmetic expressions *not* evaluated at this point, but only later during circuit analysis. These are the arbitrary current and voltage sources (B-sources, [5](../non-linear-dependent-sources-behavioral-sources/index.mdx)), as well as E- and G-sources and R-, L-, or C-devices. The syntactic difference is that ‘compile-time’ expressions are within braces, but ‘run-time’ expressions have no braces. To make things more complicated, the back-end ngspice scripting language accepts arithmetic/logic expressions that operate only on its own scalar or vector data sets ([13.2](../interactive-interpreter/expressions-functions-and-constants.mdx)). Please see Chapt. [2.16](./parameters-functions-expressions-and-command-scripts.mdx).
+
+It would be desirable to have the same expression syntax, operator and function set, and precedence rules, for the three contexts mentioned above. In the current Numparam implementation, that goal is not achieved.

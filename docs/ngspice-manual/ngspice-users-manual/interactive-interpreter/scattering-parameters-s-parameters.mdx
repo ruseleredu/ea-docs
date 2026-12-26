@@ -1,0 +1,179 @@
+---
+title: "13.9 Scattering parameters (S-parameters)"
+sidebar_label: "13.9 Scattering parameters (S-parameters)"
+sidebar_position: 10
+custom_edit_url: null
+---
+
+import Anchor from '../../_anchor.js';
+
+## 13.9.1 Intro \{#intro}
+
+ngspice supports calculating, `printing` and `plotting` of the scattering parameters in two fashions.
+
+Intrinsic commands (`.sp`, see [11.3.8](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sp-s-parameter) and `sp`, see [13.5.89](./commands.mdx#subsec-spec-create-a-1)) will generate S-parameters versus frequency from any suitable multi-port circuit at varying frequencies. Besides the s matrix (with S\_1\_1, S\_2\_1, S\_1\_2, and S\_2\_2 for a two-port circuit), the Y and T matrix vector values are calculated and saved as well.
+
+A command line script, available from the ngspice distribution at examples/control\_structs/s-param.cir, creates S-parameters S\_1\_1, S\_2\_1, S\_1\_2, and S\_2\_2 of any two port circuit.
+
+The printed output using `wrs2p` (see Chapt. [13.5.111](./commands.mdx#subsec-wrs2p-write-scattering)) is a **Touchstone® version 1** format file. The file follows the format according to The Touchstone File Format Specification, Version 2.0, available from [here](http://www.eda.org/ibis/touchstone_ver2.0/). An example is given as number 13 on page 15 of that specification.
+
+## 13.9.2 S-parameter measurement basics \{#s-parameter-measurement-basics}
+
+S-parameters allow a two-port description not just by permuting $I_{1}$, $U_{1}$, $I_{2}$, $U_{2}$, but using a superposition, leading to a power view of the port (We only look at two-ports here, because multi-ports are not (yet?) implemented.).
+
+You may start with the effective power, being negative or positive
+
+$$
+P=u\cdot i
+\tag{13.3}
+$$
+
+The value of $P$ may be the difference of two real numbers, with $K$ being another real number.
+
+$$
+ui=P=a^{2}-b^{2}=(a+b)(a-b)=(a+b)(KK^{-1})(a-b)=\left\{ K(a+b)\right\} \left\{ K^{-1}(a-b)\right\}
+\tag{13.4}
+$$
+
+Thus you get
+
+$$
+K^{-1}u=a+b
+\tag{13.5}
+$$
+
+$$
+Ki=a-b
+\tag{13.6}
+$$
+
+and finally
+
+$$
+a=\frac{u+K^{2}i}{2K}
+\tag{13.7}
+$$
+
+$$
+b=\frac{u-K^{2}i}{2K}
+\tag{13.8}
+$$
+
+By introducing the reference resistance $Z_{0}:=K^{2}>0$ we get finally the Heaviside transformation
+
+$$
+a=\frac{u+Z_{0}i}{2\sqrt{Z_{0}}},\quad b=\frac{u-Z_{0}i}{2\sqrt{Z_{0}}}
+\tag{13.9}
+$$
+
+In case of our two-port we subject our variables to a Heaviside transformation
+
+$$
+a_{1}=\frac{U_{1}+Z_{0}I_{1}}{2\sqrt{Z_{0}}}\quad b_{1}=\frac{U_{1}-Z_{0}I_{1}}{2\sqrt{Z_{0}}}
+\tag{13.10}
+$$
+
+$$
+a_{2}=\frac{U_{2}+Z_{0}I_{2}}{2\sqrt{Z_{0}}}\quad b_{2}=\frac{U_{2}-Z_{0}I_{2}}{2\sqrt{Z_{0}}}
+\tag{13.11}
+$$
+
+The s-matrix for a two-port then is
+
+$$
+\left(\begin{array}{c}
+b_{1}\\
+b_{2}
+\end{array}\right)=\left(\begin{array}{cc}
+s_{11} & s_{12}\\
+s_{21} & s_{22}
+\end{array}\right)\left(\begin{array}{c}
+a_{1}\\
+a_{2}
+\end{array}\right)
+\tag{13.12}
+$$
+
+Two obtain $s_{11}$ we have to set $a_{2}=0$. This is accomplished by loading the output port exactly with the reference resistance $Z_{0},$ which sinks a current $I_{2}=-U_{2}/Z_{0}$ from the port.
+
+$$
+s_{11}=\left(\frac{b_{1}}{a_{1}}\right)_{a_{2}=0}
+\tag{13.13}
+$$
+
+<Anchor id="eq" />
+
+$$
+s_{11}=\frac{U_{1}-Z_{0}I_{1}}{U_{1}+Z_{0}I_{1}}
+\tag{13.14}
+$$
+
+Loading the input port from an ac source $U_{0}$ via a resistor with resistance value $Z_{0}$, we obtain the relation
+
+$$
+U_{0}=Z_{0}I_{1}+U_{1}
+\tag{13.15}
+$$
+
+Entering this into [13.14](#eq), we get
+
+<Anchor id="eq-2" />
+
+$$
+s_{11}=\frac{2U_{1}-U_{0}}{U_{0}}
+\tag{13.16}
+$$
+
+For $s_{21}$ we obtain similarly
+
+$$
+s_{21}=\left(\frac{b_{2}}{a_{1}}\right)_{a_{2}=0}
+\tag{13.17}
+$$
+
+<Anchor id="eq-1" />
+
+$$
+s_{21}=\frac{U_{2}-Z_{0}I_{2}}{U_{1}+Z_{0}I_{1}}=\frac{2U_{2}}{U_{0}}
+\tag{13.18}
+$$
+
+Equations [13.16](#eq-2) and [13.18](#eq-1) now tell us how to measure $s_{11}$ and $s_{21}$: Measure $U_{1}$ at the input port, multiply by 2 using an E source, subtracting $U_{0}$, which for simplicity is set to 1, and divide by $U_{0}$. At the same time measure $U_{2}$ at the output port, multiply by 2 and divide by $U_{0}$. Biasing and measuring is done by subcircuit S\_PARAM. To obtain $s_{22}$ and $s_{12}$, you have to exchange the input and output ports of your two-port and do the same measurement again. This is achieved by switching resistors from low ($1m\Omega$) to high ($1T\Omega$) and thus switching the input and output ports.
+
+## 13.9.3 Usage of .sp and sp \{#usage-of-sp-and-sp}
+
+Please have a look at the intrinsic commands (`.sp`, see [11.3.8](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sp-s-parameter) and `sp`, see [13.5.89](./commands.mdx#subsec-spec-create-a-1)) for generating S-parameters versus frequency.
+
+## 13.9.4 Usage of the script \{#usage-of-the-script}
+
+Copy and then edit s-param.cir. You will find this file in directory /examples/control\_structs of the ngspice distribution.
+
+The reference resistance (often called characteristic impedance) for the measurements is added as a parameter
+
+```spice
+.param Rbase=50
+```
+
+The bias voltages at the input and output ports of the circuit are set as parameters as well:
+
+```spice
+.param Vbias_in=1 Vbias_out=2
+```
+
+Place your circuit at the appropriate place in the input file, e.g. replacing the existing example circuits. The input port of your circuit has two nodes **in, 0**. The output port has the two nodes **out, 0**. The bias voltages are connected to your circuit via the resistances of value **Rbase** at the input and output respectively. This may be of importance for the operating point calculations if your circuit draws a large dc current.
+
+Now edit the ac commands (see [13.5.1](./commands.mdx#subsec-ac-perform-an)) according to the circuit provided, e.g.
+
+```spice
+ac lin 100 2.5MEG 250MEG $ use for Tschebyschef
+```
+
+Be careful to keep both ac lines in the `.control` ... `.endc` section the same and only change both in equal measure!
+
+Select the `plot` commands (`lin`/`log`, or `smithgrid`) or the 'write to file' commands (`write`, `wrdata`, or `wrs2p`) according to your needs.
+
+Run ngspice in interactive mode
+
+```bash
+ngspice s-param.cir
+```

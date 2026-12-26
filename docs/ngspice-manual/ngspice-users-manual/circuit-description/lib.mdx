@@ -1,0 +1,22 @@
+---
+title: "2.10 .LIB"
+sidebar_label: "2.10 .LIB"
+sidebar_position: 11
+custom_edit_url: null
+---
+
+General form:
+
+```spice
+.LIB filename libname
+```
+
+Examples:
+
+```spice
+.LIB /users/spice/common/mosfets.lib mos1
+```
+
+The `.LIB` statement allows including library descriptions into the input file. Inside the \*.lib file a library **libname** will be selected. The statements of each library inside the \*.lib file are enclosed in `.LIB libname <...> .ENDL` statements. The file is searched for in the same way as for .include.
+
+If the compatibility mode ([12.11](../starting-ngspice/compatibility.mdx)) is set to `'ps'` by `set ngbehavior=ps` ([13.7](../interactive-interpreter/internally-predefined-variables.mdx)) in spinit ([12.5](../starting-ngspice/standard-configuration-file-spinit.mdx)) or .spiceinit ([12.6](../starting-ngspice/user-defined-configuration-file-spiceinit.mdx)), then a simplified syntax `.LIB filename` is available: a warning is issued and filename is simply included as described in Chapt. [2.8](./include.mdx).

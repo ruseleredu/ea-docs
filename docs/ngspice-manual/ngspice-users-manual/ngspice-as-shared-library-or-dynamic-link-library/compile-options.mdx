@@ -1,0 +1,37 @@
+---
+title: "15.1 Compile options"
+sidebar_label: "15.1 Compile options"
+sidebar_position: 2
+custom_edit_url: null
+---
+
+## 15.1.1 Linux, MINGW, CYGWIN, macOS \{#linux-mingw-cygwin-macos}
+
+Get the sources (tarball or git) and compile as described in section [28.1](../../miscellaneous/compilation-notes/ngspice-installation-under-linux-and-other-unixes.mdx) or [28.2.2](../../miscellaneous/compilation-notes/ngspice-compilation-under-windows-os.mdx#subsec-how-to-make), but use the configure option `--with-ngshared` instead of `--with-x` or `--with-wingui`:
+
+```bash
+$ ./autogen.sh
+$ ./configure --with-ngshared
+$ make
+$ sudo make install
+```
+
+`./autogen.sh` is needed only for sources from git. A file `ngspice.pc` for pkg-config is generated. If you make both shared and standard ngspice from the same sources, use separate build directories (see section [28.1.4](../../miscellaneous/compilation-notes/ngspice-installation-under-linux-and-other-unixes.mdx#subsec-compilation-using-an)) or run `make clean` in between.
+
+Add `--enable-relpath` if ngspice.dll is to be installed in a directory other than the `--prefix`, see section [28.1.6](../../miscellaneous/compilation-notes/ngspice-installation-under-linux-and-other-unixes.mdx#subsec-relpath).
+
+The ngspice main directory contains ready-made scripts: `compile_linux_shared.sh` (Linux), `compile_min_shared.sh` (MSYS2/MINGW), `compile_macos_clang_M2_shared.sh` (macOS) and `cross-compile-shared.sh` (cross compiling for MS Windows under Linux).
+
+## 15.1.2 MS Visual Studio \{#ms-visual-studio}
+
+Compilation is similar to what has been described in Chapt. [28.2.1](../../miscellaneous/compilation-notes/ngspice-compilation-under-windows-os.mdx#subsec-make-ngspice-with-1). However, there is a dedicated project file coming with the source code to generate ngspice.dll. Go to the directory **`visualc`** and start the project with double clicking on **`sharedspice.vcxproj`**.
+
+## 15.1.3 CMake \{#cmake}
+
+With CMake (see section [28.4](../../miscellaneous/compilation-notes/building-ngspice-with-cmake.mdx)) the shared library is made on all operating systems, including MS Visual Studio, by adding `-DNGSPICE_BUILD_SHARED=ON` when configuring:
+
+```bash
+$ cmake -S . -B build-shared -DNGSPICE_BUILD_SHARED=ON
+```
+
+A configuration makes either the ngspice executable or the shared library (libngspice.so, ngspice.dll), so use a separate build directory for each.

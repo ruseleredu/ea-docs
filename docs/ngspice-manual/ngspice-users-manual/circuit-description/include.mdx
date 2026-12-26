@@ -1,0 +1,22 @@
+---
+title: "2.8 .INCLUDE"
+sidebar_label: "2.8 .INCLUDE"
+sidebar_position: 9
+custom_edit_url: null
+---
+
+General form:
+
+```spice
+.INCLUDE filename
+```
+
+Examples:
+
+```spice
+.INCLUDE /users/spice/common/bsim3-param.mod
+```
+
+Frequently, portions of circuit descriptions will be reused in several input files, particularly with common models and subcircuits. In any ngspice input file, the `.INCLUDE` line may be used to copy some other file as if that second file appeared in place of the `.INCLUDE` line in the original file.
+
+If the filename is a relative path and the file is not found, it is searched for in the locations given by variable sourcepath [(13.7)](../interactive-interpreter/internally-predefined-variables.mdx#sourcepath). There is no restriction on the file name imposed by ngspice beyond those imposed by the local operating system.

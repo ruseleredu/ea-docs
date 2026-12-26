@@ -1,0 +1,44 @@
+---
+title: "14.9 Integration with CAD software and ‘third party’ GUIs"
+sidebar_label: "14.9 Integration with CAD software and ‘third party’ GUIs"
+sidebar_position: 10
+custom_edit_url: null
+---
+
+In this chapter you will find some links and comments on GUIs for ngspice offered from other projects and on the integration of ngspice into a circuit development flow. The data given rely mostly on information available from the web and thus is out of our control. It also may be far from complete. For a list of actual links with more than 20 entries please have a look at the [ngspice web pages](https://ngspice.sourceforge.io/resources.html). Some open source tools are listed here. The GUIs MSEspice and GNUSpiceGUI help you to navigate the commands to need to perform your simulation. XCircuit and the GEDA tools gschem and gnetlist offer integrating schematic capture and simulation. KiCad offers a complete design environment for electronic circuits. Xschem focusses on IC design, supporting all the open source PDKs.
+
+## 14.9.1 KiCad \{#kicad}
+
+[KiCad](https://www.kicad.org/) is a cross platform and open source electronics design automation suite. Its schematic editor Eeschema fully integrates shared ngspice (see Chapt. [15](../ngspice-as-shared-library-or-dynamic-link-library/index.mdx)) as the simulation tool. The target audience is PCB circuit designers, using discrete devices, ICs and passives. On the ngspice web pages there is a [tutorial](https://ngspice.sourceforge.io/ngspice-eeschema.html) available which presents an introduction to using ngspice from within KiCad. Simulation examples are presented at [KiCad/ngspice simulation examples 1](https://forum.kicad.info/t/simulation-examples-for-kicad-eeschema-ngspice/34443) and [KiCad/ngspice simulation examples 2](https://forum.kicad.info/t/more-simulation-examples-for-kicad-eeschema-ngspice/45546).
+
+## 14.9.2 Xschem \{#xschem}
+
+[Xschem](https://xschem.sourceforge.io/stefan/index.html) is a schematic capture program, it allows to create a hierarchical representation of circuits with a top down approach . By focusing on interconnections, hierarchy and properties a complex system (IC) can be described in terms of simpler building blocks. A VHDL, Verilog or ngspice netlist can be generated from the drawn schematic, allowing the simulation of the circuit. The target audience is IC designers, especially the open source PDKs from Skywater, Google and IHP are supported. An excellent [video](https://www.youtube.com/watch?v=bYbkz8FXnsQ) introduces the design and simulation of a CMOS comparator.
+
+## 14.9.3 Qucs-S \{#qucs-s}
+
+[Qucs-S](https://ra3xdh.github.io/) is a circuit simulation program based on the Qucs circuit simulator. The "S" letter indicates SPICE. The purpose of the Qucs-S project is to use free SPICE circuit simulation kernels with the GUI based on Qt toolkit. It merges the power of SPICE and the simplicity of the Qucs GUI. Qucs-S is not a simulator by itself, but it requires to use an external simulation backend, e.g. ngspice, with it. Quc-S is strong when simulating RF devices and circuits.
+
+## 14.9.4 GNU Spice GUI \{#gnu-spice-gui}
+
+A GUI, to be found at [https://sourceforge.net/projects/gspiceui/](https://sourceforge.net/projects/gspiceui/). It aids in viewing, modifying, and simulating SPICE CIRCUIT files.
+
+## 14.9.5 XCircuit \{#xcircuit}
+
+CYGWIN and especially Linux users may find [XCircuit](http://opencircuitdesign.com/xcircuit/) valuable to establish a development flow including [schematic capture](http://opencircuitdesign.com/xcircuit/tutorial/tutorial2.html) and circuit simulation.
+
+## 14.9.6 NyanCAD Mosaic \{#nyancad-mosaic}
+
+Mosaic is a web-based tool for designing and simulating analog integrated circuits. It focuses on a modern, easy to use interface, instant design feedback, design reuse, verification, and automation. ngspice is supported as simulator.
+
+[https://nyancad.com/docs/](https://nyancad.com/docs/)
+
+[https://github.com/NyanCAD/Mosaic](https://github.com/NyanCAD/Mosaic)
+
+## 14.9.7 MSEspice \{#msespice}
+
+A [graphical front end](https://sourceforge.net/projects/mseuniverse/) to ngspice, using the Free Pascal cross platform RAD environment [MSEide+MSEgui](https://mseide-msegui.sourceforge.io/).
+
+## 14.9.8 GNU Octave \{#gnu-octave}
+
+[GNU Octave](https://octave.org/) is a high-level language, primarily intended for numerical computations. An interface to ngspice is available [here](https://www.dsprelated.com/showarticle/707.php).

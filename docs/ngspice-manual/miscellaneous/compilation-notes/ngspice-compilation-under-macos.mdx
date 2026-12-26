@@ -1,0 +1,42 @@
+---
+title: "28.3 Ngspice Compilation under macOS"
+sidebar_label: "28.3 Ngspice Compilation under macOS"
+sidebar_position: 4
+custom_edit_url: null
+---
+
+## 28.3.1 Compiling with Apple M2 \{#compiling-with-apple-m2}
+
+Compiling on a MAC mini with Apple M2 chip and Sequoia 15.6.1 has been tested:
+
+Install
+
+- xcode command line tools,
+
+Install from [Homebrew](https://brew.sh/):
+
+- libtool. autoconf, automake, readline
+- ngspice (this provides a lot of dependencies, so it helps with the overall install)
+- gnuplot
+- bison 3.8.2
+- m4
+- XQuartz
+- ncurses
+- libsndfile
+- libsamplerate
+
+Install from [mac.r-project.org](https://mac.r-project.org/)
+
+- openMP
+
+Setting some paths in front of the path variable may be required (e.g. for bison, m4 ...). Two new compile scripts are provided with ngspice:
+
+`compile_macos_clang_M2.sh` and `compile_macos_clang_M2_shared.sh.`
+
+## 28.3.2 Older Macs with Intel processors \{#older-macs-with-intel-processors}
+
+For Intel based Macs the scripts `compile_macos_gcc.sh` (gcc from Homebrew, with OpenMP), `compile_macos_clang.sh` (Apple clang, without OpenMP) and `compile_macos_shared.sh` (shared library) are provided. They have last been tested under Big Sur (macOS 11).
+
+ngspice is also available from MacPorts, Homebrew or Fink, partially as source code, partially as an executable. ngspice from Homebrew for example currently does not offer the graphics interface to X11 (thus not needing the above mentioned Quartz installation and X11 runtime libraries).
+
+Currently no work has been done to create a package and have the package certified by Apple.

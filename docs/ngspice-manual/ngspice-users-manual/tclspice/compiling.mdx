@@ -1,0 +1,74 @@
+---
+title: "16.6 Compiling"
+sidebar_label: "16.6 Compiling"
+sidebar_position: 7
+custom_edit_url: null
+---
+
+## 16.6.1 Linux \{#linux}
+
+Get tcl8.4 from your distribution. You will need the blt plotting package (compatible to the old tcl 8.4 only) from [here](http://sourceforge.net/projects/blt/files/BLT/BLT%202.4z/). See also the actual [blt wiki](http://wiki.tcl.tk/199).
+
+```bash
+./configure --with-tcl ..
+make
+sudo make install
+```
+
+## 16.6.2 MS Windows \{#ms-windows}
+
+Can be done, but is tedious. Here it is described by a procedure on Windows 7, 64 Bit Home Edition.
+
+### 16.6.2.1 Downloads \{#downloads}
+
+download tcl8.6b2-src.zip from http://www.tcl.tk/software/tcltk/download.html
+
+download tk8.6b2-src.zip
+
+download blt from http://ngspice.sourceforge.net/experimental/blt2.4z.7z
+
+expand all to d:\\software
+
+### 16.6.2.2 Tcl \{#tcl}
+
+double click on D:\\software\\tcl8.6b2\\win\\tcl.dsw
+
+convert to MS Visual Studio 2008 project
+
+select release or debug
+
+create tcl as tcl86t.dll.
+
+### 16.6.2.3 Tk \{#tk}
+
+edit D:\\software\\tk8.6b2\\win\\buildall.vc.bat
+
+line 31 to
+
+call C:\\Program Files (x86)\\Microsoft Visual Studio 9.0\\VC\\vcvarsall.bat
+
+line 53 to
+
+```spice
+if "%TCLDIR%" == "" set TCLDIR=..\..\tcl8.6b2
+```
+
+open cmd window
+
+cd to
+
+d:\\software\\tk8.6b2\\win>
+
+then
+
+d:\\software\\tk8.6b2\\win> buildall.vc.bat debug
+
+tk will be made as tk86t.dll, in addition wish86t.exe is generated.
+
+### 16.6.2.4 blt \{#blt}
+
+blt source files have been downloaded from the [blt web page](ftp://www.sourceforge.net/projects/blt/files/BLT2.4z.tar.gz) and modified for compatibility with TCL8.6. To facilitate making blt24.dll, the modified source code is available as a [7z compressed file](http://ngspice.sourceforge.net/experimental/blt2.4z.7z), including a project file for MS Visual Studio 2008.
+
+### 16.6.2.5 tclspice \{#tclspice}
+
+ngspice is compiled and linked into a dll called spice.dll that may be loaded by wish86t.exe. MS Visual Studio 2008 is the compiler applied. A project file may be downloaded as a [7z compressed file](http://ngspice.sourceforge.net/experimental/visualc-tcl.7z). Expand this file in the ngspice main directory. The links to tcl and tk are hard-coded, so both have to be installed in the places described above (d:\\software\\...). spice.dll may be generated in Debug, Release or ReleaseOMP mode.

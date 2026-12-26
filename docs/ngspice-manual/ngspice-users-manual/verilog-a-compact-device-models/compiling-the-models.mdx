@@ -1,0 +1,18 @@
+---
+title: "9.3 Compiling the models"
+sidebar_label: "9.3 Compiling the models"
+sidebar_position: 4
+custom_edit_url: null
+---
+
+Verilog-A compact models are available from the Si2 CMC page or from the model developers, e.g. [BSIM from UC Berkeley](https://bsim.berkeley.edu/models/), [HiSIM from Hiroshima University](https://www.hisim.hiroshima-u.ac.jp/index.php?id=87), [PSP from CEA-Leti](https://www.cea.fr/cea-tech/leti/pspsupport/Pages/Welcome.aspx) or [HICUM from TU Dresden](https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html). Not all of them comply with the LRM (e.g. PSP102, EKV2.6).
+
+The github repository [VA-Models](https://github.com/dwarning/VA-Models) assembles most of the publicly available models, checked against the LRM 2.4 and prepared for ngspice, with a script to compile all of them and with example netlists. It is the recommended starting point. As a backup, the older collection [VAforOSDI.7z](https://sourceforge.net/projects/ngspice/files/ng-spice-rework/39/VAforOSDI.7z) from the ngspice-39 release directory contains the models and compile scripts for the examples distributed with ngspice.
+
+A single model is compiled by
+
+```text
+openvaf-r bsimbulk.va
+```
+
+which yields the shared library `bsimbulk.osdi`. `openvaf-r --help` lists the options of the compiler.

@@ -1,0 +1,52 @@
+---
+title: "2.3 Circuit elements (device instances)"
+sidebar_label: "2.3 Circuit elements (device instances)"
+sidebar_position: 4
+custom_edit_url: null
+---
+
+import Anchor from '../../_anchor.js';
+
+Each element in the circuit is a device instance specified by an **instance line** that contains:
+
+- the element instance name,
+- the circuit nodes to which the element is connected,
+- and the values of the parameters that determine the electrical characteristics of the element.
+
+The first letter of the element instance name specifies the element type. The format for the ngspice element types is given in the following manual chapters, e.g. BZZZZ. The tokens `XXXXXXX`, `YYYYYYY`, and `ZZZZZZZ` denote arbitrary alphanumeric strings.
+
+For example, a resistor instance name must begin with the letter `R` and can contain one or more characters. Hence, `R`, `R1`, `RSE`, `ROUT`, and `R3AC2ZY` are valid resistor names. Details of each type of device are supplied in a following section [3](../circuit-elements-and-models/index.mdx). Table [2.2](#tab-ngspice-element-types) lists the element types available in ngspice, sorted by their first letter.
+
+**Table 2.2:** <Anchor id="tab-ngspice-element-types" />ngspice element types
+
+| First letter | Element description | Comments, links |
+| :---: | :---: | :---: |
+| A | XSPICE code model | [8](../mixed-mode-and-behavioral-modeling-with-xspice/index.mdx)<br />analog ([8.2](../mixed-mode-and-behavioral-modeling-with-xspice/analog-models.mdx))<br />digital ([8.4](../mixed-mode-and-behavioral-modeling-with-xspice/digital-models.mdx))<br />mixed signal ([8.3](../mixed-mode-and-behavioral-modeling-with-xspice/hybrid-models.mdx)) |
+| B | Behavioral (arbitrary) source | [5.1](../non-linear-dependent-sources-behavioral-sources/bxxxx-nonlinear-dependent-source-asrc.mdx) |
+| C | Capacitor | [3.3.6](../circuit-elements-and-models/elementary-devices.mdx#subsec-capacitors) |
+| D |  | [7](../device-models/index.mdx) |
+| E | Voltage-controlled voltage source (VCVS) | linear ([4.2.2](../voltage-and-current-sources/linear-dependent-sources.mdx#subsec-exxxx-linear-voltage-controlled)), <br />non-linear ([5.2](../non-linear-dependent-sources-behavioral-sources/exxxx-non-linear-voltage-source.mdx)) |
+| F | Current-controlled current source (CCCs) | linear ([4.2.3](../voltage-and-current-sources/linear-dependent-sources.mdx#subsec-fxxxx-linear-current-controlled)) |
+| G | Voltage-controlled current source (VCCS) | linear ([4.2.1](../voltage-and-current-sources/linear-dependent-sources.mdx#subsec-gxxxx-linear-voltage-controlled)), <br />non-linear ([5.3](../non-linear-dependent-sources-behavioral-sources/gxxxx-non-linear-current-source.mdx)) |
+| H | Current-controlled voltage source (CCVS) | linear ([4.2.4](../voltage-and-current-sources/linear-dependent-sources.mdx#subsec-hxxxx-linear-current-controlled)) |
+| I | Current source | [4.1](../voltage-and-current-sources/independent-sources-for-voltage-or-current.mdx) |
+| J | Junction field effect transistor (JFET) | [7.4](../device-models/jfets.mdx) |
+| K | Coupled (Mutual) Inductors | [3.3.12](../circuit-elements-and-models/elementary-devices.mdx#subsec-coupled-mutual-inductors) |
+| L | Inductor | [3.3.10](../circuit-elements-and-models/elementary-devices.mdx#subsec-inductors) |
+| M | Metal oxide field effect transistor (MOSFET) | [7.6](../device-models/mosfets.mdx) <br />BSIM3 ([7.6.3.3](../device-models/mosfets.mdx#subsubsec-bsim3-model)) <br />BSIM4 ([7.6.3.4](../device-models/mosfets.mdx#subsubsec-bsim4-model)) |
+| N | Verilog-A Compact Device Models | [9](../verilog-a-compact-device-models/index.mdx) |
+| O | Lossy transmission line | [6.2](../transmission-lines/lossy-transmission-lines.mdx) |
+| P | Coupled multiconductor line (CPL) | [6.4.2](../transmission-lines/kspice-lossy-transmission-lines.mdx#subsec-coupled-multiconductor-line) |
+| Q | Bipolar junction transistor (BJT) | [7.3](../device-models/bjt.mdx) |
+| R | Resistor | [3.3.1](../circuit-elements-and-models/elementary-devices.mdx#subsec-resistors) |
+| S | Switch (voltage-controlled) | [3.3.15](../circuit-elements-and-models/elementary-devices.mdx#subsec-switches) |
+| T | Lossless transmission line | [6.1](../transmission-lines/lossless-transmission-lines.mdx) |
+| U | Uniformly distributed RC line | [6.3](../transmission-lines/uniform-distributed-rc-lines.mdx)\* |
+| U | Basic digital building blocks using XSPICE | [10](../digital-device-models/index.mdx)\* |
+| V | Voltage source | [4.1](../voltage-and-current-sources/independent-sources-for-voltage-or-current.mdx) |
+| W | Switch (current-controlled) | [3.3.15](../circuit-elements-and-models/elementary-devices.mdx#subsec-switches) |
+| X | Subcircuit | [2.6.3](./subckt-subcircuits.mdx#subsec-subcircuit-calls) |
+| Y | Single lossy transmission line (TXL) | [6.4.1](../transmission-lines/kspice-lossy-transmission-lines.mdx#subsec-single-lossy-transmission) |
+| Z | Metal semiconductor field effect transistor (MESFET) | [7.5](../device-models/mesfets.mdx) |
+
+\*) For a disambiguation see chapter [10.1.3](../digital-device-models/u-devices-basic-digital-building-blocks.mdx#subsec-urc-transmission-line).

@@ -1,0 +1,25 @@
+---
+title: "13.10 Using shell variables"
+sidebar_label: "13.10 Using shell variables"
+sidebar_position: 11
+custom_edit_url: null
+---
+
+You may use the `shell` command ([13.5.80](./commands.mdx#subsec-shell-call-the)) to execute a command in the shell. Its return value is printed at the ngspice prompt.
+
+Example:
+
+```spice
+shell echo $HOME
+/home/holger
+```
+
+The following is valid only if you are working with ngspice as a console app (Linux, Cygwin). In interactive mode or from a .control section you may transfer the return of a command from the shell into an ngspice variable by backquote or backtick substitution. Any text between backquotes is replaced by the result of executing the text as a command to the shell.
+
+Example:
+
+```spice
+set myvar2=`/bin/bash -c "echo $HOME"`
+echo $myvar2
+/home/holger
+```

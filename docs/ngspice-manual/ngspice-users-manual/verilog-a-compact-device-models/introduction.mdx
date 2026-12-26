@@ -1,0 +1,8 @@
+---
+title: "9.1 Introduction"
+sidebar_label: "9.1 Introduction"
+sidebar_position: 2
+custom_edit_url: null
+---
+
+New compact device models are released as Verilog-A code, an analog subset of Verilog-AMS. Well-known examples are BSIM-BULK, BSIM-CMG, PSP, HiSIM or HICUM. The [Si2 CMC web page](https://si2.org/standard-models/) lists more than 20 publicly available models, covering SOI, FinFET, multi-gate and high voltage MOS transistors, SiGe bipolar transistors, HEMTs, diodes and resistors. ngspice makes them available by its integrated OSDI interface: the OpenVAF compiler translates the Verilog-A code into a shared library, which ngspice loads at runtime. User-defined Verilog-A models may be compiled and loaded as well. Linux and MS Windows are supported, OpenVAF is not available for macOS. OSDI and OpenVAF have originally been developed by SemiMod GmbH.

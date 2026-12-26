@@ -1,0 +1,47 @@
+---
+title: "28.4 Building ngspice with CMake"
+sidebar_label: "28.4 Building ngspice with CMake"
+sidebar_position: 5
+custom_edit_url: null
+---
+
+Besides the GNU build process and the MS Visual Studio project files, ngspice may be built with CMake (version 3.20 or newer, with MS Visual Studio 3.30 or newer) on Linux, macOS and MS Windows (MSYS2/MINGW, MS Visual Studio). CMake never builds in the source directory: all files are created in a build directory, and deleting this directory removes the build completely.
+
+The file `README-CMAKE.md` in the ngspice main directory lists the required packages for each operating system, all options and hints for troubleshooting.
+
+## 28.4.1 Linux, macOS and MSYS2 \{#linux-macos-and-msys2}
+
+```bash
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+$ cmake --build build -j8
+$ ctest --test-dir build -j8
+$ sudo cmake --install build
+```
+
+The first command configures, the second compiles, the third runs the regression tests (like `make check`), the fourth installs. Under MSYS2 use the UCRT64 or MINGW64 shell and omit `sudo`. Adding `-G Ninja` to the first command makes compiling faster, if ninja is installed.
+
+## 28.4.2 MS Visual Studio \{#ms-visual-studio}
+
+```bash
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release
+cmake --install build --config Release
+```
+
+With Visual Studio the configuration (`Release` or `Debug`) is selected when compiling and has to be given to each command with `--config`. Instead of the second command, `build\ngspice.sln` may be opened in Visual Studio.
+
+winflexbison, the FFTW DLL package and, optionally, libsndfile and libsamplerate are expected next to the ngspice directory, as with the Visual Studio project files (see section [28.2.1](./ngspice-compilation-under-windows-os.mdx#subsec-make-ngspice-with-1)).
+
+## 28.4.3 Options and installation \{#options-and-installation}
+
+Options are given when configuring, for example
+
+```bash
+$ cmake -S . -B build -DNGSPICE_ENABLE_CIDER=ON -DCMAKE_INSTALL_PREFIX=$HOME/ngspice
+```
+
+They correspond to the configure options of section [28.1.8.1](./ngspice-installation-under-linux-and-other-unixes.mdx#subsec-options-specific-to), e.g. `NGSPICE_ENABLE_CIDER` to `--enable-cider` and `NGSPICE_BUILD_SHARED` to `--with-ngshared`. Under MS Windows `-DNGSPICE_WINGUI=OFF` gives the console version. `cmake -LH build` lists all options with their current values.
+
+The default installation directory is `/usr/local`, under MS Windows `C:\Spice64`. Another one has to be given when configuring with `CMAKE_INSTALL_PREFIX`, because it is compiled into ngspice and written into spinit. An installation under MS Windows may be moved later: the paths to spinit and the code models are relative to ngspice.exe.
+
+The regression tests under MS Windows need the console version (`-DNGSPICE_WINGUI=OFF`).

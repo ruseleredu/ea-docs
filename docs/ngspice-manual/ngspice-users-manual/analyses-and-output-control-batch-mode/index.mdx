@@ -1,0 +1,40 @@
+---
+title: "11 Analyses and Output Control (batch mode)"
+sidebar_label: "11 Analyses and Output Control (batch mode)"
+sidebar_position: 14
+custom_edit_url: null
+---
+
+The command lines described in this chapter are used to specify analyses and outputs within the circuit description file. They start with a ‘`.`' (dot commands). Specifying analyses and plots (or tables) in the input file with dot commands is used with batch runs. Batch mode is entered when either the **`-b`** option is given upon starting ngspice
+
+```bash
+ngspice -b -r rawfile.raw circuitfile.cir
+```
+
+or when the default input source is redirected from a file (see also Chapt. [12.4.1](../starting-ngspice/starting-options.mdx#subsec-batch-mode)).
+
+```bash
+ngspice < circuitfile.cir
+```
+
+In batch mode, the analyses specified by the control lines in the input file (e.g. `.ac`, `.tran`, etc.) are immediately executed. If the **`-r`** rawfile option is given then all data generated is written to a ngspice rawfile. The rawfile may later be read by the interactive mode of ngspice using the load command (see [13.5.47](../interactive-interpreter/commands.mdx#subsec-load-load-rawfile)). In this case, the `.save` line (see [11.6](./batch-output.mdx)) may be used to record the value of internal device variables (see Appendix, Chapt. [27](../../miscellaneous/model-and-device-parameters/index.mdx)).
+
+If a rawfile is not specified, then output plots (in ‘line-printer’ form) and tables can be printed according to the `.print`, `.plot`, and `.four` control lines, described in Chapt. [11.6](./batch-output.mdx).
+
+If ngspice is started in interactive mode (see Chapt. [12.4.2](../starting-ngspice/starting-options.mdx#subsec-interactive-mode)), like
+
+```bash
+ngspice circuitfile.cir
+```
+
+and no control section (`.control` ... `.endc`, see [12.4.3](../starting-ngspice/starting-options.mdx#subsec-interactive-mode-with)) is provided in the circuit file, the dot commands are not executed immediately, but are waiting for manually receiving the command run.
+
+## Contents \{#contents}
+
+- [11.1 Simulator Variables (.options)](./simulator-variables-options.mdx)
+- [11.2 Initial Conditions](./initial-conditions.mdx)
+- [11.3 Analyses](./analyses.mdx)
+- [11.4 Measurements after AC, DC and Transient Analysis](./measurements-after-ac-dc-and-transient-analysis.mdx)
+- [11.5 Safe Operating Area (SOA) warning messages](./safe-operating-area-soa-warning-messages.mdx)
+- [11.6 Batch Output](./batch-output.mdx)
+- [11.7 Measuring current through device terminals](./measuring-current-through-device-terminals.mdx)

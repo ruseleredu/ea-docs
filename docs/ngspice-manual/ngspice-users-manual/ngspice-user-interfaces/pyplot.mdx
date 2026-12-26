@@ -1,0 +1,75 @@
+---
+title: "14.8 pyplot"
+sidebar_label: "14.8 pyplot"
+sidebar_position: 9
+custom_edit_url: null
+---
+
+The command pyplot renders simulated vectors with matplotlib — a Python counterpart to the existing gnuplot ([14.7](./gnuplot.mdx)) command. Python, numpy and matplotlib need to be installed.
+
+General Form:
+
+```spice
+pyplot <file> <plot expressions...>
+```
+
+Like gnuplot, the first word is the output file base name and the rest are ordinary plot expressions (the same syntax plot accepts). pyplot writes a \<file>.data table and a \<file>.py matplotlib script and runs Python on it:
+
+Usage:
+
+```spice
+.control
+run
+pyplot rc v(out) v(in) ; opens an interactive matplotlib window
+.endc
+```
+
+The output file name may be omitted, as the vectors to be plotted are auto-detected.
+
+Two set variables control it:
+
+• `pyplot_terminal=png` — render headless (matplotlib's Agg backend) to \<file>.png instead of opening a window. Ideal for batch/-b runs and CI.
+
+• `pyplot_python=<interp>` — the Python interpreter to run (default python3).
+
+Stacked subplots and matplotlib style sheets are supported, both driven by set variables.
+
+`set pyplot_subplots=N` — stacked panels
+
+By default pyplot draws every trace on one axis. Setting pyplot\_subplots=N lays the traces out as stacked subplots sharing the x-axis, N traces per panel:
+
+```spice
+set pyplot_subplots=1
+pyplot v(in) v(a) v(b) ; three stacked panels, one trace each
+set pyplot_subplots=2
+pyplot v(a) v(b) v(c) v(d) ; two panels, two traces each
+```
+
+The number of panels is `ceil(numtraces / N)`; the x-label appears on the bottom panel, the title becomes the figure's subtitle, and each panel gets its own grid, log scaling, limits, and legend. 0 (or unset) is the original single-axis behaviour.
+
+![pyplot, four stacked panels, one trace each](../../img/pyplot.png)
+
+**Figure 14.5:** pyplot, four stacked panels, one trace each
+
+Example usage:
+
+```spice
+.control
+tran 10n 1000n
+set pyplot_subplots=1
+pyplot Vin out1 out2 out3 title 'no. 4'
+.endc
+```
+
+Note on vs: In command plot, vs already selects the x-axis vector (plot y vs x), and pyplot goes through the same plotit() expression parser — so vs is not a panel separator. Multi-panel layout is chosen with `set pyplot_subplots` instead.
+
+`set pyplot_style=<name>` — matplotlib style sheets
+
+pyplot\_style applies a matplotlib style sheet to the whole figure, e.g. ggplot, bmh, seaborn-v0\_8. The short name dark aliases matplotlib's dark\_background:
+
+```spice
+set pyplot_style=dark
+pyplot v(out) ; dark theme
+```
+
+An unrecognised style name is ignored (wrapped in try/except) rather than aborting the plot.

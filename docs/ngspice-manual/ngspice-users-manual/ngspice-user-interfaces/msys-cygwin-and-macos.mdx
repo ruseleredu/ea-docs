@@ -1,0 +1,13 @@
+---
+title: "14.4 MSYS, CygWin and MacOS"
+sidebar_label: "14.4 MSYS, CygWin and MacOS"
+sidebar_position: 5
+custom_edit_url: null
+---
+
+The these interfaces are similar to the Linux interface ([14.3](./linux.mdx)), i.e. console input and X11 graphics output. Install [XQuartz](https://www.xquartz.org/) for X11 on MacOS. To avoid the warning of a missing graphical user interface on Windows, you may have to start the X11 window manager by issuing these commands from the CygWin window before starting ngspice.
+
+```bash
+$ export DISPLAY=:0.0
+$ xwin -multiwindow -clipboard &
+```

@@ -1,0 +1,43 @@
+---
+title: "6.3 Uniform Distributed RC Lines"
+sidebar_label: "6.3 Uniform Distributed RC Lines"
+sidebar_position: 4
+custom_edit_url: null
+---
+
+General form:
+
+```spice
+UXXXXXXX n1 n2 n3 mname l=len <n=lumps>
+```
+
+Examples:
+
+```spice
+U1 1 2 0 URCMOD L=50U
+.model URCMOD URC CPERL=100p RPERL=100k FMAX=10G
+
+URC2 1 12 2 UMODL l=1MIL N=6
+```
+
+**`n1`** and **`n2`** are the two element nodes the RC line connects, while **`n3`** is the node the capacitances are connected to. **`mname`** is the model name, **`len`** is the length of the RC line in meters. **`lumps`**, if specified, is the number of lumped segments to use in modeling the RC line (see the model description for the action taken if this parameter is omitted).
+
+## 6.3.1 Uniform Distributed RC Model (URC) \{#uniform-distributed-rc-model-urc}
+
+The URC model is derived from a model proposed by L. Gertzberg in 1974. The model is accomplished by a subcircuit type expansion of the URC line into a network of lumped RC segments with internally generated nodes. The RC segments are in a geometric progression, increasing toward the middle of the URC line, with $K$ as a proportionality constant. The number of lumped segments used, if not specified for the URC line device, is determined by the following formula:
+
+$$
+N=\frac{\log\left|F_{{\mathrm{max}}}\frac{R}{L}\frac{C}{L}2\pi L^{2}\left|\frac{(K-1)}{K}\right|^{2}\right|}{\log K}
+\tag{6.1}
+$$
+
+The URC line is made up strictly of resistor and capacitor segments unless the **`ISPERL`** parameter is given a nonzero value, in which case the capacitors are replaced with reverse biased diodes with a zero-bias junction capacitance equivalent to the capacitance replaced, and with a saturation current of **`ISPERL`** amps per meter of transmission line and an optional series resistance equivalent to **`RSPERL`** ohms per meter.
+
+| Name | Parameter | Units | Default | Example | Area |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| K | Propagation Constant | - | 1.5 | 1.2 | - |
+| FMAX | Maximum Frequency of interest | $Hz$ | 1.0 G | 6.5 Meg | - |
+| RPERL | Resistance per unit length | $\tfrac{\Omega}{m}$ | 1000 | 10 | - |
+| CPERL | Capacitance per unit length | $\tfrac{F}{m}$ | 10e-15 | 1 p | - |
+| ISPERL | Saturation Current per unit length | $\tfrac{A}{m}$ | 0 | - | - |
+| RSPERL | Resistance per unit length | $\tfrac{\Omega}{m}$ | 0 | - | - |

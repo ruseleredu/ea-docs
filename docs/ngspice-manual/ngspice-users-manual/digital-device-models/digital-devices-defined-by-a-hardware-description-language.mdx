@@ -1,0 +1,104 @@
+---
+title: "10.3 Digital devices defined by a Hardware Description Language"
+sidebar_label: "10.3 Digital devices defined by a Hardware Description Language"
+sidebar_position: 4
+custom_edit_url: null
+---
+
+Ngspice can make a digital device from a description in a Hardware Description Language, such as Verilog or VHDL. There are several ways that can be done, including running the HDL code in a separate process, or compiling directly to a partial netlist. The current Ngspice source code and binary packages also have support for three more direct methods: HDL files may be compiled by either [Verilator](https://www.veripool.org/verilator/), [Icarus Verilog](https://steveicarus.github.io/iverilog/) or [GHDL](http://ghdl.free.fr/) and the output file may be loaded into an instance of the d\_cosim XSPICE code model ([8.4.25](../mixed-mode-and-behavioral-modeling-with-xspice/digital-models.mdx#subsec-d-cosim)). (Warning: using multiple d\_cosim instances in a circuit requires careful planning.)
+
+The steps for using such a digital device are these: write HDL code whose top-level module defines the device behaviour; the HDL file is compiled into a form acceptable by d\_cosim; and the netlist contains device and model lines to include the new device in a circuit. A circuit of this type can only be used for a single simulation before process exit, as previous HDL simulation state may not be cleared, even by `remcirc`.
+
+Another method is to wrap the analog simulation in a dummy HDL module, implemented by Ngspice's shared library, and allow the HDL simulator to control the combined simulation. That method is used [here](https://github.com/themperek/spicebind) and, with additional testbench support, [here](https://vlsida.github.io/cocotbext-ams/).
+
+## 10.3.1 Using Verilator, Verilog, and code model d\_cosim \{#using-verilator-verilog-and-code-model-d-cosim}
+
+When using Verilator, version 4.210 or later is required. The compilation step is not straightforward, as “glue code” must be added to the C++ software created by Verilator's compiler so that it can be attached to a d\_cosim instance. A script is provided to make this step easier:
+
+```bash
+ngspice vlnggen source.v
+```
+
+Ngspice is used to run the script vlnggen, passing the Verilog source file, source.v, as input. The script analyses C++ code output from Verilator and creates additional code to describe the ports of the top-level module. Then all the generated code is compiled. The output will be a shared library/DLL called source.so/source.DLL that may be used in the netlist as:
+
+```spice
+ahdldevice [ inputs ... ] [ outputs ... ]dmod
+.model dmod d_cosim simulation="some/path/source"
+```
+
+Formally, a third list of nodes may be included in the device instance line. If present, they are matched against inout ports of the top-level Verilog module. But Verilator does not fully support inout ports.
+
+Additional arguments to vlnggen may be other HDL source files or options: everything is passed to Verilator. To pass options to Verilator, insert “--” before them to mark the end of ngspice options. Verilator's “--timing” option must be passed this way if delays are used in the Verilog source, so to use time delays in the Verilog source the command may be:
+
+```bash
+ngspice vlnggen -- --timing pwm.v
+```
+
+The output file is named from the first Verilog source file (\*.v) that is listed, or is “verilated.so”/”verilated.DLL”.
+
+For each port type the connected event nodes are assigned to bits of the Verilog ports from left to right, treating ports with multiple bits as big-endian: more significant bits are matched first. If the number of bits of each port type do not match, a warning is issued and extra input or output bits will be matched with any excess inout bits, in either direction.
+
+Example netlist and Verilog code can be found at examples/xspice/verilator, with instructions in README.txt.
+
+## 10.3.2 Using Icarus Verilog, and code model d\_cosim \{#using-icarus-verilog-and-code-model-d-cosim}
+
+Icarus Verilog handles a larger subset of the full SystemVerilog specification than Verilator and compiles primarily into interpereted code. Ngspice includes components to run the interpreter, VVP, inside an instance of the d\_cosim code model. To use this feature, Verilog code is compiled as usual for Icarus Verilog:
+
+```text
+iverilog -o adc adc.v
+```
+
+The output file is in a form that can be executed directly on Unix-like systems or by VVP.EXE on Windows. It may also be included in a co-simulation with Ngspice by including netlist lines like:
+
+```spice
+aivldevice [ inputs ... ] [ outputs ... ][ inouts ... ]dmod
+.model dmod d_cosim simulation="ivlng" sim_args=["adc"]
+```
+
+Here, ports of the top-level Verilog module are matched to ngspice nodes as for Verilator. Additional string values for the sim\_args parameter will be passed to the Verilog simulation as though included in a command line.
+
+The timescale should always be set in Verilog source, even if no delays are used. The reason is that even without delays, VVP seems to schedule output to the next internal clock tick, and SPICE and Verilog times are bound as tight as possible. The precision should be small compared to the expected transient simulation step.
+
+While the user's setup for co-simulation with Icarus Verilog should be simple, the underlying mechanism is somewhat elaborate. In addition to the d\_cosim code model that is included in ngspice's digital.cm dynamic library, three more dynamic libraries are loaded: ivlng.so/.DLL is specified by d\_cosim's “simulation” parameter; it loads libvvp.so/.DLL, the dynamic library version of Icarus Verilog's simulation engine; and that in turn loads ivlng.vpi, a Verilog VPI module. Additionally, libvvp loads the compiled Verilog code, here the file “adc”. The files for ivlng.so/.DLL and ivlng.vpi are built and installed with ngspice. For libvvp to be available, Icarus Verilog must be configured with “–enable-libvvp” before building.
+
+NOTE: At the time of writing, libvvp is not included in standard binary builds, and Icarus Verilog may need to be built from source. Version 13 or later should be used. Suitable binary builds may be found at [https://github.com/gatk555/ngspice-builds/actions](https://github.com/gatk555/ngspice-builds/actions) (login required).
+
+In case of problems, relative or absolute paths to all components can be set as parameters. The lib\_args parameter of d\_cosim can be used to set: path to libvvp.so/.DLL; path to ivlng.vpi; and the path to a VVP log file. Note that null strings are ignored, so if libvvp is on the standard dynamic library search path (as it should be), it may be specified as “libvvp”, but must be set.
+
+Example netlists can be found at examples/xspice/icarus\_verilog, with instructions in README.txt. The Verilog code is shared with the Verilator examples.
+
+## 10.3.3 Using GHDL and code model d\_cosim. \{#using-ghdl-and-code-model-d-cosim}
+
+The open source compiler GHDL translates VHDL source into binary programs or shared libraries. For use with d\_cosim a shared library is generated, using the LLVM back end. (Other GHDL back-ends may work, but have not been tested). To use this method, both an LLVM-based build of GHDL and the C compiler, Clang, should be installed. GHDL Version 6, or later, is required. Suitable GHDL binaries can be found on [GHDL's development site.](https://github.com/ghdl/ghdl/) (A Github login is required for downloading.)
+
+To prepare VHDL source for co-simulation, it must be processed by “`ghdl -a`” (analysis) and combined with compiled source from ghdl\_shim.c, a file included with ngspice. Then the code must be “elaborated” by “`ghdl -e`” to produce a module that d\_cosim can load. In addition, an auxiliary module must be built from included source, using “`ghdl --vpi-compile`” and “`ghdl --vpi-link`”. A script is provided to simplify these steps. If the top-level VHDL entity has the same name as the first source file:
+
+```bash
+ngspice ghnggen name.vhd ...
+```
+
+When entity and file names differ:
+
+```bash
+ngspice -- ghnggen -top top_entity_name file_name.vhd ...
+```
+
+The result will be a dynamic library (.so, .DLL or .dylib) named after the top-level. Apart from “-top”, anything else in the command will be passed to ghdl. In the netlist the VHDL code is accessed as an A-device, with ports mapped as for Verilog:
+
+```spice
+adut [ inputs ... ] [ outputs ... ][ inouts ... ]ghdl_mod
+.model ghdl_mod d_cosim
++simulation="./entity" sim_args=["./entity"]
+```
+
+The sim\_args values are passed to the simulation and may include “-gVariable=value” options to override top-level Generic parameters. A lib\_args parameter may be used to set the explicit path to the auxiliary VP module, ghdlng.vpi. Otherwise it is expected to have been generated in the current directory.
+
+Example netlists can be found at examples/xspice/ghdl, with instructions in README.txt.
+
+## 10.3.4 Using independent processes (e.g. C coded), pipes, and code model d\_process \{#using-independent-processes-e-g-c-coded-pipes-and-code}
+
+Independent processes, e.g. made of C-coded executables, may be integrated into ngspice by using the code model d\_process. A template for using this interface, with C-coded executables and ngspice netlists, is available at examples/xspice/d\_process. The README will give you a detailed description of the procedure. A relatively complex example, a [motor control](https://www.isotel.eu/mixedsim/embedded/motorforce/index.html), has been provided by Uros Platise at Isotel. His d\_process code model has been enhanced to serve also MS Windows and is included in ngspice since version 42.
+
+## 10.3.5 Using Yosys to map digital Verilog onto basic code model cells \{#using-yosys-to-map-digital-verilog-onto-basic-code-model}
+
+Another method to bring HDL code into a ngspice netlists for mixed-signal simulation is to use [Yosys](https://yosyshq.net/yosys/) to compile HDL and map the generated synthesizable cells directly to a ngspice sub-circuit definition using basic XSPICE elements (BUF, NOT, NAND, NOR, DLATCH, DFF). A demonstrator has been developed by Uros Platise at Isotel (see [description](https://www.isotel.eu/mixedsim/intro/prssine.html) and [code](https://github.com/Isotel/mixedsim/tree/master/examples/prssine)).

@@ -1,0 +1,38 @@
+---
+title: "12.17 Tools for debugging a circuit netlist"
+sidebar_label: "12.17 Tools for debugging a circuit netlist"
+sidebar_position: 18
+custom_edit_url: null
+---
+
+This a chapter only in its initial state. Not all circuits will simulate immediately and easily. The netlist may contain a bug. The netlist may be o.k., but then ngspice may not find an operating point. If the operating point has been found, the transient simulation will just yield the famous error message 'transient time step too small'. Unfortumately there are many reasons for failure, on the other hand there is a lot of literature available to traet non-convergence.
+
+So for now there will be listed here only a few 'tools' offered by ngspice to aid debugging.
+
+## 12.17.1 options and initial conditions \{#options-and-initial-conditions}
+
+If ngspice has trouble finding the operating point, setting some initial conditions by adding `.nodeset` ([11.2.1](../analyses-and-output-control-batch-mode/initial-conditions.mdx#subsec-nodeset)) or `.ic` ([11.2.2](../analyses-and-output-control-batch-mode/initial-conditions.mdx#subsec-ic-set-initial)) for critical nodes may help. The variation of some op option parameters may help as well (see [11.1.2](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx#subsec-dc-solution-options)). If there are nodes without dc connection to ground (e.g. two capacitors in series connection), finding the operating point will fail. Here the option RSHUNT may be of help by adding are (typically large) resistor from each node to ground. Convergence may be improved by the RSERIES option that add a (typically small) resistor in series to each inductor.
+
+Transient simulations are governed by another set of options (see [11.1.4](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx#subsec-transient-analysis-options)). Careful variation of the parameters, as described in the literature, may enable convergence in incritical situations (not guaranteed, however).
+
+## 12.17.2 set debug \{#set-debug}
+
+If set in .spiceinit (or spice.rc), the command `set debug` will yield an analysis of each command which is run from .spiceinit and .control.
+
+## 12.17.3 set ngdebug \{#set-ngdebug}
+
+The command `set ngdebug`, if set in .spiceinit (spice.rc) provides some additional warning messages. If ngspice has write access to the current directory, 3 or 4 files are saved to that directory, showing the netlist at specific stages during parsing. Each file contain two parts, the netlist without comment lines, followed by the same netlist including all comment lines. `debug-out.txt` is available after pre-processing the netlist. `debug-out2.txt` shows the netlist after parameter and subcircuit expansion. `debug-out3.txt` lists the final netlist. debug-out-mc.txt is issued, when the netlist is reloaded after a `reset` or `mc_source` command.
+
+During a transient simulation a vector 'speedcheck' is generated in the current tran plot. The independent variable is the scale vector 'time', the dependent variable is the wall clock time with a resolution of about 100 ms. So you may monitor the simulation progress of a (lengthy) transient simulation and detect critical (simulated) times where the simulation may be slowed down.
+
+Another vector 'deltacheck' is generated in the current tran plot. The independent variable is again the scale vector 'time', the dependent variable is the time delta between the accepted time points. This is another way to monitor the simulation progress of a transient simulation and allows to detect critical circuit conditions (e.g. when small deltas are clustered at a specific time step).
+
+When ngspice is used as a shared library ([15](../ngspice-as-shared-library-or-dynamic-link-library/index.mdx)), the complete netlist sent to ngspice by the calling process is returned to the caller by the callback function `printfcn`. Also return each command received by the caller.
+
+## 12.17.4 miscellaneous \{#miscellaneous}
+
+Debugging the equations of a **B source** are described in chapt. [5.4](../non-linear-dependent-sources-behavioral-sources/debugging-a-behavioral-source.mdx).
+
+Compiling ngspice with the ./configure flag `--enable-ftedebug` or (for MS Visual Studio: adding a preprocessor flag `FTEDEBUG`) will enable some additional warning messages.
+
+Compiling ngspice with the ./configure flag `--enable-stepdebug` or (for MS Visual Studio: adding a preprocessor flag `STEPDEBUG`) yields a very powerful tool for analysing the steps of a transient simulation. The amount of messages printed however is overwhelming and may be interpreted by an insider only.

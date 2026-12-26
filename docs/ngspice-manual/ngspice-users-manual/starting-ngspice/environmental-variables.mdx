@@ -1,0 +1,30 @@
+---
+title: "12.7 Environmental variables"
+sidebar_label: "12.7 Environmental variables"
+sidebar_position: 8
+custom_edit_url: null
+---
+
+## 12.7.1 Ngspice specific variables \{#ngspice-specific-variables}
+
+- **`SPICE_LIB_DIR`** default: /usr/local/share/ngspice (Linux, CYGWIN), C:\\Spice\\share\\ngspice (Windows)
+- **`SPICE_EXEC_DIR`** default: /usr/local/bin (Linux, CYGWIN), C:\\Spice\\bin (Windows)
+- **`SPICE_BUGADDR`** default: https://ngspice.sourceforge.io/bugrep.html<br />Where to send bug reports on ngspice.
+- **`SPICE_EDITOR`** default: vi (Linux, CYGWIN), notepad.exe (MINGW, Visual Studio) <br />Set the editor called in the **edit** command. Always overrides the EDITOR env. variable.
+- **`SPICE_ASCIIRAWFILE`** default: 0 <br />Format of the rawfile. 0 for binary, and 1 for ascii.
+- **`SPICE_NEWS`** default: \$SPICE\_LIB\_DIR/news <br />A file that is copied verbatim to stdout when ngspice starts in interactive mode.
+- **`SPICE_HELP_DIR`** default: \$SPICE\_LIB\_DIR/helpdir<br />Help directory, not used in Windows mode
+- **`SPICE_HOST`** default: empty string<br />Used in the **rspice** command (probably obsolete, to be documented)
+- **`SPICE_SCRIPTS`** default: \$SPICE\_LIB\_DIR/scripts <br />In this directory the spinit file will be searched.
+- **`SPICE_PATH`** default: \$SPICE\_EXEC\_DIR/ngspice<br />Used in the **aspice** command (probably obsolete, to be documented)
+- **`NGSPICE_MEAS_PRECISION`** default: 5<br />Sets the number of digits if output values are printed by the **meas(ure)** command.
+- **`SPICE_NO_DATASEG_CHECK`** default: undefined <br />If defined, will suppress memory resource info (probably obsolete, not used on Windows or where the /proc information system is available.)
+- **`NGSPICE_INPUT_DIR`** default: undefined <br />If defined, using a valid directory name, will add the given directory to the search path when looking for input files (\*.cir, \*.inc, \*.lib).
+- **`NGSPICE_OSDI_DIR`** default: undefined <br />If defined, using a valid directory name, will add the given directory to the search path when looking for Verilog-A model shared library files (\*.osdi).
+- **`SPICE_USERINIT_DIR`** default: undefined <br />If defined, using a valid directory name, this is the first place to search for the user-defined initialization file .spiceinit (or spice.rc). The search sequence then following is: current directory, HOME directory, USERPROFILE directory
+
+## 12.7.2 Common environment variables \{#common-environment-variables}
+
+```text
+TERM LINES COLS DISPLAY HOME PATH EDITOR SHELL POSIXLY_CORRECT
+```

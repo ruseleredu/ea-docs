@@ -1,0 +1,266 @@
+---
+title: "25.1 Preprocessor Error Messages"
+sidebar_label: "25.1 Preprocessor Error Messages"
+sidebar_position: 2
+custom_edit_url: null
+---
+
+The following is a list of error messages that may be encountered when invoking the directory-creation and code modeling preprocessor tools. These are listed individually, and explanations follow the name/listing.
+
+```text
+Usage: cmpp [-ifs] [-mod [<filename>]] [-lst]
+```
+
+The Code Model Preprocessor (cmpp) command was invoked incorrectly.
+
+```text
+ERROR - Too few arguments
+```
+
+The Code Model Preprocessor (cmpp) command was invoked with too few arguments.
+
+```text
+ERROR - Too many arguments
+```
+
+The Code Model Preprocessor (cmpp) command was invoked with too many arguments.
+
+```text
+ERROR - Unrecognized argument
+```
+
+The Code Model Preprocessor (cmpp) command was invoked with an invalid argument.
+
+```text
+ERROR - File not found: s<filename>
+```
+
+The specified file was not found, or could not be opened for read access.
+
+```text
+ERROR - Line <line number> of <filename> exceeds XX characters
+```
+
+The specified line was too long.
+
+```text
+ERROR - Pathname on line <line number> of <filename>
+        exceeds XX characters.
+```
+
+The specified line was too long.
+
+```text
+ERROR - No pathnames found in file: <filename>
+```
+
+The indicated modpath.lst file does not have pathnames properly listed.
+
+```text
+ERROR - Problems reading ifspec.ifs in directory <pathname>
+```
+
+The Interface Specification File (ifspec.ifs) for the code model could not be read.
+
+```text
+ERROR - Model name <model name> is same as internal SPICE model name
+```
+
+A model has been given the same name as an intrinsic SPICE device.
+
+```text
+ERROR - Model name '<model name>' in directory: <pathname>
+        is same as
+        model name '<model name>' in directory: <pathname>
+```
+
+Two models in different directories have the same name.
+
+```text
+ERROR - C function name '<function name>' in directory: <pathname>,
+        is same as
+        C function name '<function name>' in directory: <pathname>
+```
+
+Two C language functions in separate model directories have the same names; these would cause a collision when linking the final executable.
+
+```text
+ERROR - Problems opening CMextrn.h for write
+```
+
+The temporary file CMextern.h used in building the XSPICE simulator executable could not be created or opened. Check permissions on directory.
+
+```text
+ERROR - Problems opening CMinfo.h for write
+```
+
+The temporary file CMinfo.h used in building the XSPICE simulator executable could not be created or opened. Check permissions on directory.
+
+```text
+ERROR - Problems opening objects.inc file for write
+```
+
+The temporary file objects.inc used in building the XSPICE simulator executable could not be created or opened. Check permissions on directory.
+
+```text
+ERROR - Could not open input .mod file: <filename>
+```
+
+The Model Definition File that contains the definition of the Code Model's behavior (usually cfunc.mod) was not found or could not be read.
+
+```text
+ERROR - Could not open output .c: <filename>
+```
+
+The indicated C language file that the preprocessor creates could not be created or opened. Check permissions on directory.
+
+```spice
+Error parsing .mod file: <filename>
+```
+
+Problems were encountered by the preprocessor in interpreting the indicated Model Definition File.
+
+```text
+ERROR - File not found: <filename>
+```
+
+The indicated file was not found or could not be opened.
+
+```text
+Error parsing interface specification file
+```
+
+Problems were encountered by the preprocessor in interpreting the indicated Interface Specification File.
+
+```text
+ERROR - Can't create file: <filename>
+```
+
+The indicated file could not be created or opened. Check permissions on directory.
+
+```text
+ERROR - write.port.info() - Number of allowed types cannot be zero
+```
+
+There must be at least one port type specified in the list of allowed types.
+
+```text
+illegal quoted character in string (expected "\" or "\\")
+```
+
+A string was found with an illegal quoted character in it.
+
+```text
+unterminated string literal
+```
+
+A string was found that was not terminated.
+
+```text
+Unterminated comment
+```
+
+A comment was found that was not terminated.
+
+```spice
+Port '<port name>' not found
+```
+
+The indicated port name was not found in the Interface Specification File.
+
+```text
+Port type 'vnam' is only valid for 'in' ports
+```
+
+The port type `vnam` was used for a port with direction `out` or `inout`. This type is only allowed on `in` ports.
+
+```text
+Port types 'g', 'gd', 'h', 'hd' are only valid for 'inout' ports
+```
+
+Port type `g`, `gd`, `h`, or `hd` was used for a port with direction `out` or `in`. These types are only allowed on `inout` ports.
+
+```text
+Invalid parameter type - POINTER type valid only for STATIC_VARs
+```
+
+The type POINTER was used in a section of the Interface Specification file other than the STATIC\_VAR section.
+
+```text
+Port default type is not an allowed type
+```
+
+A default type was specified that is not one of the allowed types for the port.
+
+```text
+Incompatible port types in `allowed_types' clause
+```
+
+Port types listed under ‘Allowed\_Types’ in the Interface Specification File must all have the same underlying data type. It is illegal to mix analog and event driven types in a list of allowed types.
+
+```spice
+Invalid parameter type (saw <parameter type 1> - expected <parameter type 2>)
+```
+
+A parameter value was not compatible with the specified type for the parameter.
+
+```text
+Named range not allowed for limits
+```
+
+A name was found where numeric limits were expected.
+
+```spice
+Direction of port '<port number>' in <port name>()
+ is not <IN or OUT> or INOUT
+```
+
+A problem exists with the direction of one of the elements of a port vector.
+
+```spice
+Port '<port name>' is an array - subscript required
+```
+
+A port was referenced that is specified as an array (vector) in the Interface Specification File. A subscript is required (e.g. myport\[i\])
+
+```spice
+Parameter '<parameter name>' is an array - subscript required
+```
+
+A parameter was referenced that is specified as an array (vector) in the Interface Specification File. A subscript is required (e.g. myparam\[i\])
+
+```spice
+Port '<port name>' is not an array - subscript prohibited
+```
+
+A port was referenced that is not specified as an array (vector) in the Interface Specification File. A subscript is not allowed.
+
+```spice
+Parameter '<parameter name>' is not an array - subscript prohibited
+```
+
+A parameter was referenced that is not specified as an array (vector) in the Interface Specification File. A subscript is not allowed.
+
+```spice
+Static variable '<static variable name>' is not an array - subscript prohibited
+```
+
+Array static variables are not supported. Use a POINTER type for the static variable.
+
+```text
+Buffer overflow - try reducing the complexity of CM-macro array subscripts
+```
+
+The argument to a code model accessor macro was too long.
+
+```text
+Unmatched )
+```
+
+An open ( was found with no corresponding closing ).
+
+```text
+Unmatched ]
+```
+
+An open \[ was found with no corresponding closing \].
