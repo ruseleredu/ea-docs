@@ -1,7 +1,7 @@
 // Made by scripts/get-ngspice.mjs from https://github.com/AdrianoRuseler/moodle-filter_ngspice (GPL 3 or later). Do not edit.
 (() => {
 const base = new URL(".", document.currentScript.src).href;
-const STRINGS = {"en":{"acamplitude":"AC amplitude","amplitude":"Amplitude","analysis":"Analysis","axisfrequency":"frequency","axistime":"time","badmodel":"The model values of % must look like IS=1e-14 N=1.","badname":"The name \"%\" cannot be used, or is used twice.","badplot":"This plot command cannot be read: \"%\". Example: plot v(in)-v(out) i(v1)","badvalue":"% needs a value, for example 1k, 10u or 100n.","block":"Block","blockaswitch":"analog switch","blockcapacitoric":"capacitor with a starting voltage","blockclimit":"limiter with controlled limits","blockcmeter":"capacitance meter","blockcore":"magnetic core","blockcpline":"coupled lines","blockcpmlin":"coupled microstrip lines","blockd_and":"AND gate","blockd_buffer":"buffer","blockd_dff":"D flip-flop","blockd_dlatch":"D latch","blockd_dt":"differentiator","blockd_fdiv":"frequency divider","blockd_genlut":"truth table, two outputs","blockd_inverter":"inverter","blockd_jkff":"JK flip-flop","blockd_lut":"truth table, one output","blockd_nand":"NAND gate","blockd_nor":"NOR gate","blockd_open_c":"open collector","blockd_open_e":"open emitter","blockd_or":"OR gate","blockd_osc":"digital oscillator controlled by a voltage","blockd_pulldown":"pull-down resistor","blockd_pullup":"pull-up resistor","blockd_pwm":"pulse width controlled by a voltage","blockd_ram":"memory of 4 bits","blockd_srff":"SR flip-flop","blockd_srlatch":"SR latch","blockd_tff":"T flip-flop","blockd_to_real":"digital to real number","blockd_tristate":"tristate buffer","blockd_xnor":"XNOR gate","blockd_xor":"XOR gate","blockdelay":"delay","blockdivide":"quotient of two signals","blockgain":"gain","blockhyst":"step with hysteresis","blockilimit":"limiter of voltage and current","blockinductoric":"inductor with a starting current","blockint":"integrator","blocklcouple":"winding on a core","blocklimit":"limiter","blocklmeter":"inductance meter","blockmemristor":"memristor","blockmlin":"microstrip line","blockmsopen":"open end of a microstrip","blockmult":"product of two signals","blockmulti_input_pwl":"smallest input, then a curve","blockoneshot":"monostable","blockota":"transconductance amplifier","blockpotentiometer":"potentiometer","blockpswitch":"smooth switch","blockpwl":"curve from points","blockreal_delay":"clocked delay for real numbers","blockreal_gain":"gain for real numbers","blockreal_to_v":"real number to voltage","blocks_xfer":"transfer function in s","blocksanalog":"Analog","blocksdevices":"Devices","blocksdigital":"Digital","blockseegen":"current pulse of a particle","blocksidiode":"ideal diode","blocksine":"sine oscillator controlled by a voltage","blockslew":"limited slew rate","blockslines":"High-frequency lines","blocksquare":"square wave oscillator controlled by a voltage","blocksummer":"sum of two signals","blocktline":"transmission line","blocktriangle":"triangle oscillator controlled by a voltage","blockxfer":"transfer function from a table","blockzener":"Zener diode","board":"Circuit drawing board","chip":"Model","commandanalysis":"Extra SPICE lines: choose the analysis in the fields above instead of writing \"%\".","commanddot":"Extra SPICE lines: only plot and commands that begin with a dot can be used here, not \"%\".","commandforbidden":"Extra SPICE lines: \"%\" cannot be used.","commands":"Extra SPICE lines (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Only for the simulation here. These lines are not used for the grade.","copied":"Copied","copy":"Copy","copyfailed":"Could not copy","copynetlist":"Copy SPICE netlist","copypagecode":"Copy code for a Moodle page","current":"Current","cut":"Cut","delete":"Delete","details":"Details","downloadcsv":"Download CSV","downloadlog":"Download log","edit":"Edit","exitfullscreen":"Exit full screen","fewerparts":"Fewer parts","filtername":"ngspice circuits","formula":"Formula, such as V=2*v(in) or I=v(a)/1k","frequency":"Frequency (Hz)","from":"From","fromfrequency":"From (Hz)","fullscreen":"Full screen","gain":"Current gain (BF)","gainratio":"Gain","gate":"Gate","givenpart":"% is part of the task: you can move it, but not change or delete it.","gridhint":"To copy to a spreadsheet, drag over cells or click a heading, then press Ctrl+C. The arrows in a heading sort the table.","help":"Help","hidelog":"Hide log","hidepoints":"Hide data points","high":"High level","hint":"Drag from a pin to draw a wire. Select a part to change it; to select several, drag over them or use Shift+click. Keys: R rotate, M mirror, Delete, W wire, Esc, Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+A select all, Ctrl+Z undo. Ctrl+mouse wheel zooms.","hintempty":"Pick a part above, then click the board to place it. Drag from pin to pin to wire. Every circuit needs a ground.","hintplace":"Click the board to place the part. Esc cancels.","hintsim":"Click a part to change its values, then run the simulation. The circuit itself cannot be changed. Ctrl+mouse wheel zooms.","hintwire":"Release or click on a pin or wire to connect. Click an empty spot for a corner. Esc cancels.","imaginarypart":"Imaginary part","inputnoise":"Noise referred to the input","inputresistance":"Input resistance","kindac":"AC (for a frequency sweep)","kindacsweep":"Frequency sweep (AC)","kindcustom":"SPICE text","kinddc":"Constant (DC)","kinddcsweep":"DC sweep","kindop":"Operating point (DC)","kindpulse":"Square wave","kindsine":"Sine","kindtran":"Over time (transient)","level":"DC level","low":"Low level","measurements":"Measurements","mirror":"Mirror","model":"Model values","modelexample":"Example: %","modeltype":"Model","moreparts":"More parts","moveview":"Move view","netlist":"SPICE netlist","noacsource":"A frequency sweep needs a source of the shape \"AC\". Select your source and change its shape.","nodata":"The simulation gave no result. Check the netlist and its analysis line (.op, .dc, .ac or .tran).","nodename":"Node name","nodistortion":"There is no distortion to show. The input source needs DISTOF1 and an amplitude, and the circuit a part such as a diode or a transistor.","noground":"The circuit has no ground. Add the ground symbol and connect it.","noparts":"The board is empty. Pick a part above and place it.","nopoles":"This circuit has no poles or zeros that ngspice can find.","nosweepsource":"The DC sweep needs a source in the circuit. Choose one in the analysis settings.","nothingtopaste":"There is no circuit to paste. Select parts and copy them first.","offset":"Offset","ontime":"Time high (s)","openpin":"% has a pin that is not connected.","optionalpins":"These pins can stay open: %","outputnoise":"Noise at the output","outputresistance":"Output resistance","partam":"Ammeter","partb":"Source with a formula","partc":"Capacitor","partcpl":"Two coupled lines (CPL)","partcsw":"Current-controlled switch","partd":"Diode","parte":"Voltage source controlled by a voltage","partf":"Current source controlled by a current","partg":"Current source controlled by a voltage","partgnd":"Ground","parth":"Voltage source controlled by a current","parti":"Current source","partic":"Digital chip (74HC, 74LS)","partk":"Transformer (coupled inductors)","partl":"Inductor","partlabel":"Node name","partled":"LED","partltra":"Transmission line with losses (LTRA)","partname":"Name","partnjf":"N-channel JFET","partnmf":"N-channel MESFET","partnmos":"NMOS transistor","partnmos4":"NMOS transistor with substrate","partnpn":"NPN transistor","partnvdmos":"N-channel power MOSFET (VDMOS)","partopamp":"Op-amp","partpjf":"P-channel JFET","partpmf":"P-channel MESFET","partpmos":"PMOS transistor","partpmos4":"PMOS transistor with substrate","partpnp":"PNP transistor","partpvdmos":"P-channel power MOSFET (VDMOS)","partr":"Resistor","parts":"Parts","partsw":"Voltage-controlled switch","partt":"Transmission line, lossless","parttxl":"Transmission line with losses (TXL)","parturc":"Distributed RC line (URC)","partv":"Voltage source","partxs":"XSPICE block","partzener":"Zener diode","paste":"Paste","pasteskipped":"% parts were not pasted, because this task does not allow them.","period":"Period (s)","pins":"Pins","plotfailed":"Not plotted: %. Check the names of the nodes and sources.","pluginname":"ngspice circuits","privacy:metadata":"The ngspice filter stores no personal data on the server. Circuits run in the browser, and a copy of a student's own drawing is kept in that browser.","realpart":"Real part","redo":"Redo","reset":"Reset","rotate":"Rotate","run":"Run simulation","running":"Running...","secondharmonic":"Second harmonic","select":"Select","selectedcount":"% items selected","sensitivity":"Sensitivity","shape":"Shape","showlog":"Show log","showpoints":"Show data points","signal":"Signal","source":"Source","sparameters":"S-parameters","spicetext":"SPICE text","startempty":"Start with empty capacitors","step":"Step","stoptime":"Stop time (s)","supply":"Output limit (V)","thirdharmonic":"Third harmonic","timeout":"The simulation took too long and was stopped.","to":"To","tofrequency":"To (Hz)","totalnoise":"Total noise (RMS)","transconductance":"Transconductance (S)","transresistance":"Transresistance (Ω)","undo":"Undo","unit":"Unit","value":"Value","voltage":"Voltage","wire":"Wire","zenervoltage":"Zener voltage (V)","zoom":"Zoom","zoomfit":"Fit circuit","zoomin":"Zoom in","zoomout":"Zoom out","zoomwhole":"Show the whole board","decsep":".","listsep":","},"pt":{"acamplitude":"Amplitude CA","amplitude":"Amplitude","analysis":"Análise","axisfrequency":"frequência","axistime":"tempo","badmodel":"Os valores do modelo de % devem ter a forma IS=1e-14 N=1.","badname":"O nome \"%\" não pode ser usado ou está repetido.","badplot":"Não foi possível ler este comando de gráfico: \"%\". Exemplo: plot v(in)-v(out) i(v1)","badvalue":"% precisa de um valor, por exemplo 1k, 10u ou 100n.","block":"Bloco","blockaswitch":"chave analógica","blockcapacitoric":"capacitor com tensão inicial","blockclimit":"limitador com limites controlados","blockcmeter":"medidor de capacitância","blockcore":"núcleo magnético","blockcpline":"linhas acopladas","blockcpmlin":"linhas de microfita acopladas","blockd_and":"porta E (AND)","blockd_buffer":"buffer","blockd_dff":"flip-flop D","blockd_dlatch":"latch D","blockd_dt":"diferenciador","blockd_fdiv":"divisor de frequência","blockd_genlut":"tabela-verdade, duas saídas","blockd_inverter":"inversor","blockd_jkff":"flip-flop JK","blockd_lut":"tabela-verdade, uma saída","blockd_nand":"porta NÃO-E (NAND)","blockd_nor":"porta NÃO-OU (NOR)","blockd_open_c":"coletor aberto","blockd_open_e":"emissor aberto","blockd_or":"porta OU (OR)","blockd_osc":"oscilador digital controlado por tensão","blockd_pulldown":"resistor de pull-down","blockd_pullup":"resistor de pull-up","blockd_pwm":"largura de pulso controlada por tensão","blockd_ram":"memória de 4 bits","blockd_srff":"flip-flop SR","blockd_srlatch":"latch SR","blockd_tff":"flip-flop T","blockd_to_real":"digital para número real","blockd_tristate":"buffer tristate","blockd_xnor":"porta NÃO-OU exclusivo (XNOR)","blockd_xor":"porta OU exclusivo (XOR)","blockdelay":"atraso","blockdivide":"quociente de dois sinais","blockgain":"ganho","blockhyst":"degrau com histerese","blockilimit":"limitador de tensão e corrente","blockinductoric":"indutor com corrente inicial","blockint":"integrador","blocklcouple":"enrolamento em um núcleo","blocklimit":"limitador","blocklmeter":"medidor de indutância","blockmemristor":"memristor","blockmlin":"linha de microfita","blockmsopen":"extremidade aberta de microfita","blockmult":"produto de dois sinais","blockmulti_input_pwl":"menor entrada, depois uma curva","blockoneshot":"monoestável","blockota":"amplificador de transcondutância","blockpotentiometer":"potenciômetro","blockpswitch":"chave suave","blockpwl":"curva por pontos","blockreal_delay":"atraso com clock para números reais","blockreal_gain":"ganho para números reais","blockreal_to_v":"número real para tensão","blocks_xfer":"função de transferência em s","blocksanalog":"Analógicos","blocksdevices":"Dispositivos","blocksdigital":"Digitais","blockseegen":"pulso de corrente de uma partícula","blocksidiode":"diodo ideal","blocksine":"oscilador senoidal controlado por tensão","blockslew":"taxa de variação limitada","blockslines":"Linhas de alta frequência","blocksquare":"oscilador de onda quadrada controlado por tensão","blocksummer":"soma de dois sinais","blocktline":"linha de transmissão","blocktriangle":"oscilador triangular controlado por tensão","blockxfer":"função de transferência por tabela","blockzener":"diodo Zener","board":"Área de desenho do circuito","chip":"Modelo","commandanalysis":"Linhas SPICE extras: escolha a análise nos campos acima em vez de escrever \"%\".","commanddot":"Linhas SPICE extras: aqui só podem ser usados plot e comandos que começam com ponto, e não \"%\".","commandforbidden":"Linhas SPICE extras: \"%\" não pode ser usado.","commands":"Linhas SPICE extras (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Apenas para a simulação aqui. Estas linhas não são usadas na nota.","copied":"Copiado","copy":"Copiar","copyfailed":"Não foi possível copiar","copynetlist":"Copiar netlist SPICE","copypagecode":"Copiar código para uma página do Moodle","current":"Corrente","cut":"Recortar","delete":"Excluir","details":"Detalhes","downloadcsv":"Baixar CSV","downloadlog":"Baixar o log","edit":"Editar","exitfullscreen":"Sair da tela cheia","fewerparts":"Menos componentes","filtername":"Circuitos ngspice","formula":"Fórmula, como V=2*v(in) ou I=v(a)/1k","frequency":"Frequência (Hz)","from":"De","fromfrequency":"De (Hz)","fullscreen":"Tela cheia","gain":"Ganho de corrente (BF)","gainratio":"Ganho","gate":"Porta","givenpart":"% faz parte da tarefa: você pode mover, mas não alterar nem excluir.","gridhint":"Para copiar para uma planilha, arraste sobre as células ou clique em um título e pressione Ctrl+C. As setas no título ordenam a tabela.","help":"Ajuda","hidelog":"Ocultar o log","hidepoints":"Ocultar os pontos de dados","high":"Nível alto","hint":"Arraste a partir de um terminal para desenhar um fio. Selecione um componente para alterá-lo; para selecionar vários, arraste sobre eles ou use Shift+clique. Teclas: R girar, M espelhar, Delete excluir, W fio, Esc cancelar, Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+A selecionar tudo, Ctrl+Z desfazer. Ctrl+roda do mouse altera o zoom.","hintempty":"Escolha um componente acima e clique na área de desenho para posicioná-lo. Arraste de um terminal a outro para ligar com um fio. Todo circuito precisa de um terra.","hintplace":"Clique na área de desenho para posicionar o componente. Esc cancela.","hintsim":"Clique em um componente para alterar seus valores e execute a simulação. O circuito em si não pode ser alterado. Ctrl+roda do mouse altera o zoom.","hintwire":"Solte ou clique em um terminal ou fio para conectar. Clique em um ponto vazio para fazer um canto. Esc cancela.","imaginarypart":"Parte imaginária","inputnoise":"Ruído referido à entrada","inputresistance":"Resistência de entrada","kindac":"CA (para varredura de frequência)","kindacsweep":"Varredura de frequência (CA)","kindcustom":"Texto SPICE","kinddc":"Constante (CC)","kinddcsweep":"Varredura CC","kindop":"Ponto de operação (CC)","kindpulse":"Onda quadrada","kindsine":"Senoidal","kindtran":"No tempo (transitório)","level":"Nível CC","low":"Nível baixo","measurements":"Medições","mirror":"Espelhar","model":"Valores do modelo","modelexample":"Exemplo: %","modeltype":"Modelo","moreparts":"Mais componentes","moveview":"Mover vista","netlist":"Netlist SPICE","noacsource":"A varredura de frequência precisa de uma fonte com a forma \"CA\". Selecione a fonte e mude a forma.","nodata":"A simulação não gerou resultado. Confira a netlist e a linha de análise (.op, .dc, .ac ou .tran).","nodename":"Nome do nó","nodistortion":"Não há distorção para mostrar. A fonte de entrada precisa de DISTOF1 com uma amplitude, e o circuito, de um componente como um diodo ou transistor.","noground":"O circuito não tem terra. Adicione o símbolo de terra e conecte-o.","noparts":"A área de desenho está vazia. Escolha um componente acima e posicione-o.","nopoles":"O ngspice não encontrou polos nem zeros neste circuito.","nosweepsource":"A varredura CC precisa de uma fonte do circuito. Escolha uma nas configurações da análise.","nothingtopaste":"Não há circuito para colar. Selecione componentes e copie-os primeiro.","offset":"Deslocamento (offset)","ontime":"Tempo em nível alto (s)","openpin":"% tem um terminal não conectado.","optionalpins":"Estes pinos podem ficar abertos: %","outputnoise":"Ruído na saída","outputresistance":"Resistência de saída","partam":"Amperímetro","partb":"Fonte com fórmula","partc":"Capacitor","partcpl":"Duas linhas acopladas (CPL)","partcsw":"Chave controlada por corrente","partd":"Diodo","parte":"Fonte de tensão controlada por tensão","partf":"Fonte de corrente controlada por corrente","partg":"Fonte de corrente controlada por tensão","partgnd":"Terra","parth":"Fonte de tensão controlada por corrente","parti":"Fonte de corrente","partic":"Chip digital (74HC, 74LS)","partk":"Transformador (indutores acoplados)","partl":"Indutor","partlabel":"Nome do nó","partled":"LED","partltra":"Linha de transmissão com perdas (LTRA)","partname":"Nome","partnjf":"JFET canal N","partnmf":"MESFET canal N","partnmos":"Transistor NMOS","partnmos4":"Transistor NMOS com substrato","partnpn":"Transistor NPN","partnvdmos":"MOSFET de potência canal N (VDMOS)","partopamp":"Amplificador operacional","partpjf":"JFET canal P","partpmf":"MESFET canal P","partpmos":"Transistor PMOS","partpmos4":"Transistor PMOS com substrato","partpnp":"Transistor PNP","partpvdmos":"MOSFET de potência canal P (VDMOS)","partr":"Resistor","parts":"Componentes","partsw":"Chave controlada por tensão","partt":"Linha de transmissão sem perdas","parttxl":"Linha de transmissão com perdas (TXL)","parturc":"Linha RC distribuída (URC)","partv":"Fonte de tensão","partxs":"Bloco XSPICE","partzener":"Diodo Zener","paste":"Colar","pasteskipped":"% componentes não foram colados, porque esta tarefa não os permite.","period":"Período (s)","pins":"Pinos","plotfailed":"Gráfico não gerado: %. Confira os nomes dos nós e das fontes.","pluginname":"Circuitos ngspice","privacy:metadata":"O filtro ngspice não armazena dados pessoais no servidor. Os circuitos são simulados no navegador, e uma cópia do desenho do estudante fica guardada nesse navegador.","realpart":"Parte real","redo":"Refazer","reset":"Restaurar","rotate":"Girar","run":"Executar simulação","running":"Simulando...","secondharmonic":"Segundo harmônico","select":"Selecionar","selectedcount":"% itens selecionados","sensitivity":"Sensibilidade","shape":"Forma","showlog":"Mostrar o log","showpoints":"Mostrar os pontos de dados","signal":"Sinal","source":"Fonte","sparameters":"Parâmetros S","spicetext":"Texto SPICE","startempty":"Iniciar com capacitores descarregados","step":"Passo","stoptime":"Tempo final (s)","supply":"Limite da saída (V)","thirdharmonic":"Terceiro harmônico","timeout":"A simulação demorou demais e foi interrompida.","to":"Até","tofrequency":"Até (Hz)","totalnoise":"Ruído total (RMS)","transconductance":"Transcondutância (S)","transresistance":"Transresistência (Ω)","undo":"Desfazer","unit":"Unidade","value":"Valor","voltage":"Tensão","wire":"Fio","zenervoltage":"Tensão Zener (V)","zoom":"Zoom","zoomfit":"Ajustar ao circuito","zoomin":"Ampliar","zoomout":"Reduzir","zoomwhole":"Mostrar a área de desenho inteira","decsep":",","listsep":";"}};
+const STRINGS = {"en":{"acamplitude":"AC amplitude","amplitude":"Amplitude","analysis":"Analysis","axisfrequency":"frequency","axistime":"time","badmodel":"The model values of % must look like IS=1e-14 N=1.","badname":"The name \"%\" cannot be used, or is used twice.","badplot":"This plot command cannot be read: \"%\". Example: plot v(in)-v(out) i(v1)","badvalue":"% needs a value, for example 1k, 10u or 100n.","block":"Block","blockaswitch":"analog switch","blockcapacitoric":"capacitor with a starting voltage","blockclimit":"limiter with controlled limits","blockcmeter":"capacitance meter","blockcore":"magnetic core","blockcpline":"coupled lines","blockcpmlin":"coupled microstrip lines","blockd_and":"AND gate","blockd_buffer":"buffer","blockd_dff":"D flip-flop","blockd_dlatch":"D latch","blockd_dt":"differentiator","blockd_fdiv":"frequency divider","blockd_genlut":"truth table, two outputs","blockd_inverter":"inverter","blockd_jkff":"JK flip-flop","blockd_lut":"truth table, one output","blockd_nand":"NAND gate","blockd_nor":"NOR gate","blockd_open_c":"open collector","blockd_open_e":"open emitter","blockd_or":"OR gate","blockd_osc":"digital oscillator controlled by a voltage","blockd_pulldown":"pull-down resistor","blockd_pullup":"pull-up resistor","blockd_pwm":"pulse width controlled by a voltage","blockd_ram":"memory of 4 bits","blockd_srff":"SR flip-flop","blockd_srlatch":"SR latch","blockd_tff":"T flip-flop","blockd_to_real":"digital to real number","blockd_tristate":"tristate buffer","blockd_xnor":"XNOR gate","blockd_xor":"XOR gate","blockdelay":"delay","blockdivide":"quotient of two signals","blockgain":"gain","blockhyst":"step with hysteresis","blockilimit":"limiter of voltage and current","blockinductoric":"inductor with a starting current","blockint":"integrator","blocklcouple":"winding on a core","blocklimit":"limiter","blocklmeter":"inductance meter","blockmemristor":"memristor","blockmlin":"microstrip line","blockmsopen":"open end of a microstrip","blockmult":"product of two signals","blockmulti_input_pwl":"smallest input, then a curve","blockoneshot":"monostable","blockota":"transconductance amplifier","blockpotentiometer":"potentiometer","blockpswitch":"smooth switch","blockpwl":"curve from points","blockreal_delay":"clocked delay for real numbers","blockreal_gain":"gain for real numbers","blockreal_to_v":"real number to voltage","blocks_xfer":"transfer function in s","blocksanalog":"Analog","blocksdevices":"Devices","blocksdigital":"Digital","blockseegen":"current pulse of a particle","blocksidiode":"ideal diode","blocksine":"sine oscillator controlled by a voltage","blockslew":"limited slew rate","blockslines":"High-frequency lines","blocksquare":"square wave oscillator controlled by a voltage","blocksummer":"sum of two signals","blocktline":"transmission line","blocktriangle":"triangle oscillator controlled by a voltage","blockxfer":"transfer function from a table","blockzener":"Zener diode","board":"Circuit drawing board","chip":"Model","commandanalysis":"Extra SPICE lines: choose the analysis in the fields above instead of writing \"%\".","commanddot":"Extra SPICE lines: only plot and commands that begin with a dot can be used here, not \"%\".","commandforbidden":"Extra SPICE lines: \"%\" cannot be used.","commands":"Extra SPICE lines (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Only for the simulation here. These lines are not used for the grade.","copied":"Copied","copy":"Copy","copyfailed":"Could not copy","copynetlist":"Copy SPICE netlist","copypagecode":"Copy code for a Moodle page","current":"Current","cut":"Cut","delete":"Delete","details":"Details","downloadcsv":"Download CSV","downloadfailed":"The file could not be made. Reload the page and try again.","downloadlog":"Download log","downloadsvg":"Download SVG","downloadvega":"Download Vega-Lite","edit":"Edit","exitfullscreen":"Exit full screen","fewerparts":"Fewer parts","filtername":"ngspice circuits","formula":"Formula, such as V=2*v(in) or I=v(a)/1k","frequency":"Frequency (Hz)","from":"From","fromfrequency":"From (Hz)","fullscreen":"Full screen","gain":"Current gain (BF)","gainratio":"Gain","gate":"Gate","givenpart":"% is part of the task: you can move it, but not change or delete it.","gridhint":"To copy to a spreadsheet, drag over cells or click a heading, then press Ctrl+C. The arrows in a heading sort the table.","help":"Help","hidelog":"Hide log","hidepoints":"Hide data points","high":"High level","hint":"Drag from a pin to draw a wire. Select a part to change it; to select several, drag over them or use Shift+click. Keys: R rotate, M mirror, Delete, W wire, Esc, Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+A select all, Ctrl+Z undo. Ctrl+mouse wheel zooms.","hintempty":"Pick a part above, then click the board to place it. Drag from pin to pin to wire. Every circuit needs a ground.","hintplace":"Click the board to place the part. Esc cancels.","hintsim":"Click a part to change its values, then run the simulation. The circuit itself cannot be changed. Ctrl+mouse wheel zooms.","hintwire":"Release or click on a pin or wire to connect. Click an empty spot for a corner. Esc cancels.","imaginarypart":"Imaginary part","inputnoise":"Noise referred to the input","inputresistance":"Input resistance","kindac":"AC (for a frequency sweep)","kindacsweep":"Frequency sweep (AC)","kindcustom":"SPICE text","kinddc":"Constant (DC)","kinddcsweep":"DC sweep","kindop":"Operating point (DC)","kindpulse":"Square wave","kindsine":"Sine","kindtran":"Over time (transient)","level":"DC level","low":"Low level","measurements":"Measurements","mirror":"Mirror","model":"Model values","modelexample":"Example: %","modeltype":"Model","moreparts":"More parts","moveview":"Move view","netlist":"SPICE netlist","noacsource":"A frequency sweep needs a source of the shape \"AC\". Select your source and change its shape.","nodata":"The simulation gave no result. Check the netlist and its analysis line (.op, .dc, .ac or .tran).","nodename":"Node name","nodistortion":"There is no distortion to show. The input source needs DISTOF1 and an amplitude, and the circuit a part such as a diode or a transistor.","noground":"The circuit has no ground. Add the ground symbol and connect it.","noparts":"The board is empty. Pick a part above and place it.","nopoles":"This circuit has no poles or zeros that ngspice can find.","nosweepsource":"The DC sweep needs a source in the circuit. Choose one in the analysis settings.","nothingtopaste":"There is no circuit to paste. Select parts and copy them first.","offset":"Offset","ontime":"Time high (s)","openpin":"% has a pin that is not connected.","optionalpins":"These pins can stay open: %","outputnoise":"Noise at the output","outputresistance":"Output resistance","partam":"Ammeter","partb":"Source with a formula","partc":"Capacitor","partcpl":"Two coupled lines (CPL)","partcsw":"Current-controlled switch","partd":"Diode","parte":"Voltage source controlled by a voltage","partf":"Current source controlled by a current","partg":"Current source controlled by a voltage","partgnd":"Ground","parth":"Voltage source controlled by a current","parti":"Current source","partic":"Digital chip (74HC, 74LS)","partk":"Transformer (coupled inductors)","partl":"Inductor","partlabel":"Node name","partled":"LED","partltra":"Transmission line with losses (LTRA)","partname":"Name","partnjf":"N-channel JFET","partnmf":"N-channel MESFET","partnmos":"NMOS transistor","partnmos4":"NMOS transistor with substrate","partnpn":"NPN transistor","partnvdmos":"N-channel power MOSFET (VDMOS)","partopamp":"Op-amp","partpjf":"P-channel JFET","partpmf":"P-channel MESFET","partpmos":"PMOS transistor","partpmos4":"PMOS transistor with substrate","partpnp":"PNP transistor","partpvdmos":"P-channel power MOSFET (VDMOS)","partr":"Resistor","parts":"Parts","partsw":"Voltage-controlled switch","partt":"Transmission line, lossless","parttxl":"Transmission line with losses (TXL)","parturc":"Distributed RC line (URC)","partv":"Voltage source","partxs":"XSPICE block","partzener":"Zener diode","paste":"Paste","pasteskipped":"% parts were not pasted, because this task does not allow them.","period":"Period (s)","pins":"Pins","plotfailed":"Not plotted: %. Check the names of the nodes and sources.","pluginname":"ngspice circuits","privacy:metadata":"The ngspice filter stores no personal data on the server. Circuits run in the browser, and a copy of a student's own drawing is kept in that browser.","realpart":"Real part","redo":"Redo","reset":"Reset","rotate":"Rotate","run":"Run simulation","running":"Running...","secondharmonic":"Second harmonic","select":"Select","selectedcount":"% items selected","sensitivity":"Sensitivity","shape":"Shape","showlog":"Show log","showpoints":"Show data points","signal":"Signal","source":"Source","sparameters":"S-parameters","spicetext":"SPICE text","startempty":"Start with empty capacitors","step":"Step","stoptime":"Stop time (s)","supply":"Output limit (V)","thirdharmonic":"Third harmonic","timeout":"The simulation took too long and was stopped.","to":"To","tofrequency":"To (Hz)","totalnoise":"Total noise (RMS)","transconductance":"Transconductance (S)","transresistance":"Transresistance (Ω)","undo":"Undo","unit":"Unit","value":"Value","voltage":"Voltage","wire":"Wire","zenervoltage":"Zener voltage (V)","zoom":"Zoom","zoomfit":"Fit circuit","zoomin":"Zoom in","zoomout":"Zoom out","zoomwhole":"Show the whole board","decsep":".","listsep":","},"pt":{"acamplitude":"Amplitude CA","amplitude":"Amplitude","analysis":"Análise","axisfrequency":"frequência","axistime":"tempo","badmodel":"Os valores do modelo de % devem ter a forma IS=1e-14 N=1.","badname":"O nome \"%\" não pode ser usado ou está repetido.","badplot":"Não foi possível ler este comando de gráfico: \"%\". Exemplo: plot v(in)-v(out) i(v1)","badvalue":"% precisa de um valor, por exemplo 1k, 10u ou 100n.","block":"Bloco","blockaswitch":"chave analógica","blockcapacitoric":"capacitor com tensão inicial","blockclimit":"limitador com limites controlados","blockcmeter":"medidor de capacitância","blockcore":"núcleo magnético","blockcpline":"linhas acopladas","blockcpmlin":"linhas de microfita acopladas","blockd_and":"porta E (AND)","blockd_buffer":"buffer","blockd_dff":"flip-flop D","blockd_dlatch":"latch D","blockd_dt":"diferenciador","blockd_fdiv":"divisor de frequência","blockd_genlut":"tabela-verdade, duas saídas","blockd_inverter":"inversor","blockd_jkff":"flip-flop JK","blockd_lut":"tabela-verdade, uma saída","blockd_nand":"porta NÃO-E (NAND)","blockd_nor":"porta NÃO-OU (NOR)","blockd_open_c":"coletor aberto","blockd_open_e":"emissor aberto","blockd_or":"porta OU (OR)","blockd_osc":"oscilador digital controlado por tensão","blockd_pulldown":"resistor de pull-down","blockd_pullup":"resistor de pull-up","blockd_pwm":"largura de pulso controlada por tensão","blockd_ram":"memória de 4 bits","blockd_srff":"flip-flop SR","blockd_srlatch":"latch SR","blockd_tff":"flip-flop T","blockd_to_real":"digital para número real","blockd_tristate":"buffer tristate","blockd_xnor":"porta NÃO-OU exclusivo (XNOR)","blockd_xor":"porta OU exclusivo (XOR)","blockdelay":"atraso","blockdivide":"quociente de dois sinais","blockgain":"ganho","blockhyst":"degrau com histerese","blockilimit":"limitador de tensão e corrente","blockinductoric":"indutor com corrente inicial","blockint":"integrador","blocklcouple":"enrolamento em um núcleo","blocklimit":"limitador","blocklmeter":"medidor de indutância","blockmemristor":"memristor","blockmlin":"linha de microfita","blockmsopen":"extremidade aberta de microfita","blockmult":"produto de dois sinais","blockmulti_input_pwl":"menor entrada, depois uma curva","blockoneshot":"monoestável","blockota":"amplificador de transcondutância","blockpotentiometer":"potenciômetro","blockpswitch":"chave suave","blockpwl":"curva por pontos","blockreal_delay":"atraso com clock para números reais","blockreal_gain":"ganho para números reais","blockreal_to_v":"número real para tensão","blocks_xfer":"função de transferência em s","blocksanalog":"Analógicos","blocksdevices":"Dispositivos","blocksdigital":"Digitais","blockseegen":"pulso de corrente de uma partícula","blocksidiode":"diodo ideal","blocksine":"oscilador senoidal controlado por tensão","blockslew":"taxa de variação limitada","blockslines":"Linhas de alta frequência","blocksquare":"oscilador de onda quadrada controlado por tensão","blocksummer":"soma de dois sinais","blocktline":"linha de transmissão","blocktriangle":"oscilador triangular controlado por tensão","blockxfer":"função de transferência por tabela","blockzener":"diodo Zener","board":"Área de desenho do circuito","chip":"Modelo","commandanalysis":"Linhas SPICE extras: escolha a análise nos campos acima em vez de escrever \"%\".","commanddot":"Linhas SPICE extras: aqui só podem ser usados plot e comandos que começam com ponto, e não \"%\".","commandforbidden":"Linhas SPICE extras: \"%\" não pode ser usado.","commands":"Linhas SPICE extras (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Apenas para a simulação aqui. Estas linhas não são usadas na nota.","copied":"Copiado","copy":"Copiar","copyfailed":"Não foi possível copiar","copynetlist":"Copiar netlist SPICE","copypagecode":"Copiar código para uma página do Moodle","current":"Corrente","cut":"Recortar","delete":"Excluir","details":"Detalhes","downloadcsv":"Baixar CSV","downloadfailed":"Não foi possível criar o arquivo. Recarregue a página e tente de novo.","downloadlog":"Baixar o log","downloadsvg":"Baixar SVG","downloadvega":"Baixar Vega-Lite","edit":"Editar","exitfullscreen":"Sair da tela cheia","fewerparts":"Menos componentes","filtername":"Circuitos ngspice","formula":"Fórmula, como V=2*v(in) ou I=v(a)/1k","frequency":"Frequência (Hz)","from":"De","fromfrequency":"De (Hz)","fullscreen":"Tela cheia","gain":"Ganho de corrente (BF)","gainratio":"Ganho","gate":"Porta","givenpart":"% faz parte da tarefa: você pode mover, mas não alterar nem excluir.","gridhint":"Para copiar para uma planilha, arraste sobre as células ou clique em um título e pressione Ctrl+C. As setas no título ordenam a tabela.","help":"Ajuda","hidelog":"Ocultar o log","hidepoints":"Ocultar os pontos de dados","high":"Nível alto","hint":"Arraste a partir de um terminal para desenhar um fio. Selecione um componente para alterá-lo; para selecionar vários, arraste sobre eles ou use Shift+clique. Teclas: R girar, M espelhar, Delete excluir, W fio, Esc cancelar, Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+A selecionar tudo, Ctrl+Z desfazer. Ctrl+roda do mouse altera o zoom.","hintempty":"Escolha um componente acima e clique na área de desenho para posicioná-lo. Arraste de um terminal a outro para ligar com um fio. Todo circuito precisa de um terra.","hintplace":"Clique na área de desenho para posicionar o componente. Esc cancela.","hintsim":"Clique em um componente para alterar seus valores e execute a simulação. O circuito em si não pode ser alterado. Ctrl+roda do mouse altera o zoom.","hintwire":"Solte ou clique em um terminal ou fio para conectar. Clique em um ponto vazio para fazer um canto. Esc cancela.","imaginarypart":"Parte imaginária","inputnoise":"Ruído referido à entrada","inputresistance":"Resistência de entrada","kindac":"CA (para varredura de frequência)","kindacsweep":"Varredura de frequência (CA)","kindcustom":"Texto SPICE","kinddc":"Constante (CC)","kinddcsweep":"Varredura CC","kindop":"Ponto de operação (CC)","kindpulse":"Onda quadrada","kindsine":"Senoidal","kindtran":"No tempo (transitório)","level":"Nível CC","low":"Nível baixo","measurements":"Medições","mirror":"Espelhar","model":"Valores do modelo","modelexample":"Exemplo: %","modeltype":"Modelo","moreparts":"Mais componentes","moveview":"Mover vista","netlist":"Netlist SPICE","noacsource":"A varredura de frequência precisa de uma fonte com a forma \"CA\". Selecione a fonte e mude a forma.","nodata":"A simulação não gerou resultado. Confira a netlist e a linha de análise (.op, .dc, .ac ou .tran).","nodename":"Nome do nó","nodistortion":"Não há distorção para mostrar. A fonte de entrada precisa de DISTOF1 com uma amplitude, e o circuito, de um componente como um diodo ou transistor.","noground":"O circuito não tem terra. Adicione o símbolo de terra e conecte-o.","noparts":"A área de desenho está vazia. Escolha um componente acima e posicione-o.","nopoles":"O ngspice não encontrou polos nem zeros neste circuito.","nosweepsource":"A varredura CC precisa de uma fonte do circuito. Escolha uma nas configurações da análise.","nothingtopaste":"Não há circuito para colar. Selecione componentes e copie-os primeiro.","offset":"Deslocamento (offset)","ontime":"Tempo em nível alto (s)","openpin":"% tem um terminal não conectado.","optionalpins":"Estes pinos podem ficar abertos: %","outputnoise":"Ruído na saída","outputresistance":"Resistência de saída","partam":"Amperímetro","partb":"Fonte com fórmula","partc":"Capacitor","partcpl":"Duas linhas acopladas (CPL)","partcsw":"Chave controlada por corrente","partd":"Diodo","parte":"Fonte de tensão controlada por tensão","partf":"Fonte de corrente controlada por corrente","partg":"Fonte de corrente controlada por tensão","partgnd":"Terra","parth":"Fonte de tensão controlada por corrente","parti":"Fonte de corrente","partic":"Chip digital (74HC, 74LS)","partk":"Transformador (indutores acoplados)","partl":"Indutor","partlabel":"Nome do nó","partled":"LED","partltra":"Linha de transmissão com perdas (LTRA)","partname":"Nome","partnjf":"JFET canal N","partnmf":"MESFET canal N","partnmos":"Transistor NMOS","partnmos4":"Transistor NMOS com substrato","partnpn":"Transistor NPN","partnvdmos":"MOSFET de potência canal N (VDMOS)","partopamp":"Amplificador operacional","partpjf":"JFET canal P","partpmf":"MESFET canal P","partpmos":"Transistor PMOS","partpmos4":"Transistor PMOS com substrato","partpnp":"Transistor PNP","partpvdmos":"MOSFET de potência canal P (VDMOS)","partr":"Resistor","parts":"Componentes","partsw":"Chave controlada por tensão","partt":"Linha de transmissão sem perdas","parttxl":"Linha de transmissão com perdas (TXL)","parturc":"Linha RC distribuída (URC)","partv":"Fonte de tensão","partxs":"Bloco XSPICE","partzener":"Diodo Zener","paste":"Colar","pasteskipped":"% componentes não foram colados, porque esta tarefa não os permite.","period":"Período (s)","pins":"Pinos","plotfailed":"Gráfico não gerado: %. Confira os nomes dos nós e das fontes.","pluginname":"Circuitos ngspice","privacy:metadata":"O filtro ngspice não armazena dados pessoais no servidor. Os circuitos são simulados no navegador, e uma cópia do desenho do estudante fica guardada nesse navegador.","realpart":"Parte real","redo":"Refazer","reset":"Restaurar","rotate":"Girar","run":"Executar simulação","running":"Simulando...","secondharmonic":"Segundo harmônico","select":"Selecionar","selectedcount":"% itens selecionados","sensitivity":"Sensibilidade","shape":"Forma","showlog":"Mostrar o log","showpoints":"Mostrar os pontos de dados","signal":"Sinal","source":"Fonte","sparameters":"Parâmetros S","spicetext":"Texto SPICE","startempty":"Iniciar com capacitores descarregados","step":"Passo","stoptime":"Tempo final (s)","supply":"Limite da saída (V)","thirdharmonic":"Terceiro harmônico","timeout":"A simulação demorou demais e foi interrompida.","to":"Até","tofrequency":"Até (Hz)","totalnoise":"Ruído total (RMS)","transconductance":"Transcondutância (S)","transresistance":"Transresistência (Ω)","undo":"Desfazer","unit":"Unidade","value":"Valor","voltage":"Tensão","wire":"Fio","zenervoltage":"Tensão Zener (V)","zoom":"Zoom","zoomfit":"Ajustar ao circuito","zoomin":"Ampliar","zoomout":"Reduzir","zoomwhole":"Mostrar a área de desenho inteira","decsep":",","listsep":";"}};
 const made = {};
 const waiting = {};
 const defineAs = (name) => (needs, make) => { waiting[name] = {needs, make}; };
@@ -49,7 +49,7 @@ made["core/str"] = {get_strings: async(list) => {
  * @copyright  2026 Adriano Ruseler
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-define(['filter_ngspice/numbers'], function(Numbers) {
+define(['filter_ngspice/numbers', 'filter_ngspice/csv', 'filter_ngspice/vega'], function(Numbers, Csv, Vega) {
     const {prefix, round, withUnit, full} = Numbers;
     const HEIGHT = 290;
     const GRID = '#e2e5e9';
@@ -158,8 +158,9 @@ define(['filter_ngspice/numbers'], function(Numbers) {
         };
         return {
             heading: named(title, yp, unit),
-            x: {min: x0, max: x1, name: named(x.name, xp, x.unit), tick: x.log ? logName : (v) => round(v / xp[0])},
-            y: {min: y0 - pad, max: y1 + pad, tick: (v) => round(v / yp[0])},
+            x: {min: x0, max: x1, factor: xp[0], log: x.log, name: named(x.name, xp, x.unit),
+                tick: x.log ? logName : (v) => round(v / xp[0])},
+            y: {min: y0 - pad, max: y1 + pad, factor: yp[0], tick: (v) => round(v / yp[0])},
         };
     };
 
@@ -186,6 +187,46 @@ define(['filter_ngspice/numbers'], function(Numbers) {
         showLine: true,
     });
 
+    // The buttons that save a plot. read() gives what Vega.spec needs: only the signals that can be seen.
+    const saveButtons = (title, read, {folder, texts}) => {
+        const place = document.createElement('div');
+        place.className = 'mt-1';
+        place.setAttribute('role', 'group');
+        place.setAttribute('aria-label', title);
+        const problem = document.createElement('p');
+        problem.className = 'alert alert-danger mt-1 mb-0';
+        problem.hidden = true;
+        const add = (text, save) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn btn-secondary btn-sm me-2 mr-2';
+            button.textContent = text;
+            button.addEventListener('click', async() => {
+                button.disabled = true;
+                problem.hidden = true;
+                try {
+                    await save(Vega.spec(read(), texts.decsep), Vega.fileName(title));
+                } catch (error) {
+                    problem.textContent = texts.downloadfailed;
+                    problem.hidden = false;
+                    window.console.error(error);
+                }
+                button.disabled = false;
+            });
+            place.append(button);
+            return button;
+        };
+        const buttons = [
+            add(texts.downloadsvg, async(spec, name) =>
+                Csv.download(await Vega.svg(await Vega.load(folder), spec), `${name}.svg`, 'image/svg+xml')),
+            add(texts.downloadvega, (spec, name) => Csv.download(Vega.write(spec), `${name}.vl.json`, 'application/json')),
+        ];
+        place.append(problem);
+        return {place, enable: (on) => buttons.forEach((b) => {
+            b.disabled = !on;
+        })};
+    };
+
     /**
      * Adds a plot with a check box for each signal.
      *
@@ -198,8 +239,9 @@ define(['filter_ngspice/numbers'], function(Numbers) {
      * @param {Boolean} plot.across True when the axis is a signal and not the sweep
      * @param {Array} plot.signals [{name, key, colour, curves: [{xs, values, label}]}]
      * @param {Set} hidden The signals that are not shown. It is kept for the next run
+     * @param {Object} saving What the buttons need: {folder, texts}, where folder is the address of vendor
      */
-    const draw = (ChartJs, out, {title, unit, x, across, signals}, hidden) => {
+    const draw = (ChartJs, out, {title, unit, x, across, signals}, hidden, saving) => {
         const keyOf = (signal) => signal.key || signal.name;
         const place = document.createElement('div');
         place.style.cssText = `position:relative;height:${HEIGHT}px;max-width:760px;background:#fff`;
@@ -213,8 +255,9 @@ define(['filter_ngspice/numbers'], function(Numbers) {
         figure.append(place, legend);
         out.append(figure);
 
+        const shown = () => signals.filter((s) => !hidden.has(keyOf(s)));
         const seen = () => {
-            const visible = signals.filter((s) => !hidden.has(keyOf(s)));
+            const visible = shown();
             return settings(title, unit, x, [].concat(...visible.map((s) => s.curves)));
         };
         const datasets = [].concat(...signals.map((s) => s.curves.map((c) => toDataset(s, c))));
@@ -266,10 +309,14 @@ define(['filter_ngspice/numbers'], function(Numbers) {
                 chart.data.datasets.forEach((d, i) => chart.setDatasetVisibility(i, !hidden.has(d.signal)));
                 chart.options = options();
                 chart.update();
+                save.enable(shown().length);
             });
             label.append(box, s.name);
             legend.append(label);
         });
+        const save = saveButtons(title, () => Object.assign(seen(), {across, signals: shown()}), saving);
+        save.enable(shown().length);
+        figure.append(save.place);
     };
 
     return {load, clear, draw};
@@ -338,8 +385,9 @@ define([], function() {
 
     const download = (text, name, type) => {
         const link = document.createElement('a');
-        // The mark at the start tells Excel and Notepad that the file is UTF-8.
-        link.href = URL.createObjectURL(new Blob(['\ufeff', text], {type: `${type || 'text/csv'};charset=utf-8`}));
+        // The mark at the start tells Excel and Notepad that the file is UTF-8. Programs that read JSON stop at it.
+        const mark = type && !type.startsWith('text/') ? '' : '\ufeff';
+        link.href = URL.createObjectURL(new Blob([mark, text], {type: `${type || 'text/csv'};charset=utf-8`}));
         link.download = name;
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 10000);
@@ -3930,6 +3978,159 @@ define([], function() {
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Writes a plot as a Vega-Lite specification, and draws that as an SVG picture.
+ *
+ * @module     filter_ngspice/vega
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define([], function() {
+    // The versions of vendor/vega and vendor/vega-lite. Browsers keep the old files if they do not change.
+    const VERSION = '6.4.5-6.5.0';
+    const [WIDTH, HEIGHT] = [640, 260];
+    const INK = '#444';
+
+    // The libraries are large, so they are loaded for the first picture. They know each other as "vega", a name that belongs to
+    // this plugin only in a context of its own.
+    let loading = null;
+    const load = (folder) => {
+        loading = loading || new Promise((resolve, reject) => {
+            const own = require.config({
+                context: 'filter_ngspice_vega',
+                baseUrl: folder,
+                paths: {vega: 'vega/vega.min', 'vega-lite': 'vega-lite/vega-lite.min'},
+                urlArgs: `v=${VERSION}`,
+                waitSeconds: 60,
+            });
+            own(['vega', 'vega-lite'], (vega, lite) => resolve({vega, lite}), reject);
+        }).catch((error) => {
+            loading = null;
+            throw error;
+        });
+        return loading;
+    };
+
+    // On a logarithmic axis only 10, 100, 1k... are named, or 1, 2, 5 when there are few of these, as in the plot on the page.
+    const digits = ({min, max}) => (Math.log10(max / min) >= 2 ? '[1]' : '[1, 2, 5]');
+    const digit = 'round(datum.value / pow(10, floor(log(datum.value) / LN10 + 1e-9)))';
+    const axis = ({name, factor, log, min, max}, tickCount) => {
+        const title = {title: name || null};
+        if (log) {
+            const labelExpr = `indexof(${digits({min, max})}, ${digit}) < 0 ? '' : format(datum.value, '~s')`;
+            return Object.assign(title, {labelExpr, labelOverlap: false});
+        }
+        return Object.assign(title, {labelExpr: `format(datum.value / ${factor}, '.4~r')`, tickCount});
+    };
+
+    /**
+     * The specification of a plot. The data have the units V, A, s...; only the texts of the axes have a prefix.
+     *
+     * @param {Object} plot What to draw
+     * @param {String} plot.heading The name of the plot with its unit
+     * @param {Object} plot.x The axis: {min, max, name, factor, log}
+     * @param {Object} plot.y The same for the values
+     * @param {Boolean} plot.across True when the axis is a signal and not the sweep
+     * @param {Array} plot.signals [{name, colour, curves: [{xs, values, label}]}]
+     * @param {String} decimal The decimal separator of the person's language
+     * @returns {Object}
+     */
+    const spec = ({heading, x, y, across, signals}, decimal) => {
+        const values = [];
+        const ends = [];
+        signals.forEach((signal) => signal.curves.forEach((curve) => {
+            const family = curve.label ? {curve: curve.label} : {};
+            Array.from(curve.values).forEach((v, i) => values.push(Object.assign(
+                // The order of the points matters only where a curve can go back.
+                across ? {point: i} : {}, {x: curve.xs[i], value: isFinite(v) ? v : null, signal: signal.name}, family)));
+            const last = values[values.length - 1];
+            const height = last && (last.value - y.min) / (y.max - y.min) * HEIGHT;
+            // The name of each curve of a family stands at its end, where there is room.
+            if (curve.label && last.value !== null && height >= 0 && height <= HEIGHT &&
+                    !ends.some((other) => Math.abs(other.height - height) < 12)) {
+                ends.push({height, value: last.value, signal: signal.name, curve: curve.label});
+            }
+        }));
+        const colour = {field: 'signal', type: 'nominal', title: null, scale: {
+            domain: signals.map((s) => s.name), range: signals.map((s) => s.colour)}};
+        const vertical = {field: 'value', type: 'quantitative', scale: {domain: [y.min, y.max], nice: false, zero: false},
+            axis: axis(y, 6)};
+        const horizontal = {field: 'x', type: 'quantitative', scale: Object.assign({domain: [x.min, x.max], nice: false},
+            x.log ? {type: 'log'} : {zero: false}), axis: axis(x, 10)};
+        const legend = {orient: 'bottom', symbolType: 'stroke', labelLimit: 0};
+        const line = {mark: {type: 'line', clip: true, strokeWidth: 2}, encoding: Object.assign(
+            {x: horizontal, y: vertical, color: Object.assign({legend}, colour)},
+            ends.length ? {detail: {field: 'curve', type: 'nominal'}} : {},
+            across ? {order: {field: 'point', type: 'quantitative'}} : {})};
+        const names = {
+            data: {values: ends.map((end) => ({value: end.value, signal: end.signal, curve: end.curve}))},
+            mark: {type: 'text', align: 'left', baseline: 'middle', dx: 6, fontSize: 12},
+            encoding: {x: {value: 'width'}, y: vertical, text: {field: 'curve', type: 'nominal'}, color: colour},
+        };
+        return Object.assign({
+            $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
+            title: {text: heading, anchor: 'start', fontWeight: 'normal', fontSize: 13},
+            width: WIDTH,
+            height: HEIGHT,
+            background: 'white',
+            data: {values},
+        }, ends.length ? {layer: [line, names]} : line, {
+            config: Object.assign({
+                font: 'sans-serif',
+                axis: {gridColor: '#e2e5e9', labelColor: INK, titleColor: INK, titleFontWeight: 'normal', labelFontSize: 12,
+                    titleFontSize: 12},
+                legend: {labelFontSize: 12},
+                view: {stroke: '#e2e5e9'},
+            }, decimal === ',' ? {locale: {number: {decimal: ',', thousands: '.', grouping: [3], currency: ['', '']}}} : {}),
+        });
+    };
+
+    // The text of a file, with one line for each point.
+    const write = (content) => {
+        const {values} = content.data;
+        const text = JSON.stringify(Object.assign({}, content, {data: {values: []}}), null, 2);
+        const lines = values.map((v) => `      ${JSON.stringify(v)}`).join(',\n');
+        return text.replace('"values": []', () => `"values": [\n${lines}\n    ]`) + '\n';
+    };
+
+    // The picture. libraries is what load() gave.
+    const svg = async({vega, lite}, content) => {
+        const quiet = {warn: () => quiet, info: () => quiet, debug: () => quiet, error: () => quiet, level: () => quiet};
+        const view = new vega.View(vega.parse(lite.compile(content, {logger: quiet}).spec), {renderer: 'none'});
+        try {
+            return await view.toSVG();
+        } finally {
+            view.finalize();
+        }
+    };
+
+    // A name for the file from the name of the plot, in letters that every system takes.
+    const fileName = (title) => {
+        const word = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '').slice(0, 40).replace(/-$/, '');
+        return `ngspice-${word || 'plot'}`;
+    };
+
+    return {load, spec, write, svg, fileName};
+});
+
+})(defineAs("filter_ngspice/vega"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
  * Editable ngspice circuits.
  *
  * @module     filter_ngspice/viewer
@@ -3959,7 +4160,8 @@ function(Str, Schematic, Editor, Plots, Chart, Numbers, DataGrid, Csv, Log, Spec
         'blocksquare', 'blocksummer', 'blocktline', 'blocktriangle', 'blockxfer', 'blockzener', 'board', 'chip',
         'commandanalysis', 'commanddot', 'commandforbidden', 'commands', 'commandsungraded', 'copied', 'copy',
         'copyfailed', 'copynetlist', 'copypagecode', 'current', 'cut', 'delete', 'details', 'downloadcsv',
-        'downloadlog', 'edit', 'exitfullscreen', 'fewerparts', 'formula', 'frequency', 'from', 'fromfrequency',
+        'downloadfailed', 'downloadlog', 'downloadsvg', 'downloadvega', 'edit', 'exitfullscreen', 'fewerparts', 'formula',
+        'frequency', 'from', 'fromfrequency',
         'fullscreen', 'gain', 'gainratio', 'gate', 'givenpart', 'gridhint', 'help', 'hidelog', 'hidepoints', 'high',
         'hint', 'hintempty', 'hintplace', 'hintsim', 'hintwire', 'imaginarypart', 'inputnoise', 'inputresistance', 'kindac',
         'kindacsweep', 'kindcustom', 'kinddc', 'kinddcsweep', 'kindop', 'kindpulse', 'kindsine', 'kindtran', 'level',
@@ -4036,7 +4238,8 @@ function(Str, Schematic, Editor, Plots, Chart, Numbers, DataGrid, Csv, Log, Spec
         Chart.clear(out);
     };
 
-    const gridFolder = () => workerUrl.replace(/[^/]*$/, 'tabulator');
+    const vendorFolder = () => workerUrl.replace(/\/[^/]*$/, '');
+    const gridFolder = () => `${vendorFolder()}/tabulator`;
 
     const csvButton = (columns, texts) => {
         const button = el('button', 'btn btn-secondary btn-sm mb-2', texts.downloadcsv);
@@ -4151,6 +4354,7 @@ function(Str, Schematic, Editor, Plots, Chart, Numbers, DataGrid, Csv, Log, Spec
             return;
         }
         const ChartJs = await Chart.load();
+        const saving = {folder: vendorFolder(), texts};
         const complex = result.dataType === 'complex';
         const first = result.data[0];
         const xs = Array.from(first.values).map((v) => (complex ? v.real : v));
@@ -4209,7 +4413,7 @@ function(Str, Schematic, Editor, Plots, Chart, Numbers, DataGrid, Csv, Log, Spec
                 return Object.assign(toSignal(d.name, values, n), {key: name});
             });
             if (signals.length) {
-                Chart.draw(ChartJs, out, {title, unit: complex ? 'dB' : unit, x, signals}, hidden);
+                Chart.draw(ChartJs, out, {title, unit: complex ? 'dB' : unit, x, signals}, hidden, saving);
             }
         };
         const others = result.data.slice(1);
@@ -4274,7 +4478,7 @@ function(Str, Schematic, Editor, Plots, Chart, Numbers, DataGrid, Csv, Log, Spec
                 x: axis,
                 across: Boolean(across),
                 signals,
-            }, hidden);
+            }, hidden, saving);
         });
         await pointsButton(out, columns, view, texts);
     };
