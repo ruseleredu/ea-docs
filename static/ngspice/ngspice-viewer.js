@@ -22,6 +22,20 @@ const script = (src, name) => new Promise((resolve, reject) => {
 });
 const require = ([name], resolve, reject) =>
     (name === "core/chartjs" ? script(base + "chart.umd.js", "Chart") : script(name, "Tabulator")).then(resolve, reject);
+// Vega and Vega-Lite: vega.js asks for them with settings. One after the other, because the second needs the first.
+require.config = ({baseUrl, paths, urlArgs}) => async(names, resolve, reject) => {
+    try {
+        const loaded = [];
+        for (const name of names) {
+            const src = baseUrl.replace(/\/$/, "") + "/" + paths[name] + ".js?" + urlArgs;
+            // In window vega-lite is vegaLite.
+            loaded.push(await script(src, name.replace(/-(\w)/g, (all, letter) => letter.toUpperCase())));
+        }
+        resolve(...loaded);
+    } catch (error) {
+        reject(error);
+    }
+};
 made["core/str"] = {get_strings: async(list) => {
     const texts = STRINGS[document.documentElement.lang.slice(0, 2)] || STRINGS.en;
     return list.map(({key}) => texts[key] ?? STRINGS.en[key] ?? key);
