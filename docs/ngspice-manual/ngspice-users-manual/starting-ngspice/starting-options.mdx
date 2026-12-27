@@ -100,6 +100,6 @@ rusage time
 .endc
 ```
 
-The commands within the `.control` section are executed in the order they are listed and only **after** the circuit has been read in and parsed. If you want to have a command being executed **before** circuit parsing, you may use the prefix pre\_ ([13.5.57](../interactive-interpreter/commands.mdx#subsec-pre-command-execute-commands)) to the command.
+The commands within the `.control` section are executed in the order they are listed and only **after** the circuit has been read in and parsed. If you want to have a command being executed **before** circuit parsing, you may use the prefix pre\_ ([13.5.56](../interactive-interpreter/commands.mdx#subsec-pre-command-execute-commands)) to the command.
 
 A warning is due however: If your circuit file contains such a control section (`.control` ... `.endc`), you should *not* start ngspice in batch mode (with -b as parameter). The outcome may be unpredictable!

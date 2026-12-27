@@ -47,11 +47,11 @@ sndprint v(10) v(9)
 General form:
 
 ```spice
-SNDPARAM FILENAME [ SAMPLERATE [FORMAT [V_MULT [V_OFFSET] [OVERSAMPLING] ] ] ]
+SNDPARAM FILENAME [ SAMPLERATE [FORMAT [V_OFF [V_MULT] [OVERSAMPLING] ] ] ]
 SNDPRINT OV1 [ OV2 ... OV8 ]
 ```
 
-`sndparam` affects all following `.sndprint` lines. If not specified the defaults values are used: `.sndparam spice.wav 48000 -1 1.0 0.0 4`.
+`sndparam` affects all following `.sndprint` lines. If not specified the defaults values are used: `.sndparam spice.wav 48000 -1 0.0 1.0 64`.
 
 - \<filename> of the output file - it will be converted to lower case and must not contain spaces or special characters.
 
@@ -64,9 +64,9 @@ SNDPRINT OV1 [ OV2 ... OV8 ]
   - \>0 : libsndfile numeric format SF\_FORMAT\_XXX - example: (SF\_FORMAT\_WAV \| SF\_FORMAT\_PCM\_24) = 0x010000 \| 0x003 = 65539
   - currently the following text shortcuts are defined: wav16, wav24, wav32, aiff and aliki.
 
-- \<v\_mult> specifies a multiplier to extend the dynamic range or normalize the value.
-
 - \<v\_off> is an offset voltage added after multiplication
+
+- \<v\_mult> specifies a multiplier to extend the dynamic range or normalize the value.
 
 - \<oversamling> allows to downsample/interpolate when writing the file.
 

@@ -107,9 +107,9 @@ Instance parameters are listed in each of the following device descriptions. Mod
 
 ## 3.2.3 Model binning \{#model-binning}
 
-Binning is a kind of range partitioning for geometry dependent models like MOSFET’s. The purpose is to cover larger geometry ranges (Width and Length) with higher accuracy than the model built-in geometry formulas. Each size range described by the additional model parameters LMIN, LMAX, WMIN and WMAX has its own model parameter set. These model cards are defined by a number extension, like ‘nch.1’. ngspice has an algorithm to choose the right model card by the requested W and L.
+Binning is a kind of range partitioning for geometry dependent models like MOSFET's. The purpose is to cover larger geometry ranges (Width and Length) with higher accuracy than the model built-in geometry formulas. Each size range described by the additional model parameters LMIN, LMAX, WMIN and WMAX has its own model parameter set. These model cards are defined by a number extension, like ‘nch.1’. ngspice has an algorithm to choose the right model card by the requested W and L.
 
-A model card is chosen if LMIN \<= L \< LMAX and WMIN \<= W \< WMAX. So a size on a common edge of two bins goes to the upper bin. A size exactly on the outermost LMAX or WMAX finds no model card. Some PDKs have round outer limits, so their largest size lies on LMAX or WMAX. With **`set binoutermax`** (e.g. in .spiceinit) or **`.option binoutermax`**, such a size is accepted if no model card holds it by the rule above. W is the width per finger W/NF if **`wnflag`**=1 (default with ngbehavior=hsa), or the total width if **`wnflag`**=0.
+This is implemented for BSIM3 ([7.6.3.3](../device-models/mosfets.mdx#subsubsec-bsim3-model)) and BSIM4 ([7.6.3.4](../device-models/mosfets.mdx#subsubsec-bsim4-model)) models.
 
 ## 3.2.4 Initial conditions \{#initial-conditions}
 

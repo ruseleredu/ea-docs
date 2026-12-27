@@ -204,7 +204,7 @@ Set variable no\_spiceinit: do not search for or read user initialization file `
 
 ### 15.3.2.19 pevt\_shared\_data ngGet\_Evt\_NodeInfo(char\*) \{#pevt-shared-data-ngget-evt-nodeinfo-char}
 
-Get the event history of a node. The result becomes invalid, and memory is released, by any later call to this function. Results must be copied to build a full picture of event history. The caller is responsible for ensuring that memory is freed: if node\_name is NULL, previous data is deleted.
+Get info about the event node vector. If node\_name is NULL, just delete previous data
 
 ### 15.3.2.20 char\*\* ngSpice\_AllEvtNodes(void) \{#char-ngspice-allevtnodes-void}
 

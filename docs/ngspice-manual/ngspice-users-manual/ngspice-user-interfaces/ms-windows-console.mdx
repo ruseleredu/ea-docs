@@ -5,7 +5,7 @@ sidebar_position: 3
 custom_edit_url: null
 ---
 
-If the `--with-wingui` flag for ./configure under MINGW is omitted (see [28.2.4](../../miscellaneous/compilation-notes/ngspice-compilation-under-windows-os.mdx#subsec-ngspice-mingw-or)) or console\_debug or console\_release is selected in the MS Visual Studio configuration manager, then ngspice will compile without any internal graphical input or output capability. This may be useful if you apply ngspice in a pipe inside the MSYS window, or use it being called from another program, and just generating output files from a given input. The `plot` ([13.5.56](../interactive-interpreter/commands.mdx#subsec-plot-plot-values)) command will not work and leads to an error message. In the MS Windows release of ngspice its binary is distributed as `ngspice_con.exe`.
+If the `--with-wingui` flag for ./configure under MINGW is omitted (see [28.2.4](../../miscellaneous/compilation-notes/ngspice-compilation-under-windows-os.mdx#subsec-ngspice-mingw-or)) or console\_debug or console\_release is selected in the MS Visual Studio configuration manager, then ngspice will compile without any internal graphical input or output capability. This may be useful if you apply ngspice in a pipe inside the MSYS window, or use it being called from another program, and just generating output files from a given input. The `plot` ([13.5.55](../interactive-interpreter/commands.mdx#subsec-plot-plot-values)) command will not work and leads to an error message. In the MS Windows release of ngspice its binary is distributed as `ngspice_con.exe`.
 
 Only on the ngspice console binary in MS Windows input/output redirection is possible, if ngspice is called (e.g. within a MSYS shell or from a shell script) like
 

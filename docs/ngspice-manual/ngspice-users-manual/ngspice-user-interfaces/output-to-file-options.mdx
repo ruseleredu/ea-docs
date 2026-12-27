@@ -248,7 +248,7 @@ This is the traditional spice-compatible output file for simulation data. It wil
 ngspice -b -r mysim.raw -o mysim.log myinput.cir
 ```
 
-where mysim.raw, following the -r flag, is the rawfile. It may be created as well from inside a control section using the `write` command ([13.5.109](../interactive-interpreter/commands.mdx#subsec-write-write-data)) like
+where mysim.raw, following the -r flag, is the rawfile. It may be created as well from inside a control section using the `write` command ([13.5.108](../interactive-interpreter/commands.mdx#subsec-write-write-data)) like
 
 ```spice
 write mysim.raw all
@@ -270,7 +270,7 @@ All simulations (e.g. if .tran follow .ac) will be saved consecutively. If using
 
 ### 14.6.2.2 Command wrdata \{#command-wrdata}
 
-`wrdata` generates a file containing simulation data in a tabular fashion. For details please see [13.5.108](../interactive-interpreter/commands.mdx#subsec-wrdata-write-data). The following variables and options are aknowledged:
+`wrdata` generates a file containing simulation data in a tabular fashion. For details please see [13.5.107](../interactive-interpreter/commands.mdx#subsec-wrdata-write-data). The following variables and options are aknowledged:
 
 - **`appendwrite`** Append to the file when a write command is issued, if one already exists.
 - **`numdgt`** The number of digits to use when printing tables of data (`print col`). The default precision is 6 digits. On the PC, approximately 16 decimal digits are available using double precision, so p should not be more than 16. If the output number is negative, one digit less is printed to ensure constant widths in tables.
@@ -279,7 +279,7 @@ All simulations (e.g. if .tran follow .ac) will be saved consecutively. If using
 
 ### 14.6.2.3 Command wrs2p, Touchstone File Format Version 1 \{#command-wrs2p-touchstone-file-format-version-1}
 
-`wrs2ps` allows to write a file, containing S parameter data, in the Touchstone File Format Version 1. For details please see [13.5.111](../interactive-interpreter/commands.mdx#subsec-wrs2p-write-scattering) for the command and [13.9](../interactive-interpreter/scattering-parameters-s-parameters.mdx) for generating the S-parameters.
+`wrs2ps` allows to write a file, containing S parameter data, in the Touchstone File Format Version 1. For details please see [13.5.110](../interactive-interpreter/commands.mdx#subsec-wrs2p-write-scattering) for the command and [13.9](../interactive-interpreter/scattering-parameters-s-parameters.mdx) for generating the S-parameters.
 
 ### 14.6.2.4 Output redirection \{#output-redirection}
 
@@ -327,7 +327,7 @@ General Form:
 print [col] [line] expr ...
 ```
 
-Prints the vector(s) described by the expression `expr`. Please see [13.5.59](../interactive-interpreter/commands.mdx#subsec-print-print-values) for details. Expression `expr`. may be a list of vectors, but also a mathematical expression combining vectors and constants according to [13.2](../interactive-interpreter/expressions-functions-and-constants.mdx).
+Prints the vector(s) described by the expression `expr`. Please see [13.5.58](../interactive-interpreter/commands.mdx#subsec-print-print-values) for details. Expression `expr`. may be a list of vectors, but also a mathematical expression combining vectors and constants according to [13.2](../interactive-interpreter/expressions-functions-and-constants.mdx).
 
 Example:
 

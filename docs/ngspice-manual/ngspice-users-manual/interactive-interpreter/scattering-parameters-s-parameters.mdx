@@ -11,11 +11,11 @@ import Anchor from '../../_anchor.js';
 
 ngspice supports calculating, `printing` and `plotting` of the scattering parameters in two fashions.
 
-Intrinsic commands (`.sp`, see [11.3.8](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sp-s-parameter) and `sp`, see [13.5.89](./commands.mdx#subsec-spec-create-a-1)) will generate S-parameters versus frequency from any suitable multi-port circuit at varying frequencies. Besides the s matrix (with S\_1\_1, S\_2\_1, S\_1\_2, and S\_2\_2 for a two-port circuit), the Y and T matrix vector values are calculated and saved as well.
+Intrinsic commands (`.sp`, see [11.3.8](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sp-s-parameter) and `sp`, see [13.5.88](./commands.mdx#subsec-spec-create-a-1)) will generate S-parameters versus frequency from any suitable multi-port circuit at varying frequencies. Besides the s matrix (with S\_1\_1, S\_2\_1, S\_1\_2, and S\_2\_2 for a two-port circuit), the Y and T matrix vector values are calculated and saved as well.
 
 A command line script, available from the ngspice distribution at examples/control\_structs/s-param.cir, creates S-parameters S\_1\_1, S\_2\_1, S\_1\_2, and S\_2\_2 of any two port circuit.
 
-The printed output using `wrs2p` (see Chapt. [13.5.111](./commands.mdx#subsec-wrs2p-write-scattering)) is a **Touchstone® version 1** format file. The file follows the format according to The Touchstone File Format Specification, Version 2.0, available from [here](http://www.eda.org/ibis/touchstone_ver2.0/). An example is given as number 13 on page 15 of that specification.
+The printed output using `wrs2p` (see Chapt. [13.5.110](./commands.mdx#subsec-wrs2p-write-scattering)) is a **Touchstone® version 1** format file. The file follows the format according to The Touchstone File Format Specification, Version 2.0, available from [here](http://www.eda.org/ibis/touchstone_ver2.0/). An example is given as number 13 on page 15 of that specification.
 
 ## 13.9.2 S-parameter measurement basics \{#s-parameter-measurement-basics}
 
@@ -142,7 +142,7 @@ Equations [13.16](#eq-2) and [13.18](#eq-1) now tell us how to measure $s_{11}$ 
 
 ## 13.9.3 Usage of .sp and sp \{#usage-of-sp-and-sp}
 
-Please have a look at the intrinsic commands (`.sp`, see [11.3.8](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sp-s-parameter) and `sp`, see [13.5.89](./commands.mdx#subsec-spec-create-a-1)) for generating S-parameters versus frequency.
+Please have a look at the intrinsic commands (`.sp`, see [11.3.8](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sp-s-parameter) and `sp`, see [13.5.88](./commands.mdx#subsec-spec-create-a-1)) for generating S-parameters versus frequency.
 
 ## 13.9.4 Usage of the script \{#usage-of-the-script}
 

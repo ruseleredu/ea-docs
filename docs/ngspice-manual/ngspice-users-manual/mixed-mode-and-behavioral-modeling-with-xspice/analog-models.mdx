@@ -1298,10 +1298,11 @@ In the above, you add the normalized coefficients and scale the filter through t
 
 Truncation error checking is included in the s-domain transfer block. This should provide for more accurate simulations, since the model will inherently request smaller time increments between simulation points if truncation errors would otherwise be excessive.
 
-The **int\_ic** parameter is an array (containing the integrator stage initial conditions) that must be of size one less than the array of values specified for the **den\_coeff** parameter. If everywhere a 0 start value is required, you may either omit **int\_ic** completely or add the **int\_ic** vector with adequate number of 0 coefficients (see the examples above and below).
+The **int\_ic** parameter is an array that must be of size one less as the array of values specified for the **den\_coeff** parameter. Even if a 0 start value is required, you have to add the specific int\_ic vector to the set of coefficients (see the examples above and below).
 
 ```spice
 Example SPICE Usage:
+
 a14 9 22 cheby_LP_3kHz
 .
 .

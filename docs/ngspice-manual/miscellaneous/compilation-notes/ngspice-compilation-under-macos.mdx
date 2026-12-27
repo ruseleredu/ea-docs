@@ -33,10 +33,60 @@ Setting some paths in front of the path variable may be required (e.g. for bison
 
 `compile_macos_clang_M2.sh` and `compile_macos_clang_M2_shared.sh.`
 
-## 28.3.2 Older Macs with Intel processors \{#older-macs-with-intel-processors}
+## 28.3.2 Compiling on (old) Intel Hardware: Prerequisites \{#compiling-on-old-intel-hardware-prerequisites}
 
-For Intel based Macs the scripts `compile_macos_gcc.sh` (gcc from Homebrew, with OpenMP), `compile_macos_clang.sh` (Apple clang, without OpenMP) and `compile_macos_shared.sh` (shared library) are provided. They have last been tested under Big Sur (macOS 11).
+Basically compiling for macOS is similar to compiling for Linux. But one has to take the many special features of the Apple world into account. The following is just a coarse description of a setup and compiling, tested under Big Sur (macOS 11) on an Apple MacBook-Air with Intel i5 chip. I reflects my (H. Vogt) setup for achieving a complete compile, including all relevant ngspice options. This setup has grown over time. Please check, and if something is missing if you do a fresh install and compile, please let me know.
+
+Ngspice is written in C and thus a complete C/C++ compilation environment is needed. Ngspice is developed with autotools, gcc, and GNU make. The graphics interface is using X11. Several additional libraries have to be installed. As a first step install the [Xquartz](https://www.xquartz.org/index.html) system, which enables X11 support. Sevral additional tools and libraries need to by downloaded and installed, either from [Brew](https://brew.sh/) or [MacPorts](https://www.macports.org/).
+
+Required tools are autoconf, automake, libtool, bison.
+
+Libraries are: readline, Xft2, Freetype, ncurses, fftw (optional), and several X11 extensions: Xaw, Xmu, Xt, Xext, Xrender, SM, ICE.
+
+The standard gcc provided by [Apple Xcode](https://developer.apple.com/xcode/) (in fact a link to a clang/llvm compiler) does not (yet?) support OpenMP, so you may use gcc-11 from Homebrew.
+
+The following table lists the libraries required by ngspice. Libs located in `/usr/local/opt/` and the compiler gcc-11 stem from Homebrew, the other libs are from macPorts.
+
+List of standard ngspice dependencies (acquired with command `otool -L /usr/local/bin/ngspice`):
+
+```text
+/usr/local/opt/ncurses/lib/libncursesw.6.dylib
+/usr/local/opt/gcc/lib/gcc/11/libstdc++.6.dylib
+/usr/local/opt/fftw/lib/fftw3.3.dylib
+/usr/local/opt/readline/lib/libreadline.8.dylib
+/opt/local/lib/libXaw.7.dylib
+/opt/local/lib/libXmu.6.dylib
+/opt/local/lib/libXt.6.dylib
+/opt/local/lib/libXext.6.dylib
+/opt/local/lib/libX11.6.dylib
+/opt/local/lib/libfontconfig.1.dylib
+/opt/local/lib/libXrender.1.dylib
+/opt/local/lib/libfreetype.6.dylib
+/opt/local/lib/libSM.6.dylib
+/opt/local/lib/libICE.6.dylib
+/usr/local/opt/gcc/lib/gcc/11/libgomp.1.dylib
+/usr/lib/libSystem.B.dylib
+/usr/local/lib/gcc/11/libgcc_s.1.dylib
+```
+
+## 28.3.3 Compiling ngspice \{#compiling-ngspice}
+
+A compile script is provided, supporting gcc-11 from Homebrew, see<br />[https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/compile\_macos\_gcc.sh](https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/compile_macos_gcc.sh).
 
 ngspice is also available from MacPorts, Homebrew or Fink, partially as source code, partially as an executable. ngspice from Homebrew for example currently does not offer the graphics interface to X11 (thus not needing the above mentioned Quartz installation and X11 runtime libraries).
+
+## 28.3.4 Compiling ngspice shared library \{#compiling-ngspice-shared-library}
+
+The ngspice shared library does not have any command line or graphics interface, thus neither needing X11 (Quartz) nor readline nor ncurses. Compilation (with gcc-11) is as straightforward as running the [compile script](https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/compile_macos_shared.sh). The list of depencencies now is shorter than before:
+
+List of shared ngspice dependencies (acquired with command `otool -L /usr/local/lib/libngspice.0.dylib`):
+
+```text
+/usr/local/opt/gcc/lib/gcc/11/libstdc++.6.dylib
+/usr/local/opt/fftw/lib/libfftw3.3.dylib
+/usr/local/opt/gcc/lib/gcc/11/libgomp.1.dylib
+/usr/lib/libSystem.B.dylib
+/usr/local/lib/gcc/11/libgcc_s.1.dylib
+```
 
 Currently no work has been done to create a package and have the package certified by Apple.

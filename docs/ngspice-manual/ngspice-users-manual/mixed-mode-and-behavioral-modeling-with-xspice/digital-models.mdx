@@ -1630,13 +1630,6 @@ Null_Allowed:       yes
 ## 8.4.25 d\_cosim \{#subsec-d-cosim}
 
 ```text
-SUMMARY
-
-    This file contains the interface specification file for the
-    d_cosim code model for general digital co-simulation.
-
-=============================================================================*/
-
 NAME_TABLE:
 
 Spice_Model_Name:      d_cosim
@@ -1698,28 +1691,6 @@ Vector:             no
 Vector_Bounds:      -
 Null_Allowed:       no
 
-PARAMETER_TABLE:
-
-Parameter_Name:     lib_args
-Description:        "Argument strings made available to the shared library"
-Data_Type:          string
-Default_Value:      -
-Limits:             -
-Vector:             yes
-Vector_Bounds:      -
-Null_Allowed:       yes
-
-PARAMETER_TABLE:
-
-Parameter_Name:     sim_args
-Description:        "Argument strings made available to the simulation"
-Data_Type:          string
-Default_Value:      -
-Limits:             -
-Vector:             yes
-Vector_Bounds:      -
-Null_Allowed:       yes
-
 /* Instances maintain an internal input event queue that should be at least
  * as large as the number of inputs.  Performance with clocked logic may
  * be improved by making it larger than (2 * F) / MTS, where F is
@@ -1751,7 +1722,7 @@ Null_Allowed:       yes
 STATIC_VAR_TABLE:
 
 Static_Var_Name:    cosim_instance
-Data_Type:          pointer
+Data_Type:        pointer
 Description:        "Per-instance structure"
 ```
 
@@ -1766,4 +1737,4 @@ Example SPICE usage:
     .model dut d_cosim simulation="./adc.so"
 ```
 
-Two methods for creating a suitable library from HDL code are described in section [10.3](../digital-device-models/digital-devices-defined-by-a-hardware-description-language.mdx).
+A method for creating a suitable library from HDL code is described in section [10.3](../digital-device-models/digital-devices-defined-by-a-hardware-description-language.mdx).

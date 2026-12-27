@@ -33,10 +33,10 @@ Download source from Git as described on the [sourceforge ngspice Git page](http
 git clone git://git.code.sf.net/p/ngspice/ngspice
 ```
 
-or via https protocol
+or via http protocol
 
 ```bash
-git clone https://git.code.sf.net/p/ngspice/ngspice
+git clone http://git.code.sf.net/p/ngspice/ngspice
 ```
 
 You will find the sources in directory `/home/myname/software/ngspice`. Now enter the ngspice top level directory `ngspice` (where the installation instruction file INSTALL can be found).
@@ -53,7 +53,7 @@ A suitable manual approach for compiling (without release directory) might be:
 
 ```bash
 $ ./autogen.sh
-$ ./configure --with-x
+$ ./configure --with-x CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"
 $ make clean
 $ make
 $ sudo make install
@@ -65,7 +65,24 @@ See the section titled 'Advanced Install' ([28.1.8](#subsec-advanced-install)) f
 
 **`--with-x`** Include the X11 graphics interface.
 
-Starting with ngspice-43, the options XSPICE, KLU, readline, OpenMP, FFTW3 and OSDI are included automatically. It is recommended to keep them, as they enhance ngspice capabilities significantly. How to de-select them is described in section [28.1.8.1](#subsec-options-specific-to).
+Starting with ngspice-43, the following options are included automatically: XSPICE (for XSPICE extensions, see chapters [8](../../ngspice-users-manual/mixed-mode-and-behavioral-modeling-with-xspice/index.mdx) and [24](../../xspice-software-users-manual/code-models-and-user-defined-nodes/index.mdx)), KLU (KLU matrix solver in addition to Sparse 1.3), readline, OpenMP (parallel model evaluation for selected device models), FFTW3 (use the fftw3 fast Fourier library) and OSDI (interface for loading Verilog-A compact device models compiled by OpenVAF (see [9.2](../../ngspice-users-manual/verilog-a-compact-device-models/osdi-openvaf.mdx))). These options may be de-selected, if not required:
+
+```text
+--disable-xspice
+--disable-klu
+```
+
+**`--with-readline=no`** If readline is not available, editline may be used.
+
+```text
+--disable-openmp
+-–disable-osdi
+-–with-fftw3=no
+```
+
+It is however recommended to keep the options, as they enhance ngspice capabilities significantly. Soundfile support is disabled automatically when its libraries and headers are not found.
+
+`CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"` will enable a 64 bit build (`-m64`) and stress the optmisation (`-O2`). `-s` will yield a minimum size executable (debug information stripped). On most systems `--disable-debug` will have the same effect. A 32bit build can be made if all 32 bit tools (compiler etc.) are installed and `-m32` is given instead of `-m64`. This is however not tested anymore, as 64 bit system prevail.
 
 `$make clean` may sometimes help avoiding mixing up old and newly created object files.
 
@@ -89,7 +106,7 @@ To learn more about Git, which can be both powerful and difficult to master, ple
 
 ## 28.1.3 Install from a tarball, e.g. from ngspice-47.tar.gz \{#subsec-install-from-a}
 
-This covers installation from a tarball (for example ngspice-47.tar.gz, to be found at https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/). After downloading the tar ball to a local directory unpack it using:
+This covers installation from a tarball (for example ngspice-39.tar.gz, to be found at http://sourceforge.net/projects/ngspice/files/ng-spice-rework/43/). After downloading the tar ball to a local directory unpack it using:
 
 ```bash
 $ tar -zxvf ngspice-47.tar.gz
@@ -100,7 +117,7 @@ Now change directories in to the top-level source directory (where this text fro
 You should be able to do:
 
 ```bash
-$ ./configure --with-x
+$ ./configure --with-x11
 $ make clean
 $ make
 $ sudo make install
@@ -117,7 +134,7 @@ The procedures described above will store the \*.o files (output of the compilat
 ```bash
 mkdir -p release
 cd release
-../configure --with-x <more options>
+../configure --with-x11 <more options>
 make install
 ```
 
@@ -125,20 +142,44 @@ This will create an object file directory tree, similar to the source file direc
 
 ## 28.1.5 ngspice as a shared library \{#ngspice-as-a-shared-library}
 
-How to compile ngspice as a shared library is described in section [15.1](../../ngspice-users-manual/ngspice-as-shared-library-or-dynamic-link-library/compile-options.mdx).
+From the tarball (for example ngspice-44.tar.gz, see above), with the GNU build process and the following options selected:
 
-## 28.1.6 Relative paths for spinit and code models \{#subsec-relpath}
+```bash
+$ ./configure --with-ngshared --enable-cider
+$ make clean
+$ make
+$ sudo make install
+```
 
-The configure option `--enable-relpath` makes ngspice look for its files relative to a directory instead of the installation prefix given by `--prefix`:
+you will get the ngspice shared library. A file `ngspice.pc` for `pkg-config` is generated.
 
-- spinit is read from `../share/ngspice/scripts`, relative to the current directory.
-- The code models are loaded from `../lib/ngspice`, as set in spinit. Under MS Windows this path is relative to the executable of the running program, i.e. ngspice.exe or the program that loads ngspice.dll. On other systems it is relative to the current directory.
+`$make clean` may sometimes help avoiding mixing up old and newly created object files. It is required if you make both shared and standard ngspice from the same setup.
 
-The current directory may be changed with the cd command (chapt. [13.5.12](../../ngspice-users-manual/interactive-interpreter/commands.mdx#subsec-cd-change-directory)). For the ngspice shared library it is determined by the calling program.
+With sources from git you have to do:
 
-Without `--enable-relpath` the absolute paths given by `--prefix` are used. Under MS Windows ngspice.exe always looks for spinit in `../share/ngspice/scripts` relative to its own directory, but the code model paths inside spinit stay absolute.
+```bash
+$ ./autogen.sh
+$ ./configure --with-ngshared --enable-cider
+$ make clean
+$ make
+$ sudo make install
+```
 
-Therefore `--enable-relpath` is useful if ngspice.exe or ngspice.dll under MS Windows is installed in or moved to a directory other than the `--prefix`.
+## 28.1.6 Relative paths for spinit and code models \{#relative-paths-for-spinit-and-code-models}
+
+The ./configure option
+
+```bash
+$ ./configure --enable-relpath
+```
+
+deserves some extra mentioning:
+
+It sets relative search paths for the file spinit and the XSPICE code models \*.cm. spinit will be look up in `../share/ngspice/scripts`. The search path for the code models (as set by the parameter to the `codemodel` command in spinit) is set to `../lib/ngspice`. The binary is found in `../bin`. All these paths are relative to the current directory. Under MS Windows, this is the directory of ngspice.exe as per default, but may be set to any other directory with the cd (chapt. [13.5.12](../../ngspice-users-manual/interactive-interpreter/commands.mdx#subsec-cd-change-directory)) command.
+
+The install path for the ngspice executable is determined by the `–-prefix` flag of `./configure`.
+
+The current directory for the ngspice shared library is determined by the calling program.
 
 ## 28.1.7 Installation on Red Hat or Oracle Linux (and similar, e.g. Centos) \{#installation-on-red-hat-or-oracle-linux-and-similar-e-g}
 
@@ -158,21 +199,17 @@ The following sections provide some guidance and descriptions for many, but not 
 
 ### 28.1.8.1 Options Specific to Using Ngspice \{#subsec-options-specific-to}
 
-Included by default. Each of them may be de-selected:
+Already included options:
 
-**`--disable-openmp`** Do not use OpenMP for the parallel evaluation of selected device models on multi-core processors (see Chapt. [12.10](../../ngspice-users-manual/starting-ngspice/ngspice-on-multi-core-processors-using-openmp.mdx)).
+**`--enable-openmp`** Compile ngspice for multi-core processors. Paralleling is done by OpenMP (see Chapt. [12.10](../../ngspice-users-manual/starting-ngspice/ngspice-on-multi-core-processors-using-openmp.mdx)).
 
-**`--disable-xspice`** Do not include the XSPICE mixed signal extensions with code model loading (see Chapt. [8](../../ngspice-users-manual/mixed-mode-and-behavioral-modeling-with-xspice/index.mdx) and section [II](../../xspice-software-users-manual/index.mdx)).
+**`--enable-xspice`** Enable XSPICE enhancements, yielding a mixed signal simulator integrated into ngspice with codemodel dynamic loading support. See Chapt. [8](../../ngspice-users-manual/mixed-mode-and-behavioral-modeling-with-xspice/index.mdx) and section [II](../../xspice-software-users-manual/index.mdx) for details.
 
-**`--disable-osdi`** Do not include the OSDI interface for loading Verilog-A compact device models compiled by OpenVAF (see [9.2](../../ngspice-users-manual/verilog-a-compact-device-models/osdi-openvaf.mdx)).
+**`-–enable-osdi`** Enable the OSDI interface for loading Verilog-A compact device models compiled by OpenVAF (see [9.2](../../ngspice-users-manual/verilog-a-compact-device-models/osdi-openvaf.mdx))
 
-**`--disable-klu`** Do not include the KLU matrix solver. Only Sparse 1.3 is then available.
+**`-–enable-klu`** Enable the KLU matrix solver
 
-**`--with-readline=no`** Do not use [GNU readline](http://tiswww.case.edu/php/chet/readline/rltop.html) for the command line interface. If readline is not available, editline may be used instead (see `--with-editline` below).
-
-**`--with-fftw3=no`** Do not use the FFTW3 library for fast Fourier transforms.
-
-Soundfile support is disabled automatically when its libraries and headers are not found.
+**`--with-readline=yes`** Enable [GNU readline support](http://tiswww.case.edu/php/chet/readline/rltop.html) for the command line interface.
 
 User-selectable options:
 
@@ -180,19 +217,21 @@ User-selectable options:
 
 **`--with-editline=yes`** Enables the use of the BSD editline library (libedit).<br /> See [http://www.thrysoee.dk/editline/](http://www.thrysoee.dk/editline/). To be used in addition with switching off readline by **`--with-readline=no.`**
 
-**`--without-x`** Disable the X-Windows graphical system. Compile without needing X headers and X libraries. The `plot` command ([13.5.56](../../ngspice-users-manual/interactive-interpreter/commands.mdx#subsec-plot-plot-values)) is now disabled. You may use Gnuplot ([13.5.38](../../ngspice-users-manual/interactive-interpreter/commands.mdx#subsec-gnuplot-graphics-output)) or pyplot instead.
+**`--without-x`** Disable the X-Windows graphical system. Compile without needing X headers and X libraries. The `plot` command ([13.5.55](../../ngspice-users-manual/interactive-interpreter/commands.mdx#subsec-plot-plot-values)) is now disabled. You may use Gnuplot ([13.5.38](../../ngspice-users-manual/interactive-interpreter/commands.mdx#subsec-gnuplot-graphics-output)) or pyplot instead.
 
 **`--with-tcl=tcldir`** When configured with this option the tcl module ‘tclspice’ is compiled and installed instead of plain ngspice.
 
 **`--with-ngshared`** This option will create a shared library (\*.so in Linux) or dynamic link library (\*.dll) instead of plain ngspice.
 
-**`--enable-relpath`** Look for spinit and the code models relative to the current directory or the executable instead of the installation prefix, see section [28.1.6](#subsec-relpath).
+**`--enable-relpath`** This options introduces a search path for spinit relative to the calling executable (ngspice or the caller using the ngspice shared library) as `../share/ngspice`. In spinit the search path for code models is also set as relative as `../lib`. This option may be effective especially when not using standard installation paths in Linux, but especially for ngspice.dll under MS Windows, if to be installed in other directories than in C:\\Spice64.
 
-**`--enable-debug`** Compile with debug information (`-g -O0` with gcc) instead of the optimized default (`-O2 -s`). Select this option if you want to run ngspice in a debugger (e.g. gdb).
+**`--disable-debug`** This option will remove the '-g' option passed to the compiler. This speeds up execution time, creates a small executable, and is recommended for normal use. If you want to run ngspice in a debugger (e.g. gdb), you should **not** select this option.
 
-**`--disable-pss`** Switch off the Periodic Steady State analysis, which is included by default.
+**`--enable-pss`** This is an experimental feature to enable Periodic Steady State Analysis.
 
 **`--enable-oldapps`** Beginning with ngspice-28, only ngspice executable is made. If you need old apps like ngmakeidx, ngmultidec, ngproc2mod, ngsconvert, use this ./configure flag. ngnutmeg is no longer made due to incompatibilities, its functions are available by plain ngspice.
+
+**`--with-fftw3=no`** Do not check for and use the fftw fast fourier transform library ([www.fftw.org](http://www.fftw.org)). Use an internal fft algorithm instead. Default is **`yes`**.
 
 **`--disable-utf8`** Switch off UNICODE support, use extended ASCII with Western character support instead.
 
@@ -206,6 +245,8 @@ The following options are seldom used today, not tested, some may even no longer
 
 **`--enable-capbypass`** Bypass calculation of cbd/cbs in the mosfets if the vbs/vbd voltages are unchanged.
 
+**`--enable-capzerobypass`** Bypass all the cbd/cbs calculations if Czero is zero. This is enabled by default since rework-18.
+
 **`--enable-expdevices`** Enable experimental devices. This option is used by developers to mask devices under development. Almost useless for users.
 
 **`--enable-experimental`** This may be used to enable some experimental code. The code has to be encapsulated into `#ifdef EXPERIMENTAL_CODE ... #endif` constructs. Currently there is no such code available.
@@ -217,6 +258,8 @@ The following options are seldom used today, not tested, some may even no longer
 **`--enable-nodelimiting`** Experimental damping scheme
 
 **`--enable-nobypass`** Don't bypass recalculations of slowly changing variables
+
+**`--enable-nosqrt`** Use always log/exp for non-linear capacitances
 
 `--enable-predictor` Enable a predictor method for convergence
 
@@ -232,9 +275,13 @@ The following options are seldom used today, not tested, some may even no longer
 
 **`--enable-blktmsdebug`** Debug distortion code \*BLOCKTIMES\*
 
+**`--enable-checkergcc`** Option for compilation with checkergcc.
+
 **`--enable-cpdebug`** Enable ngspice shell code debug.
 
 **`--enable-ftedebug`** Enable ngspice frontend debug.
+
+**`--enable-gc`** Enable the Boehm-Weiser Conservative Garbage Collector.
 
 **`--enable-pzdebug`** Debug pole/zero code.
 
@@ -246,18 +293,39 @@ The following options are seldom used today, not tested, some may even no longer
 
 **`--enable-stepdebug`** Turns on debugging of convergence steps in transient analysis
 
-### 28.1.8.4 Installation directory and compiler flags \{#installation-directory-and-compiler-flags}
+### 28.1.8.4 Compilers and Options \{#compilers-and-options}
 
-By default `make install` installs ngspice below `/usr/local` (`/usr/local/bin`, `/usr/local/lib/ngspice`, `/usr/local/share/ngspice`). Another installation prefix is selected with `--prefix=PATH`, for example
+Some systems require unusual options for compilation or linking that the configure script does not know about. You can give configure initial values for variables by setting them in the environment. Using a Bourne-compatible shell, you can do that on the command line like this:
 
-```bash
-$ ./configure --prefix=$HOME/ngspice
+```text
+CC=c89
+CFLAGS=-O2
+LIBS=-lposix
+./configure
 ```
 
-Compiler and linker flags may be given on the configure command line, for example
+Or on systems that have the env program, you can do it like this:
 
-```bash
-$ ./configure CFLAGS="-O2" LDFLAGS="-s"
+```text
+env CPPFLAGS=-I/usr/local/include
+LDFLAGS=-s
+./configure
 ```
 
-If `CFLAGS` is given, configure does not set its own default flags. All other generic options (`--exec-prefix`, `--bindir`, `--program-prefix` and many more) are listed by `./configure --help`.
+### 28.1.8.5 Installation Names \{#installation-names}
+
+By default, make install will install the package's files in /usr/local/bin, /usr/local/man, etc. You can specify an installation prefix other than /usr/local by giving configure the option –prefix=PATH.
+
+You can specify separate installation prefixes for architecture-specific files and architecture-independent files. If you give configure the option –exec-prefix=PATH, the package will use PATH as the prefix for installing programs and libraries. Documentation and other data files will still use the regular prefix.
+
+In addition, if you use an unusual directory layout you can give options like –bindir=PATH to specify different values for particular kinds of files. Run configure –help for a list of the directories you can set and what kinds of files go in them.
+
+If the package supports it, you can cause programs to be installed with an extra prefix or suffix on their names by giving configure the option –program-prefix=PREFIX or –program-suffix=SUFFIX.
+
+When installed on MinGW with MSYS alternative paths are not fully supported. See ‘How to make ngspice with MINGW and MSYS’ ([28.2.2](./ngspice-compilation-under-windows-os.mdx#subsec-how-to-make)) for details.
+
+### 28.1.8.6 Optional Features \{#optional-features}
+
+Some packages pay attention to –enable-FEATURE options to configure, where FEATURE indicates an optional part of the package. They may also pay attention to –with-PACKAGE options, where PACKAGE is something like gnu-as or ‘x’ (for the X Window System). The README should mention any –enable- and –with- options that the package recognizes.
+
+For packages that use the X Window System, configure can usually find the X include and library files automatically, but if it doesn't, you can use the configure options –x-includes=DIR and –x-libraries=DIR to specify their locations.

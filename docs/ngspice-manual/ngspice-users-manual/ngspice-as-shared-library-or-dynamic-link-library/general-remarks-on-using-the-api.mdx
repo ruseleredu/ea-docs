@@ -19,7 +19,7 @@ The ‘typical usage’ examples given below are part of a caller written in C.
 
 ### 15.4.1.1 Loading from file \{#loading-from-file}
 
-As with interactive ngspice, you may use the ngspice internal command source ([13.5.88](../interactive-interpreter/commands.mdx#subsec-source-read-a)) to load a complete netlist from a file.
+As with interactive ngspice, you may use the ngspice internal command source ([13.5.87](../interactive-interpreter/commands.mdx#subsec-source-read-a)) to load a complete netlist from a file.
 
 Typical usage:
 
@@ -115,7 +115,7 @@ After halting ngspice by stopping the background thread ([15.4.2](#subsec-runnin
 
 ## 15.4.5 Output \{#output}
 
-After the simulation is finished, use the ngspice commands **write** ([13.5.109](../interactive-interpreter/commands.mdx#subsec-write-write-data)) or **wrdata** ([13.5.108](../interactive-interpreter/commands.mdx#subsec-wrdata-write-data)) to output data to a file as usual, use the **print** command ([13.5.59](../interactive-interpreter/commands.mdx#subsec-print-print-values)) to retrieve data via callback **SendChar** ([15.3.3.1](./shared-ngspice-api.mdx#subsec-typedef-int-sendchar-char)), or refer to accessing the data as described in Chapt. [15.4.3](#subsec-accessing-data).
+After the simulation is finished, use the ngspice commands **write** ([13.5.108](../interactive-interpreter/commands.mdx#subsec-write-write-data)) or **wrdata** ([13.5.107](../interactive-interpreter/commands.mdx#subsec-wrdata-write-data)) to output data to a file as usual, use the **print** command ([13.5.58](../interactive-interpreter/commands.mdx#subsec-print-print-values)) to retrieve data via callback **SendChar** ([15.3.3.1](./shared-ngspice-api.mdx#subsec-typedef-int-sendchar-char)), or refer to accessing the data as described in Chapt. [15.4.3](#subsec-accessing-data).
 
 Typical usage:
 

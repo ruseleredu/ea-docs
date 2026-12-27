@@ -279,13 +279,15 @@ Ngspice provides several MOSFET device models, which differ in the formulation o
 <tr>
 <td rowSpan={2}>OSDI</td>
 <td rowSpan={2}>see [9.2](../verilog-a-compact-device-models/osdi-openvaf.mdx)</td>
-<td colSpan={5}>With its OSDI interface all MOS models written in Verilog-A and compiled with [OpenVAF](https://github.com/arpadbuermen/OpenVAF) are available</td>
+<td colSpan={5}>With its OSDI interface all MOS models written in Verilog-A and compiled with [OpenVAF](https://openvaf.semimod.de/) are available</td>
 </tr>
 <tr>
 <td colSpan={5}>Examples: BSIMBULK, BSIM-CMG, BSIM-IMG, PSP, HiSIM (see [VA-Models](https://github.com/dwarning/VA-Models)).</td>
 </tr>
 </tbody>
 </table>
+
+With the (new in ngspice-39) OpenVAF/OSDI approach (see [9](../verilog-a-compact-device-models/index.mdx)), all modern MOS models, written in Verilog-A, become available, like BSIMBULK, BSIM-CMG and BSIM-IMG, PSP, HiSim etc..
 
 ### 7.6.2.1 MOS Level 1 \{#mos-level-1}
 
@@ -541,7 +543,7 @@ There are two model implementations available - see also [HiSIM Research Center]
 
 ## 7.6.7 MOS models available via OpenVAF/OSDI \{#mos-models-available-via-openvaf-osdi}
 
-Verilog-A compact MOS models are available via the OSDI interface (see chapter [9](../verilog-a-compact-device-models/index.mdx)), with N instances and native model cards, or with M instances after binding a level with `osdi_bind` (see [9.6](../verilog-a-compact-device-models/model-cards-with-a-level-osdi-bind.mdx)). Some of them are:
+With its integrated [OSDI interface](https://semimod.de/projects/) and the [OpenVAF](https://openvaf.semimod.de/) compiler (see chapter [9](../verilog-a-compact-device-models/index.mdx) for details), ngspice makes available several Verilog-A compact MOS models. To obtain the sources you may visit the github repository [VA-Models](https://github.com/dwarning/VA-Models) which assembles most of the publicly available Verilog-A compact models. To just name a few models:
 
 ### 7.6.7.1 PSP model \{#psp-model}
 

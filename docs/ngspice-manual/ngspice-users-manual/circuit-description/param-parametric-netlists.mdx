@@ -93,9 +93,10 @@ Here **`<name>`** is the symbolic name given to that instance of the subcircuit,
 Subcircuit example with parameters:
 
 ```spice
+* Param-example
 .param amplitude= 1V
 *
-.subckt myfilter in out rval=100k cval=100nF
+.subckt myfilter in out rval=100k  cval=100nF
 Ra in p1   {2*rval}
 Rb p1 out  {2*rval}
 C1 p1 0    {2*cval}
@@ -107,27 +108,6 @@ R1 p2 0    {rval}
 X1 input output myfilter rval=1k cval=1n
 V1 input 0 AC {amplitude}
 .end
-```
-
-Parameters may be strings, which have to be enclosed by double quotes. During text replacement of a named parameter, using the braces \{\}, the double quotes are not included, so have to be added if required, e.g. like `input_file="{...}"`.
-
-Subcircuit example with string parameters:
-
-```spice
-.param myfile = "indata.txt"
-*
-.subckt mysource1 n1 n2 infile = "indata.txt"
-a1 [n1 n2] input_vector
-.model input_vector d_source(input_file = "{infile}")
-.ends
-*
-.subckt mysource2 n1 n2 infile = {myfile}
-a1 [n1 n2] input_vector
-.model input_vector d_source(input_file = "{infile}")
-.ends
-*
-X1 d1 d2 mysource1
-X2 d3 d4 mysource2
 ```
 
 ## 2.11.4 Symbol scope \{#symbol-scope}

@@ -41,7 +41,9 @@ These are the minimal versions, using default parameters supplied by ngspice. Fu
 
 - **`LEVEL`**=1: This is the original SPICE BJT model, and it is the default model if the **`LEVEL`** keyword is not specified on the `.model` line. By activating certain parameter a modified version of the original SPICE BJT that models both vertical and lateral devices, includes temperature corrections of collector, emitter and base resistors and allow modeling of quasi-saturation effects.
 - **`LEVEL`**=4: Advanced VBIC model (see [7.3.4](#subsec-vbic-model) and [http://www.designers-guide.org/VBIC/](http://www.designers-guide.org/VBIC/) for details)
-- **`LEVEL`**=8: HICUM/L2 model (see [the official website](https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html) for details)
+- **`LEVEL`**=8: HICUM/L2 model (see [7.3.5](#subsec-hicuml2-model) and [the official website](https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html) for details)
+
+With the (new in ngspice-39) OpenVAF/OSDI approach (see [9](../verilog-a-compact-device-models/index.mdx)), all modern bipolar models, written in Verilog-A, become available, like VBIC, Mextram and HICUM.
 
 ## 7.3.3 Gummel-Poon Models \{#gummel-poon-models}
 
@@ -232,17 +234,9 @@ rsa 2 amb 1.3
 .ends
 ```
 
-## 7.3.5 BJT models available via OpenVAF/OSDI \{#bjt-models-available-via-openvaf-osdi}
+## 7.3.5 HICUM level 2 Model \{#subsec-hicuml2-model}
 
-Verilog-A compact BJT models are available via the OSDI interface (see chapter [9](../verilog-a-compact-device-models/index.mdx)), with N instances and native model cards, or with Q instances after binding a level with `osdi_bind` (see [9.6](../verilog-a-compact-device-models/model-cards-with-a-level-osdi-bind.mdx)). Some of them are:
-
-### 7.3.5.1 HICUM level 0 \{#hicum-level-0}
-
-HICUM/L0 is being developed to reduce the simulation and design time especially for larger circuits. It addresses, compared to the SPICE Gummel-Poon model, modern BJT and HBT technologies by including more accurate formulations for important physical effects such as forward transit time, base-collector punch-through and collector impact ionization.
-
-### 7.3.5.2 HICUM level 2 \{#hicum-level-2}
-
-HICUM/L2 stands for HIgh CUrrent Model and targets the design of bipolar transistor circuits at high-frequencies and high-current densities using a wide range of Si, SiGe or III-V based process technologies. The compact model that contains accurate formulations of all known physical effects, enables geometry scaling and statistical modeling, and covers a wide temperature, operating and frequency range. The model has been shown to be applicable to many process generations of SiGe HBTs and also to InP HBTs, including high-speed and high-voltage device designs.
+The physics-based HIgh-CUrrent Model (HICUM) Level2 (L2) has been a standard compact model for bipolar junction transistors and heterojunction bipolar transistors (HBTs) for many years. The model has been shown to be applicable to many process generations of SiGe HBTs and also to InP HBTs, including high-speed and high-voltage device designs. The implemented version in Ngspice is HICUML2/2.4 and can be activated by BJT model parameter level=8.
 
 HICUML2 captures most to all known physical effects relevant in HBTs, in example:
 
@@ -253,7 +247,7 @@ HICUML2 captures most to all known physical effects relevant in HBTs, in example
 - accurate modeling of the temperature dependence
 - excess phase between base and collector current
 
-More information regarding the model and its parameters can be found on the [website](https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html).
+Note that the noise correlation network is not implemented in Ngspice. More information regarding the model and its parameters can be found on the [website](https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html).
 
 The equivalent circuit of the model is shown in fig. [7.4](#fig-hicum). The model is employed in many PDKs for state-of-the-art SiGe and InP HBTs and is actively developed at TU Dresden.
 
@@ -263,7 +257,11 @@ The equivalent circuit of the model is shown in fig. [7.4](#fig-hicum). The mode
 
 **Figure 7.4:** The equivalent circuit of HICUM/L2 without the self-heating, NQS and noise correlation networks.
 
-By connecting the T and S nodes of the device to other circuit elements, the thermal and substrate network can be modified by the user. Note that both self-heating and the avalanche effect may cause convergency issues if the operating region is too extreme.
+The HICUM model exposes the following nodes to the user:
+
+C(ollector) B(ase) E(mitter) S(ubstrate) T(emperature)
+
+By connecting the T and S nodes of the model to other circuit elements, the thermal and substrate network can be modified by the user. Note that both self-heating and the avalanche effect may cause convergency issues if the operating region is too extreme.
 
 The HICUM/L2 model can be initiated like this example:
 
@@ -272,12 +270,24 @@ vc c 0 0
 vb b 0 1
 ve e 0 0
 vs s 0 0
-N1 c b e s t mod1 area=1
-.model mod1 hicumL2_va
+Q1 c b e s dt mod1 area=1
+.model mod1 npn Level=8
 ```
 
 Self-heating is activated by model parameters **`FLSH`**, **`RTH`** and connecting T node of the device instance. **`FLSH`** = 1 will only consider main thermal contributions of IC and IB, **`FLSH`** = 2 include all power dissipations of the transistor.
 
-### 7.3.5.3 MEXTRAM 504 and 505 \{#mextram-504-and-505}
+## 7.3.6 BJT models available via OpenVAF/OSDI \{#bjt-models-available-via-openvaf-osdi}
+
+With its integrated [OSDI interface](https://semimod.de/projects/) and the [OpenVAF](https://openvaf.semimod.de/) compiler (see chapter [9](../verilog-a-compact-device-models/index.mdx) for details), ngspice makes available more Verilog-A compact BJT models:
+
+### 7.3.6.1 HICUM level 0 \{#hicum-level-0}
+
+HICUM/L0 is being developed to reduce the simulation and design time especially for larger circuits. It addresses, compared to the SPICE Gummel-Poon model, modern BJT and HBT technologies by including more accurate formulations for important physical effects such as forward transit time, base-collector punch-through and collector impact ionization.
+
+### 7.3.6.2 HICUM level 2 \{#hicum-level-2}
+
+HICUM/L2 stands for HIgh CUrrent Model and targets the design of bipolar transistor circuits at high-frequencies and high-current densities using a wide range of Si, SiGe or III-V based process technologies. The compact model that contains accurate formulations of all known physical effects, enables geometry scaling and statistical modeling, and covers a wide temperature, operating and frequency range.
+
+### 7.3.6.3 MEXTRAM 504 and 505 \{#mextram-504-and-505}
 
 MEXTRAM is an advanced compact model for the description of bipolar transistors. It contains many features that the widely-used Gummel-Poon model lacks. Mextram can be used for advanced processes like double-poly or even SiGe transistors and for high-voltage power devices.

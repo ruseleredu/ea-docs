@@ -7,7 +7,7 @@ custom_edit_url: null
 
 import Anchor from '../../_anchor.js';
 
-The VDMOS model is a relativly simple power MOS model with 3 terminals drain, gate and source. Its current equations are partly based on a modified MOS1 model. The gate-source capacitance is set to a constant value by model parameter **`CGS`**. The drain-source capacitance is evaluated from parameters **`CGDMAX`**, **`CGDMIN`**, and **`A`**. The drain-source capacitance is that of a parallel pn diode and calculated by **`CJO`**, **`FC`**, and **`M`**. Leakage and breakdown are modeled by the parallel pn diodes as well, using **`IS`** and other parameters. A subthreshold current model is available, using a single parameter **`KSUBTHRES`**. Quasi-saturation is modeled with parameters **`RQ`** and **`VQ`**. **`MTRIODE`** may be used here as well. The body diode can cover soft reverse recovery behavior by using a suitable parameter **`VP>0`** (e.g. 0.1) and transit time parameter **`TT>0`**, see [7.2.2](./junction-diodes.mdx#subsec-diode-equations)
+The VDMOS model is a relativly simple power MOS model with 3 terminals drain, gate and source. Its current equations are partly based on a modified MOS1 model. The gate-source capacitance is set to a constant value by model parameter **`CGS`**. The drain-source capacitance is evaluated from parameters **`CGDMAX`**, **`CGDMIN`**, and **`A`**. The drain-source capacitance is that of a parallel pn diode and calculated by **`CJO`**, **`FC`**, and **`M`**. Leakage and breakdown are modeled by the parallel pn diodes as well, using **`IS`** and other parameters. A subthreshold current model is available, using a single parameter **`KSUBTHRES`**. Quasi-saturation is modeled with parameters **`RQ`** and **`VQ`**. **`MTRIODE`** may be used here as well. The body diode can cover soft reverse recovery behavior by using a suitable parameter **`VP`** (e.g. 0.1) and transit time parameter **`TT`** > 0, see [7.2.2](./junction-diodes.mdx#subsec-diode-equations)
 
 The thermal network of the VDMOS model is shown in Fig. [7.5](#fig-vdmos-thermal).
 
@@ -80,7 +80,6 @@ M1 24 2 0 IXTH48P20P
 | N | Body diode emission coefficient | - | 1.0 | 1.1 |
 | TT | Body diode transit time | $s$ | 0.0 |  |
 | VP | Body diode soft reverse recovery parameter | - | 0.0 | 0.1 |
-| QPSCALE | Scale factor for charge node | - | 1e6 | - |
 | EG | Body diode activation energy for temperature effect on IS | $eV$ | 1.11 |  |
 | XTI | Body diode saturation current temperature exponent | - | 3.0 | 3.2 |
 | IS | Body diode saturation current | $A$ | 1e-14 | 60p |
@@ -116,9 +115,7 @@ Power electronic devices behavior the effect of self-heating effect. That means 
 
 The ngspice VDMOS model has introduced an electro-thermal approach by stamping additional elements into the circuit matrix and by iteration the additional current control inside the spice solver.
 
-The transistor now has 5 terminals. Besides D, G, and S we have TJ and TCASE with the absolute temperatures in °C. The additional terminals must be activated by the device switch THERMAL. Heat is generated in the MOS channel and peripheral elements like resistors, its temperature is available and may be measured at node TJ, and is fed back internally into the device equations. Within the transistor package the heat is flowing from the channel to the metal surface of the case, at terminal TCASE. Here you may connect a heat sink, to offer a flow path for the heat away from the device. The internal heat resistance is **RTHJC** (junction to case), a typical data sheet value. The model also includes the heat capacitance **CTHJ** of the semiconductor die and package (typically not available in the data sheet, so to be estimated only). Internal model resistor **RTHCA** (case to ambient) is connected to internal voltage source with a value of circuit temperature Tamb and act as an alternative for a missing external heat sink.
-
-A convergence tip for large power stages: In the 100 W amplifier example, the operating point converged directly with .nodeset v(tj)=25 v(tc)=25 . Without it, ngspice needed gmin and source stepping.
+The transistor now has 5 terminals. Besides D, G, and S we have TJ and TCASE. The additional terminals must be activated by the device switch THERMAL. Heat is generated in the MOS channel and peripheral elements like resistors, its temperature is available and may be measured at node TJ, and is fed back internally into the device equations. Within the transistor package the heat is flowing from the channel to the metal surface of the case, at terminal TCASE. Here you may connect a heat sink, to offer a flow path for the heat away from the device. The internal heat resistance is **RTHJC** (junction to case), a typical data sheet value. The model also includes the heat capacitance **CTHJ** of the semiconductor die and package (typically not available in the data sheet, so to be estimated only). Internal model resistor **RTHCA** (case to ambient) is connected to internal voltage source with a value of circuit temperature Tamb and act as an alternative for a missing external heat sink.
 
 The following example show the usage of ngspice electro-thermal model including a simple heat sink:
 

@@ -17,7 +17,7 @@ Before a script is read, the variables **`argc`** and **`argv`** are set to the 
 
 ## 13.8.1 Variables \{#subsec-variables}
 
-Variables are defined and initialized with the `set` command ([13.5.73](./commands.mdx#subsec-set-set-the)). `set output=10` defines the variable `output` and sets it to the number 10. Predefined variables, which are used inside ngspice for specific purposes, are listed in Chapt. [13.7](./internally-predefined-variables.mdx). Variables are accessible globally. The values of variables may be used in commands by writing `$varname` where the value of the variable is to appear, e.g. `$output`. If a variable is substituted that is not defined internally, but is defined in the program environment, then the external value is used. The special variable `$$` refers to the process ID of the program. With `$<` a line of input is read from the terminal.
+Variables are defined and initialized with the `set` command ([13.5.72](./commands.mdx#subsec-set-set-the)). `set output=10` defines the variable `output` and sets it to the number 10. Predefined variables, which are used inside ngspice for specific purposes, are listed in Chapt. [13.7](./internally-predefined-variables.mdx). Variables are accessible globally. The values of variables may be used in commands by writing `$varname` where the value of the variable is to appear, e.g. `$output`. If a variable is substituted that is not defined internally, but is defined in the program environment, then the external value is used. The special variable `$$` refers to the process ID of the program. With `$<` a line of input is read from the terminal.
 
 If a variable is assigned with `$&word`, then word must be a vector (see below), and word's numeric value is taken to be the new value of the variable.
 
@@ -243,7 +243,7 @@ Control structure examples (continued):
 
 ## 13.8.6 Example script 'spectrum' \{#example-script-spectrum}
 
-A typical example script named **spectrum** is delivered with the ngspice distribution. Even if it is made obsolete by the internal `spec` command (see [13.5.90](./commands.mdx#subsec-spec-create-a)), and especially by the much faster `fft` command (see [13.5.33](./commands.mdx#subsec-fft-fast-fourier)), it is a good example for getting acquainted with the ngspice control (and post-processor) language.
+A typical example script named **spectrum** is delivered with the ngspice distribution. Even if it is made obsolete by the internal `spec` command (see [13.5.89](./commands.mdx#subsec-spec-create-a)), and especially by the much faster `fft` command (see [13.5.33](./commands.mdx#subsec-fft-fast-fourier)), it is a good example for getting acquainted with the ngspice control (and post-processor) language.
 
 As a suitable input for spectrum you may run a ring-oscillator, delivered with ngspice in e.g. test/bsim3soi/ring51\_41.cir. For an adequate resolution a simulation time of 1$\mu$s is needed. A small control script starts ngspice by loading the R.O. simulation data and executing spectrum.
 
@@ -344,7 +344,7 @@ end
 
 ## 13.8.9 Output redirection \{#subsec-output-redirection}
 
-The console outputs delivered by commands like **print** ([13.5.59](./commands.mdx#subsec-print-print-values)), **echo** ([13.5.26](./commands.mdx#subsec-echo-print-text)), or others may be redirected into a text file. `'print vec > filename'` will generate a new file or overwrite an existing file named 'filename', `'echo text >> filename'` will append the new data to the file 'filename'. Output redirection may be mixed with commands like **wrdata**.
+The console outputs delivered by commands like **print** ([13.5.58](./commands.mdx#subsec-print-print-values)), **echo** ([13.5.26](./commands.mdx#subsec-echo-print-text)), or others may be redirected into a text file. `'print vec > filename'` will generate a new file or overwrite an existing file named 'filename', `'echo text >> filename'` will append the new data to the file 'filename'. Output redirection may be mixed with commands like **wrdata**.
 
 Input file with output redirection `>` and `>>`
 

@@ -102,7 +102,7 @@ plot V(2) vs V(1)
 .end
 ```
 
-If the argument of log, ln or sqrt becomes less than zero then the solve will fail. If a divisor becomes zero or the argument of log or ln becomes zero, they return finite 1e32 / -1e99. Other problems may occur when the argument for a function in a partial derivative enters a region where that function is undefined.
+If the argument of log, ln, or sqrt becomes less than zero, the absolute value of the argument is used. If a divisor becomes zero or the argument of log or ln becomes zero, an error will result. Other problems may occur when the argument for a function in a partial derivative enters a region where that function is undefined.
 
 Parameters may be used like \{Vlow\} shown in the example above. Parameters will be evaluated upon set up of the circuit, vectors like V(1) will be evaluated during the simulation.
 

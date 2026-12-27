@@ -26,6 +26,8 @@ The pn junction (diode) implemented in ngspice expands the one found in SPICE3f5
 
 To fulfill requirements of modern process design kits (PDK) the basic spice3 model was extended with the capability of modeling parasitic effects like sidewall junction currents and capacitances, tunnel currents and metal and polysilicon overlap capacitances. Latter effect can be activated by **`LEVEL=3`** model parameter or by setting element parameters **`lm`**, **`wm`**, **`lp`** and **`wp`**. If both are given, element parameters have priority.
 
+With the (new in ngspice-39) OpenVAF/OSDI approach (see [9](../verilog-a-compact-device-models/index.mdx)), all modern diode models, written in Verilog-A, become available, like JUNCAP etc..
+
 ## 7.2.1 Diode Model (D) \{#diode-model-d}
 
 Diode models may be described in the netlist input file (or an file included by .inc) according to the following example:
@@ -91,7 +93,6 @@ The dc characteristics of the diode are determined by the parameters **`IS`** an
 | PHP | Periphery junction potential | $V$ | 1 | 0.6 |  |
 | TT | Transit-time | sec | 0 | 0.1ns |  |
 | VP | Soft reverse recovery parameter | - | 0 | 0.1 |  |
-| QPSCALE | Scale factor for charge node | - | 1e6 | - |  |
 
 ### Metal and Polysilicon Overlap Capacitances (level=3) \{#metal-and-polysilicon-overlap-capacitances-level-3}
 
@@ -259,8 +260,6 @@ Q_{P}=TT\left[IS_{eff}(e^{\frac{-q\mathrm{V_{_{D}}}}{NkT}}-1)-VP\frac{dQ_{P}}{dt
 \tag{7.6}
 $$
 
-The model parameter **`QPSCALE`** scales the internal charge node voltage (v = qpscale\*Qp) to improve matrix conditioning. It is normalized per single device by m\*area and does not change the solution. The charge is driven by the ideal injection current only (IS/N, and ISW/NSW if RSW is not given), limited by IKF/IKR/IKP.
-
 ### Temperature dependence \{#temperature-dependence}
 
 The temperature affects many of the parameters in the equations above, and the following equations show how. One of the most significant parameters that varies with the temperature for a semiconductor is the band-gap energy:
@@ -387,7 +386,7 @@ Models in semiconductor processes require higher accuracy for parasitic effects 
 
 ## 7.2.3 Diode models available via OpenVAF/OSDI \{#diode-models-available-via-openvaf-osdi}
 
-Verilog-A compact diode models are available via the OSDI interface (see chapter [9](../verilog-a-compact-device-models/index.mdx)), with N instances and native model cards, or with D instances after binding a level with `osdi_bind` (see [9.6](../verilog-a-compact-device-models/model-cards-with-a-level-osdi-bind.mdx)). Some of them are:
+With its integrated [OSDI interface](https://semimod.de/projects/) and the [OpenVAF](https://openvaf.semimod.de/) compiler (see chapter [9](../verilog-a-compact-device-models/index.mdx) for details), ngspice makes available more Verilog-A compact diode models:
 
 ### 7.2.3.1 JUNCAP2 model \{#juncap2-model}
 

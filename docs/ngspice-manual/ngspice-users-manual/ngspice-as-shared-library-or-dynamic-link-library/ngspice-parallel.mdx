@@ -59,7 +59,7 @@ Sets a breakpoint in ngspice, a time point that the simulator is enforced to hit
 - **int** location of call for synchronization in dctran.c
 - **void\*** return pointer received from caller
 
-Ask for a new delta time depending on synchronization requirements. The location indicator is 0 to indicate that a time step is beginning, 1 when step processing is complete. The redostep indicator may be set only in the second case. The return value is significant only when loc is 1 and redo is 0: the simulator is about to accept the completed time step and move forward. A non-zero return value forces the time step to be repeated with the given delta time, otherwise the delta is used for the next step.<br />See [15.6.1](#subsec-go-parallel) for further explanation.
+Ask for new delta time depending on synchronization requirements. See [15.6.1](#subsec-go-parallel) for an explanation.
 
 ## 15.6.4 Parallel ngspice example \{#parallel-ngspice-example}
 

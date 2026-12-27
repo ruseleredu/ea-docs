@@ -165,7 +165,7 @@ altermod M1 tox = 10e-9
 
 The model parameter `tox` will be modified, however not only for device M1, but for all devices using the associated MOS model nc1!
 
-If you want to run corner simulations within a single simulation flow, the following option of altermod may be of help. The existing models are defined during circuit setup at start up of ngspice. Model parameter sets have been included by `.model` statements ([2.5](../circuit-description/model-device-models.mdx)) in your input file or included by the `.include` command. The parameter set with name `nc1` may be overrun by the altermod command specifying a model file. All parameter values fitting to the existing model `nc1` will be modified. As usual the 'reset' command (see [13.5.66](#subsec-reset-reset-an)) restores the original values. The model file (see [2.5](../circuit-description/model-device-models.mdx)) has to use the standard specifications for an input file, the `.model` section is the relevant part. However the first line in the model file will be ignored by the input parser, so it should contain only some title information. The `.model` statement should appear then in the second or any later line. More than one `.model` section may reside in the file.
+If you want to run corner simulations within a single simulation flow, the following option of altermod may be of help. The existing models are defined during circuit setup at start up of ngspice. Model parameter sets have been included by `.model` statements ([2.5](../circuit-description/model-device-models.mdx)) in your input file or included by the `.include` command. The parameter set with name `nc1` may be overrun by the altermod command specifying a model file. All parameter values fitting to the existing model `nc1` will be modified. As usual the 'reset' command (see [13.5.65](#subsec-reset-reset-an)) restores the original values. The model file (see [2.5](../circuit-description/model-device-models.mdx)) has to use the standard specifications for an input file, the `.model` section is the relevant part. However the first line in the model file will be ignored by the input parser, so it should contain only some title information. The `.model` statement should appear then in the second or any later line. More than one `.model` section may reside in the file.
 
 General form:
 
@@ -213,7 +213,7 @@ alterparam sname subpar = 11 $ change subpar from 13 to 11
 reset
 ```
 
-**Alterparam** operates on global parameters or on parameters in a subcircuit defined by the `.param ...` statement. A subsequent call to `reset` ([13.5.66](#subsec-reset-reset-an)) is required for the parameter value change to become effective.
+**Alterparam** operates on global parameters or on parameters in a subcircuit defined by the `.param ...` statement. A subsequent call to `reset` ([13.5.65](#subsec-reset-reset-an)) is required for the parameter value change to become effective.
 
 ## 13.5.6 Asciiplot: Plot values using old-style character plots \{#subsec-asciiplot-plot-values}
 
@@ -557,7 +557,7 @@ General Form:
 display [varname ...]
 ```
 
-Prints a summary of currently defined vectors, or of the names specified. The vectors are sorted by name unless the variable nosort is set. The information given is the name of the vector, the length, the type of the vector, and whether it is real or complex data. Additionally, one vector is labeled \[scale\]. When a command such as `plot` is given without a vs argument, this scale is used for the X-axis. It is always the first vector in a rawfile, or the first vector defined in a new plot. If you undefine the scale (i.e, let TIME = \[\]), one of the remaining vectors becomes the new scale (which one is unpredictable). You may set the scale to another vector of the plot with the command setscale ([13.5.77](#subsec-setscale-set-the)).
+Prints a summary of currently defined vectors, or of the names specified. The vectors are sorted by name unless the variable nosort is set. The information given is the name of the vector, the length, the type of the vector, and whether it is real or complex data. Additionally, one vector is labeled \[scale\]. When a command such as `plot` is given without a vs argument, this scale is used for the X-axis. It is always the first vector in a rawfile, or the first vector defined in a new plot. If you undefine the scale (i.e, let TIME = \[\]), one of the remaining vectors becomes the new scale (which one is unpredictable). You may set the scale to another vector of the plot with the command setscale ([13.5.76](#subsec-setscale-set-the)).
 
 ## 13.5.26 Echo: Print text \{#subsec-echo-print-text}
 
@@ -660,7 +660,7 @@ General Form:
 fft vector1 [vector2] ...
 ```
 
-This analysis provides a fast Fourier transform of the input vector(s) in forward direction. `fft` is much faster than `spec` ([13.5.90](#subsec-spec-create-a)) (about a factor of 50 to 100 for larger vectors).
+This analysis provides a fast Fourier transform of the input vector(s) in forward direction. `fft` is much faster than `spec` ([13.5.89](#subsec-spec-create-a)) (about a factor of 50 to 100 for larger vectors).
 
 The `fft` command will create a new plot consisting of the Fourier transforms of the vectors given on the command line. Each vector given should be a transient analysis result, i.e. it should have `time` as a scale. You will have gotten these vectors by the `tran Tstep Tstop Tstart` command.
 
@@ -727,7 +727,7 @@ General Form:
 fourier fundamental_frequency [expression ...]
 ```
 
-**Fourier** is used to analyze the output vector(s) of a preceding transient analysis (see [13.5.100](#subsec-tran-perform-a)). It does a Fourier analysis of each of the given values, finding the DC level and the first 9 multiples of the fundamental frequency (or the first (**nfreqs** - 1) multiples, if that variable is set (see [13.7](./internally-predefined-variables.mdx))). The Fourier analysis is performed over the interval `<TSTOP-period*numPeriod, TSTOP>`, where `TSTOP` is the final time specified for the transient analysis, `period` is one period of the fundamental frequency and numPeriod is the value of the **nperiods** variable, or 1. For maximum accuracy, `TMAX` (see the `.tran` line) should be set to `period`\*numperiod/100.0 (or less for very high-Q circuits).
+**Fourier** is used to analyze the output vector(s) of a preceding transient analysis (see [13.5.99](#subsec-tran-perform-a)). It does a Fourier analysis of each of the given values, finding the DC level and the first 9 multiples of the fundamental frequency (or the first (**nfreqs** - 1) multiples, if that variable is set (see [13.7](./internally-predefined-variables.mdx))). The Fourier analysis is performed over the interval `<TSTOP-period*numPeriod, TSTOP>`, where `TSTOP` is the final time specified for the transient analysis, `period` is one period of the fundamental frequency and numPeriod is the value of the **nperiods** variable, or 1. For maximum accuracy, `TMAX` (see the `.tran` line) should be set to `period`\*numperiod/100.0 (or less for very high-Q circuits).
 
 The printed output is like that of the `.four` ngspice line (Chapt. [11.6.4](../analyses-and-output-control-batch-mode/batch-output.mdx#subsec-four-fourier-analysis)). The expressions may be any valid expression (see [13.2](./expressions-functions-and-constants.mdx)), e.g. v(2). The evaluated expression values are interpolated onto a fixed-space grid with the number of points given by the **fourgridsize** variable, or 200 if it is not set. The interpolation is of degree **polydegree** if that variable is set, or 1 otherwise. If **polydegree** is 0, then no interpolation is done. This is likely to give erroneous results if the time scale is not monotonic.
 
@@ -928,7 +928,7 @@ let name = expr
 
 Creates a new vector called name with the value specified by *expr*, an expression as described above. Individual elements of a vector may be modified by appending a subscript to name (ex. name\[0\]). If there are no arguments, `let` is the same as `display`.
 
-The command **let** usually creates a vector in the current plot. Use **setplot** [(13.5.76)](#subsec-setplot-switch-the) to create a new plot or switch plots.
+The command **let** usually creates a vector in the current plot. Use **setplot** [(13.5.75)](#subsec-setplot-switch-the) to create a new plot or switch plots.
 
 There is no straightforward way to initialize a new vector. In general, one might want to have `let` initialize a slice (i.e. name\[4:4,21:23\] = \[ 1 2 3 \]) of a multi-dimensional matrix of arbitrary type (i.e. real, complex ..), where all values and indexes are arbitrary expressions. This will fail. The procedure is to first allocate a real vector of the appropriate size with either `vector`(), or `unitvec`(). The second step is to optionally change the type of the new vector (to complex) with the `j`() function. The third step `reshape`s the dimensions, and the final step (re)initializes the contents, like so:
 
@@ -944,7 +944,7 @@ Initialization of real vectors can be done quite efficiently with `compose:`
 >
 > `reshape a [2][2]`
 
-See also **unlet** [(13.5.104)](#subsec-unlet-delete-the), **compose** [(13.5.16)](#subsec-compose-compose-a).
+See also **unlet** [(13.5.103)](#subsec-unlet-delete-the), **compose** [(13.5.16)](#subsec-compose-compose-a).
 
 If the vector to be changed does not exist, **let** overwrites any existing vector with that name in the **const** plot. To prevent that, set the variable sanelet: `"set sanelet".`
 
@@ -1184,22 +1184,7 @@ plot tran1.v(out25) tran1.v(out50) v(out25)  v(out50)
 .endc
 ```
 
-## 13.5.55 Osdi\_bind: bind a model level to an OSDI module \{#subsec-osdi-bind-bind-a}
-
-General form:
-
-```text
-osdi_bind mos|bjt|dio <level> <file>.osdi[:<module>]
-          [version=<v>] [has=<par>]
-          [polarity=<par>[:<nval>:<pval>]|none]
-          [alias=<name>:<ipar>,...] [ignore=<par>,...]
-osdi_bind mos|bjt|dio <level> none [version=<v>] [has=<par>]
-osdi_bind
-```
-
-Loads the `*.osdi` file and binds a level of model cards with M, Q or D instances to its Verilog-A module, see [9.6](../verilog-a-compact-device-models/model-cards-with-a-level-osdi-bind.mdx). Within a netlist use `pre_osdi_bind` in the `.control` section.
-
-## 13.5.56 Plot\*: Plot vectors on the display \{#subsec-plot-plot-values}
+## 13.5.55 Plot\*: Plot vectors on the display \{#subsec-plot-plot-values}
 
 General Form:
 
@@ -1245,7 +1230,7 @@ To produce a polar plot with a Smith grid but without performing the Smith trans
 
 Keyword `retraceplot` may be useful if the x-axis values are non-monotonic. Whereas `time` is always growing monotonically, during plotting `ynew vs xnew` xnew may partially increase, then decrease again. If this occurs, plotting is suppressed as per default. `retraceplot` will enable plotting all data.
 
-If you specify `plot all`, all vectors (including the scale vector) are plotted versus the scale vector (see commands display ([13.5.25](#subsec-display-list-known)) or `setscale` ([13.5.77](#subsec-setscale-set-the)) on viewing the vectors of the current plot). The command `plot ally` will not plot the scale vector, but all other 'real' y values. The command `plot alli` selects all current vectors, the command `plot allv` all voltage vectors.
+If you specify `plot all`, all vectors (including the scale vector) are plotted versus the scale vector (see commands display ([13.5.25](#subsec-display-list-known)) or `setscale` ([13.5.76](#subsec-setscale-set-the)) on viewing the vectors of the current plot). The command `plot ally` will not plot the scale vector, but all other 'real' y values. The command `plot alli` selects all current vectors, the command `plot allv` all voltage vectors.
 
 If the vector name to be plotted contains `- , /` or other tokens that may be taken for operators of an expression, and plotting fails, try enclosing the name in double quotes, e.g. `plot "/vout"`.
 
@@ -1257,7 +1242,7 @@ Keyword `kicad` will enable plotting vectors with leading character / (see [12.1
 
 Plot all analog nodes `[all]`, all voltage nodes only `[allv]`, all current nodes, `[alli]`, all nodes except for the scale `[ally]`, all event nodes `[alle]`.
 
-## 13.5.57 Pre\_\<command>: execute commands prior to parsing the circuit \{#subsec-pre-command-execute-commands}
+## 13.5.56 Pre\_\<command>: execute commands prior to parsing the circuit \{#subsec-pre-command-execute-commands}
 
 General Form:
 
@@ -1275,11 +1260,11 @@ pre_set strict_errorhandling
 pre_codemodel mymod.cm
 ```
 
-`pre_<command>` is available only in the *.control mode* (see [12.4.3](../starting-ngspice/starting-options.mdx#subsec-interactive-mode-with)), *not* in *interactive mode*, where the user may determine when a circuit is to be parsed, using the `source` command ([13.5.88](#subsec-source-read-a)) .
+`pre_<command>` is available only in the *.control mode* (see [12.4.3](../starting-ngspice/starting-options.mdx#subsec-interactive-mode-with)), *not* in *interactive mode*, where the user may determine when a circuit is to be parsed, using the `source` command ([13.5.87](#subsec-source-read-a)) .
 
-## 13.5.58 Pre\_OSDI: load a \*.osdi compact device model shared library \{#subsec-pre-osdi-load-a}
+## 13.5.57 Pre\_OSDI: load a \*.osdi compact device model shared library \{#subsec-pre-odsi-load-a}
 
-Loads compact device models, written in Verilog-A and compiled with OpenVAF, from a netlist: `pre_osdi` in the `.control` section loads them before the netlist is parsed. Without the prefix, `osdi` loads them e.g. in `spinit` or `.spiceinit`. Several models may be loaded. See [9.4](../verilog-a-compact-device-models/loading-the-models.mdx).
+Compact device models, written in Verilog-A HDL and compiled with OpenVAF (see[9.2](../verilog-a-compact-device-models/osdi-openvaf.mdx)) are loaded dynamically at runtime. Several models may be loaded for a single simulation run. Please add these commands at the beginning of the .control section.
 
 Examples:
 
@@ -1287,7 +1272,7 @@ Examples:
 pre_osdi osdi_libs/bsimbulk107.osdi osdi_libs/psp103.osdi
 ```
 
-## 13.5.59 Print: Print values \{#subsec-print-print-values}
+## 13.5.58 Print: Print values \{#subsec-print-print-values}
 
 General Form:
 
@@ -1307,7 +1292,7 @@ set width=300
 print v(1) > outfile.out
 ```
 
-## 13.5.60 Psd: power spectral density of vectors \{#psd-power-spectral-density-of-vectors}
+## 13.5.59 Psd: power spectral density of vectors \{#psd-power-spectral-density-of-vectors}
 
 General Form:
 
@@ -1319,7 +1304,7 @@ Calculate the single sided power spectral density of signals (vectors) resulting
 
 `ave` is the number of points used for averaging and smoothing in a postprocess, useful for noisy data. A new plot vector is created that holds the averaged results of the FFT, weighted by the frequency bin. The result can be plotted and has the units V^2/Hz or A^2/Hz, depending on the the input vector.
 
-## 13.5.61 Pyplot: plotting with Python's matplotlib \{#pyplot-plotting-with-pythons-matplotlib}
+## 13.5.60 Pyplot: plotting with Python's matplotlib \{#pyplot-plotting-with-pythons-matplotlib}
 
 General Form:
 
@@ -1329,7 +1314,7 @@ pyplot file plot_args
 
 See chapter [14.8](../ngspice-user-interfaces/pyplot.mdx) for details.
 
-## 13.5.62 Quit: Leave Ngspice \{#quit-leave-ngspice}
+## 13.5.61 Quit: Leave Ngspice \{#quit-leave-ngspice}
 
 General Form:
 
@@ -1342,7 +1327,7 @@ Quit ngspice. Ngspice will ask for an acknowledgment if parameters have not been
 
 The optional parameter `exitcode` is an integer that sets the exit code for ngspice. This is useful to return a success/fail value to the operating system.
 
-## 13.5.63 Rehash: Reset internal hash tables \{#rehash-reset-internal-hash-tables}
+## 13.5.62 Rehash: Reset internal hash tables \{#rehash-reset-internal-hash-tables}
 
 General Form:
 
@@ -1352,7 +1337,7 @@ rehash
 
 Recalculate the internal hash tables used when looking up UNIX commands, and make all UNIX commands in the user's PATH available for command completion. This is useless unless you have set unixcom first (see above).
 
-## 13.5.64 Remcirc: Remove the current circuit \{#remcirc-remove-the-current-circuit}
+## 13.5.63 Remcirc: Remove the current circuit \{#remcirc-remove-the-current-circuit}
 
 General Form:
 
@@ -1360,9 +1345,9 @@ General Form:
 remcirc
 ```
 
-This command removes the current circuit from the list of circuits sourced into ngspice. To select a specific circuit, use `setcirc` ([13.5.75](#subsec-setcirc-change-the)). To load another circuit, refer to **source** ([13.5.88](#subsec-source-read-a)). The new active circuit will be the circuit on top of the list of the remaining circuits.
+This command removes the current circuit from the list of circuits sourced into ngspice. To select a specific circuit, use `setcirc` ([13.5.74](#subsec-setcirc-change-the)). To load another circuit, refer to **source** ([13.5.87](#subsec-source-read-a)). The new active circuit will be the circuit on top of the list of the remaining circuits.
 
-## 13.5.65 Remzerovec: Remove zero length vectors \{#subsec-remzerovec-remove-zero}
+## 13.5.64 Remzerovec: Remove zero length vectors \{#subsec-remzerovec-remove-zero}
 
 General Form:
 
@@ -1372,7 +1357,7 @@ remzerovec
 
 This command removes vectors of length zero from the current plot.
 
-## 13.5.66 Reset: Reset an analysis \{#subsec-reset-reset-an}
+## 13.5.65 Reset: Reset an analysis \{#subsec-reset-reset-an}
 
 General Form:
 
@@ -1386,7 +1371,7 @@ Throw out any intermediate data in the circuit (e.g, after a breakpoint or after
 
 `Reset` is required after an `alterparam` command ([13.5.5](#subsec-alterparam-change-value)) for making the parameter change effective.
 
-## 13.5.67 Reshape: Alter the dimensionality or dimensions of a vector \{#reshape-alter-the-dimensionality-or-dimensions-of-a-vector}
+## 13.5.66 Reshape: Alter the dimensionality or dimensions of a vector \{#reshape-alter-the-dimensionality-or-dimensions-of-a-vector}
 
 General Form:
 
@@ -1424,7 +1409,7 @@ let p=vector(36) ; new vector
 reshape p[$&ntasks][$nparams] ; create format 12 x 3
 ```
 
-## 13.5.68 Resume: Continue a simulation after a stop \{#subsec-resume-continue-a}
+## 13.5.67 Resume: Continue a simulation after a stop \{#subsec-resume-continue-a}
 
 General Form:
 
@@ -1434,7 +1419,7 @@ resume
 
 Resume a simulation after a stop or interruption (control-C).
 
-## 13.5.69 Run: Run analysis from the input file \{#run-run-analysis-from-the-input-file}
+## 13.5.68 Run: Run analysis from the input file \{#run-run-analysis-from-the-input-file}
 
 General Form:
 
@@ -1444,7 +1429,7 @@ run [rawfile]
 
 Run the simulation as specified in the input file. If there were any of the control lines `.ac`, `.op`, `.tran`, or `.dc`, they are executed. The output is put in `rawfile` if it was given, in addition to being available interactively.
 
-## 13.5.70 Rusage: Resource usage \{#rusage-resource-usage}
+## 13.5.69 Rusage: Resource usage \{#rusage-resource-usage}
 
 General Form:
 
@@ -1483,7 +1468,7 @@ Print resource usage statistics. If any resources are given, just print the usag
 
 If rusage is given without any parameter, a sequence of outputs is printed using the following rusage parameters: time, totalcputime, space.
 
-## 13.5.71 Save: Save a set of outputs \{#subsec-save-save-a}
+## 13.5.70 Save: Save a set of outputs \{#subsec-save-save-a}
 
 General Form:
 
@@ -1497,7 +1482,7 @@ Node voltages may be saved by giving the nodename or v(nodename). Currents throu
 
 Note: In the `.control .... .endc` section `save` *must* occur before the `run` or `tran` command to become effective.
 
-If a node has been mentioned in a `save` command, it appears in the working plot after a run has completed, or in the rawfile written by the write ([13.5.109](#subsec-write-write-data)) command. For backward compatibility, if there are no save commands given, all outputs are saved. If you want to `trace` ([13.5.99](#subsec-trace-trace-nodes)) or `plot` ([13.5.56](#subsec-plot-plot-values)) a node, you have to save it explicitly, except for all given or no save command at all.
+If a node has been mentioned in a `save` command, it appears in the working plot after a run has completed, or in the rawfile written by the write ([13.5.108](#subsec-write-write-data)) command. For backward compatibility, if there are no save commands given, all outputs are saved. If you want to `trace` ([13.5.98](#subsec-trace-trace-nodes)) or `plot` ([13.5.55](#subsec-plot-plot-values)) a node, you have to save it explicitly, except for all given or no save command at all.
 
 When the keyword all appears in the save command, all node voltages, voltage source currents and inductor currents are saved in addition to any other vectors listed.
 
@@ -1533,7 +1518,7 @@ save @m.xmos3.mn1[gm]
 
 Use commands `listing expand (`[13.5.46](#subsec-listing-print-a)`,` before the simulation) or `display` ([13.5.25](#subsec-display-list-known), after simulation) to obtain a list of all nodes and currents available. Please see Chapt. [27](../../miscellaneous/model-and-device-parameters/index.mdx) for an explanation of the syntax for internal parameters.
 
-Entering several save lines in a single `.control` section will accumulate the nodes and parameters to be saved. If you want to exclude a node, you have to get its number by calling `status` ([13.5.91](#subsec-status-display-breakpoint)) and then calling `delete number` ([13.5.21](#subsec-delete-remove-a)).
+Entering several save lines in a single `.control` section will accumulate the nodes and parameters to be saved. If you want to exclude a node, you have to get its number by calling `status` ([13.5.90](#subsec-status-display-breakpoint)) and then calling `delete number` ([13.5.21](#subsec-delete-remove-a)).
 
 Don't save anything:
 
@@ -1559,7 +1544,7 @@ save nointernals
 
 Don't save internal device nodes issued by OpenVAF/OSDI Verilog-A models like PSP..
 
-## 13.5.72 Sens: Run a sensitivity analysis \{#sens-run-a-sensitivity-analysis}
+## 13.5.71 Sens: Run a sensitivity analysis \{#sens-run-a-sensitivity-analysis}
 
 General Form:
 
@@ -1570,7 +1555,7 @@ sens out_var [filter ...] ac (DEC|OCT|LIN) N Fstart Fstop
 
 Perform a Sensitivity analysis`: output_variable` is either a node voltage (ex. `v(1)` or `v(A,out)`) or a current through a voltage source (e.g. `i(vtest)`). The first form calculates DC sensitivities, the second form AC sensitivities. The output values are in dimensions of change in output per unit change of input (as opposed to percent change in output or per percent change of input). See [11.3.7](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sens) for further details.
 
-## 13.5.73 Set: Set the value of a variable \{#subsec-set-set-the}
+## 13.5.72 Set: Set the value of a variable \{#subsec-set-set-the}
 
 General Form:
 
@@ -1629,7 +1614,7 @@ Lines starting with '\*' are comment lines and will be ignored. Lines with multi
 
 Another option to set a variable from outside is the I/O redirection by backquotes or backticks (see [13.10](./using-shell-variables.mdx)), if you run ngspice as a console application.
 
-## 13.5.74 Setcs: Set the value of a variable, case preserved \{#subsec-setcs-set-the}
+## 13.5.73 Setcs: Set the value of a variable, case preserved \{#subsec-setcs-set-the}
 
 General Form:
 
@@ -1648,7 +1633,7 @@ The variables used by ngspice are listed in section [13.7](./internally-predefin
 
 `Setcs` automatically tries to distinguish between values given as numbers, strings or lists. If a string starts with a numerical value, like 2N5401\_C and is not enclosed in double quotes, it is interpreted as a real number 2n, i.e. 2e-9. The rest of the string is discarded.
 
-## 13.5.75 Setcirc: Change the current circuit \{#subsec-setcirc-change-the}
+## 13.5.74 Setcirc: Change the current circuit \{#subsec-setcirc-change-the}
 
 General Form:
 
@@ -1656,11 +1641,11 @@ General Form:
 setcirc [circuit number]
 ```
 
-The current circuit is the one that is used for the simulation commands below. When a circuit is loaded with the source command (see below, [13.5.88](#subsec-source-read-a)) it becomes the current circuit.
+The current circuit is the one that is used for the simulation commands below. When a circuit is loaded with the source command (see below, [13.5.87](#subsec-source-read-a)) it becomes the current circuit.
 
 **`Setcirc`** followed by 'return' without any parameters lists all circuits loaded.
 
-## 13.5.76 Setplot: Switch the current set of vectors \{#subsec-setplot-switch-the}
+## 13.5.75 Setplot: Switch the current set of vectors \{#subsec-setplot-switch-the}
 
 General Form:
 
@@ -1675,11 +1660,9 @@ setplot new script_vars "Working variables for scripts"
 
 Set the current plot to the plot with the given name, or if no name is given, prompt the user with a list of all plots generated so far. (Note that the plots are named as they are loaded, with names like `tran1` or `op2`. These names are shown by the setplot and display commands and are used by `diff`, [13.5.24](#subsec-diff-compare-vectors).) If the ‘`New`' item is selected, a new plot is generated that has no vectors defined and up to three extra arguments are accepted: a name for the plot and two descriptive strings.
 
-Note that here the word plot refers to a group of vectors that are the result of one ngspice run. When more than one file is loaded in, or more than one plot is present in one file, ngspice keeps them separate and only shows you the vectors in the current plot with the display ([13.5.25](#subsec-display-list-known)) command. setplot previous will show the previous plot in the plot list, if available, setplot next the next plot. If not available, a warning is issued and the current plot stays active.
+Note that here the word plot refers to a group of vectors that are the result of one ngspice run. When more than one file is loaded in, or more than one plot is present in one file, ngspice keeps them separate and only shows you the vectors in the current plot with the display ([13.5.25](#subsec-display-list-known)) command. setplot previous will show the previous plot in the plot list, if available, setplot next the next plot. If not available, a warning is issued and the current plot stays active. Setplot will also allow selecting the digital event nodes that have been created during the simulation that made the analog plot.
 
-If the chosen plot was the result of a previous analysis, and XSPICE event history was saved (by setting variable `keepxs`), then the saved XSPICE data for that analysis is made current.
-
-## 13.5.77 Setscale: Set the scale vector for the current plot \{#subsec-setscale-set-the}
+## 13.5.76 Setscale: Set the scale vector for the current plot \{#subsec-setscale-set-the}
 
 General Form:
 
@@ -1689,7 +1672,7 @@ setscale [vector1] [vector2]
 
 The scale vector provides the values for the x-axis in a 2D plot. If no argument is given, the current scale vector is printed. With one argument, defines the default scale vector for the current plot. With two arguments, sets the specific scale vector of vector1 to be vector2. If vector2 is “none” the scale vector for vector1 reverts to the plot's default.
 
-## 13.5.78 Setseed: Set the seed value for the random number generator \{#subsec-setseed-set-the}
+## 13.5.77 Setseed: Set the seed value for the random number generator \{#subsec-setseed-set-the}
 
 General Form:
 
@@ -1699,7 +1682,7 @@ setseed [number]
 
 When this command is given, the seed value for the random number generator is set to `number`. `Number` has to be an integer greater than 0. The random numbers retrieved after this command are a sequence of pseudo random numbers with a huge period. Setting the seed value will provide a reproducible sequence of random numbers, i.e. the same seed results in the same sequence. See also the options SEED and SEEDINFO in chapt. [11.1.1](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx#subsec-general-options)and chapt. [18](../statistical-circuit-analysis/index.mdx) on statistical circuit analysis..
 
-## 13.5.79 Settype: Set the type of a vector \{#settype-set-the-type-of-a-vector}
+## 13.5.78 Settype: Set the type of a vector \{#settype-set-the-type-of-a-vector}
 
 General Form:
 
@@ -1723,7 +1706,7 @@ Change the type of the named vectors to `type`. Type names can be found in the f
 | temperature | Celsius |  | decibel | dB |
 | charge | C |  | capacitance | F |
 
-## 13.5.80 Shell: Call the command interpreter \{#subsec-shell-call-the}
+## 13.5.79 Shell: Call the command interpreter \{#subsec-shell-call-the}
 
 General Form:
 
@@ -1733,7 +1716,7 @@ shell [ command ]
 
 Call the operating system's command interpreter; execute the specified command or call for interactive use. The status returned by the command is stored in variable `shellstatus.`
 
-## 13.5.81 Shift: Alter a list variable \{#shift-alter-a-list-variable}
+## 13.5.80 Shift: Alter a list variable \{#shift-alter-a-list-variable}
 
 General Form:
 
@@ -1743,7 +1726,7 @@ shift [varname] [number]
 
 If `varname` is the name of a list variable, it is shifted to the left by number elements (i.e, the number leftmost elements are removed). The default `varname` is `argv`, and the default number is 1.
 
-## 13.5.82 Show: List device state \{#subsec-show-list-device}
+## 13.5.81 Show: List device state \{#subsec-show-list-device}
 
 General Form:
 
@@ -1761,7 +1744,7 @@ For both devices and parameters, the word `all` has the obvious meaning.
 
 Note: there must be spaces around the ‘`:`' that divides the device list from the parameter list.
 
-## 13.5.83 Showmod: List model parameter values \{#showmod-list-model-parameter-values}
+## 13.5.82 Showmod: List model parameter values \{#showmod-list-model-parameter-values}
 
 General Form:
 
@@ -1793,7 +1776,7 @@ showmod q1
 
 `op` is required to set the data (otherwise all reported values are 0). The combination of the default parameters and the parameters given in the .model line (This is what the simulator finally uses.) are obtainable by `showmod` only after a simulation command (e.g. `op`).
 
-## 13.5.84 Sndparam: Prepare sound file \*.wav output \{#subsec-snload-list-model-1}
+## 13.5.83 Sndparam: Prepare sound file \*.wav output \{#subsec-snload-list-model-1}
 
 General Form:
 
@@ -1803,7 +1786,7 @@ SNDPARAM FILENAME [ SAMPLERATE [FORMAT [V_OFF [V_MULT] [OVERSAMPLING] ] ] ]
 
 **sndparam** sends output file format data to the simulator. See chapter [13.11](./sound-files-wav.mdx) for details.
 
-## 13.5.85 Sndprint: Save a \*.wav sound file \{#subsec-snload-list-model-2}
+## 13.5.84 Sndprint: Save a \*.wav sound file \{#subsec-snload-list-model-2}
 
 General Form:
 
@@ -1813,7 +1796,7 @@ SNDPRINT OV1 [ OV2 ... OV8 ]
 
 **sndprint** saves nodes voltage into a \*.wav file, with format info provided by **sndparam**. See chapter [13.11](./sound-files-wav.mdx) for details.
 
-## 13.5.86 Snload: Load the snapshot file \{#subsec-snload-list-model}
+## 13.5.85 Snload: Load the snapshot file \{#subsec-snload-list-model}
 
 General Form:
 
@@ -1821,7 +1804,7 @@ General Form:
 snload circuit-file file
 ```
 
-**snload** reads the snapshot file generated by `snsave` ([13.5.87](#subsec-snsave-list-model)). circuit-file is the original circuit input file. After reading, the simulation may be continued by `resume` ([13.5.68](#subsec-resume-continue-a)).
+**snload** reads the snapshot file generated by `snsave` ([13.5.86](#subsec-snsave-list-model)). circuit-file is the original circuit input file. After reading, the simulation may be continued by `resume` ([13.5.67](#subsec-resume-continue-a)).
 
 An input script for loading circuit and intermediate data, resuming simulation and plotting is shown below:
 
@@ -1847,7 +1830,7 @@ plot v(10) v(11) v(12)
 
 Due to a bug we currently need the term 'script' in the title line (first line) of the script.
 
-## 13.5.87 Snsave: Save a snapshot file \{#subsec-snsave-list-model}
+## 13.5.86 Snsave: Save a snapshot file \{#subsec-snsave-list-model}
 
 General Form:
 
@@ -1855,7 +1838,7 @@ General Form:
 snsave file
 ```
 
-If you run a transient simulation and interrupt it by e.g. a **stop** breakpoint ([13.5.93](#subsec-stop-set-a)), you may resume simulation immediately ([13.5.68](#subsec-resume-continue-a)) or store the intermediate status in a snapshot file by `snsave` for resuming simulation later (using snload ([13.5.86](#subsec-snload-list-model))), even with a new instance of ngspice.
+If you run a transient simulation and interrupt it by e.g. a **stop** breakpoint ([13.5.92](#subsec-stop-set-a)), you may resume simulation immediately ([13.5.67](#subsec-resume-continue-a)) or store the intermediate status in a snapshot file by `snsave` for resuming simulation later (using snload ([13.5.85](#subsec-snload-list-model))), even with a new instance of ngspice.
 
 Typical usage:
 
@@ -1890,7 +1873,7 @@ adder\_mos\_circ.cir is a circuit input file, including the netlist, `.model` an
 
 Unfortunately `snsave`/`snload` will not work if you have XSPICE devices (or V/I sources with polynomial statements) in your input deck.
 
-## 13.5.88 Source: Read a ngspice input file \{#subsec-source-read-a}
+## 13.5.87 Source: Read a ngspice input file \{#subsec-source-read-a}
 
 General Form:
 
@@ -1904,7 +1887,7 @@ For ngutmeg: reads commands from the file **infile**. Lines beginning with the c
 
 The following search path is executed to find **infile**: current directory (OS dependent), \<prefix>/share/ngspice/scripts, env. variable `NGSPICE_INPUT_DIR` (if defined), see [12.7](../starting-ngspice/environmental-variables.mdx). This sequence may be overridden by setting the internal `sourcepath` variable (see [13.7](./internally-predefined-variables.mdx)) before calling `source infile`.
 
-## 13.5.89 Sp: S-Parameter Analysis \{#subsec-spec-create-a-1}
+## 13.5.88 Sp: S-Parameter Analysis \{#subsec-spec-create-a-1}
 
 General form:
 
@@ -1924,7 +1907,7 @@ sp lin 100 1 100HZ
 
 For details please see chapter [11.3.8](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-sp-s-parameter). the ports required are available as an option to the independent voltage source VSRC (see[4.1.11](../voltage-and-current-sources/independent-sources-for-voltage-or-current.mdx#subsec-rf-port) ).
 
-## 13.5.90 Spec: Create a frequency domain plot \{#subsec-spec-create-a}
+## 13.5.89 Spec: Create a frequency domain plot \{#subsec-spec-create-a}
 
 General Form:
 
@@ -1945,7 +1928,7 @@ ngspice 16 -> plot mag(v(out))
 
 Possible values for specwindow are `none`, `hanning`, `cosine`, `rectangular`, `hamming`, `triangle`, `bartlet`, `blackman` and `gaussian`. In the case of a Gaussian window `specwindoworder` is a number specifying its order. For a list of window functions see [13.5.33](#subsec-fft-fast-fourier).
 
-## 13.5.91 Status: Display breakpoint information \{#subsec-status-display-breakpoint}
+## 13.5.90 Status: Display breakpoint information \{#subsec-status-display-breakpoint}
 
 General Form:
 
@@ -1955,7 +1938,7 @@ status
 
 Display all of the saved nodes and parameters, traces and breakpoints currently in effect.
 
-## 13.5.92 Step: Run a fixed number of time-points \{#step-run-a-fixed-number-of-time-points}
+## 13.5.91 Step: Run a fixed number of time-points \{#step-run-a-fixed-number-of-time-points}
 
 General Form:
 
@@ -1965,7 +1948,7 @@ step [ number ]
 
 Iterate number times, or once, and then stop.
 
-## 13.5.93 Stop: Set a breakpoint \{#subsec-stop-set-a}
+## 13.5.92 Stop: Set a breakpoint \{#subsec-stop-set-a}
 
 General Form:
 
@@ -2004,7 +1987,7 @@ stop when V(1) eq 1
 
 (or similar) during a transient simulation, you probably will miss this point, because it is not very likely that at any time step the vector v(1) will have the exact value of 1. Then ngspice simply will not stop.
 
-## 13.5.94 Strcmp: Compare two strings \{#strcmp-compare-two-strings}
+## 13.5.93 Strcmp: Compare two strings \{#strcmp-compare-two-strings}
 
 General Form:
 
@@ -2014,7 +1997,7 @@ strcmp _flag $string1 "string2"
 
 The command compares two strings, either given by a variable (string1) or as a string in quotes (‘string2’). \_flag is set as an output variable to '0', if both strings are equal. A value greater than zero indicates that the first character that does not match has a greater value in str1 than in str2; and a value less than zero indicates the opposite (like the C strcmp function).
 
-## 13.5.95 Strslice: Extract a substring \{#strslice-extract-a-substring}
+## 13.5.94 Strslice: Extract a substring \{#strslice-extract-a-substring}
 
 General Form:
 
@@ -2024,7 +2007,7 @@ strslice result input offset length
 
 This command sets variable 'result' to be a portion of string 'input' starting at the given offset and with the requested length. Offset and length should be integers. If offset is negative, it is counted from the end of the input string.
 
-## 13.5.96 Strstr: Find a substring \{#strstr-find-a-substring}
+## 13.5.95 Strstr: Find a substring \{#strstr-find-a-substring}
 
 General Form:
 
@@ -2034,7 +2017,7 @@ strstr result "$haystack" needle
 
 The command searches string variable 'haystack' for a copy of string 'needle'. If successful, variable 'result' is set to the offset of the first match. Otherwise, the result is -1. As a special case, if 'needle' is the empty string, the result is the length of \$haystack.
 
-## 13.5.97 Sysinfo: Print system information \{#sysinfo-print-system-information}
+## 13.5.96 Sysinfo: Print system information \{#sysinfo-print-system-information}
 
 General Form:
 
@@ -2065,7 +2048,7 @@ ngspice 2 ->
 
 This command has been tested under Windows OS and Linux. It may not be available in your operating system environment.
 
-## 13.5.98 Tf: Run a Transfer Function analysis \{#tf-run-a-transfer-function-analysis}
+## 13.5.97 Tf: Run a Transfer Function analysis \{#tf-run-a-transfer-function-analysis}
 
 General Form:
 
@@ -2107,7 +2090,7 @@ output_impedance_at_v(3,5) = 6.662500e+001
 vs#input_impedance = 2.000000e+002
 ```
 
-## 13.5.99 Trace: Trace nodes \{#subsec-trace-trace-nodes}
+## 13.5.98 Trace: Trace nodes \{#subsec-trace-trace-nodes}
 
 General Form:
 
@@ -2117,7 +2100,7 @@ trace [ node ...]
 
 For every step of an analysis, the value of the node is printed. Several traces may be active at once. Tracing is not applicable for all analyses. To remove a trace, use the **delete** ([13.5.21](#subsec-delete-remove-a)) command.
 
-## 13.5.100 Tran: Perform a transient analysis \{#subsec-tran-perform-a}
+## 13.5.99 Tran: Perform a transient analysis \{#subsec-tran-perform-a}
 
 General Form:
 
@@ -2127,9 +2110,9 @@ tran Tstep Tstop [ Tstart [ Tmax ] ] [ UIC ]
 
 Perform a transient analysis. See Chapt. [11.3.10](../analyses-and-output-control-batch-mode/analyses.mdx#subsec-tran-transient-analysis) of this manual for more details.
 
-An interactive transient analysis may be interrupted by issuing a **ctrl-c** (control-C) command. The analysis then can be resumed by the **resume** command ([13.5.68](#subsec-resume-continue-a)). Several options may be set to control the simulation ([11.1.4](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx#subsec-transient-analysis-options)).
+An interactive transient analysis may be interrupted by issuing a **ctrl-c** (control-C) command. The analysis then can be resumed by the **resume** command ([13.5.67](#subsec-resume-continue-a)). Several options may be set to control the simulation ([11.1.4](../analyses-and-output-control-batch-mode/simulator-variables-options.mdx#subsec-transient-analysis-options)).
 
-## 13.5.101 Transpose: Swap the elements in a multi-dimensional data set \{#transpose-swap-the-elements-in-a-multi-dimensional-data-set}
+## 13.5.100 Transpose: Swap the elements in a multi-dimensional data set \{#transpose-swap-the-elements-in-a-multi-dimensional-data-set}
 
 General Form:
 
@@ -2149,7 +2132,7 @@ ngspice > transpose i(vdd) v(drain)
 ngspice > plot i(vdd) vs v(drain)[0]
 ```
 
-## 13.5.102 Unalias: Retract an alias \{#unalias-retract-an-alias}
+## 13.5.101 Unalias: Retract an alias \{#unalias-retract-an-alias}
 
 General Form:
 
@@ -2159,7 +2142,7 @@ unalias [word ...]
 
 Removes any aliases present for the words.
 
-## 13.5.103 Undefine: Retract a definition \{#undefine-retract-a-definition}
+## 13.5.102 Undefine: Retract a definition \{#undefine-retract-a-definition}
 
 General Form:
 
@@ -2170,7 +2153,7 @@ undefine *
 
 Definitions for the named user-defined functions are deleted. If \* is given, all user-defined functions are deleted.
 
-## 13.5.104 Unlet: Delete the specified vector(s) \{#subsec-unlet-delete-the}
+## 13.5.103 Unlet: Delete the specified vector(s) \{#subsec-unlet-delete-the}
 
 General Form:
 
@@ -2180,7 +2163,7 @@ unlet [vector ...]
 
 Delete the specified vector(s). See also **let** [(13.5.44)](#subsec-let-assign-a).
 
-## 13.5.105 Unset: Clear a variable \{#unset-clear-a-variable}
+## 13.5.104 Unset: Clear a variable \{#unset-clear-a-variable}
 
 General Form:
 
@@ -2191,7 +2174,7 @@ unset *
 
 Clear the value of the specified variable(s) (word). If \* is specified, all variables are cleared.
 
-## 13.5.106 Version: Print the version of ngspice \{#version-print-the-version-of-ngspice}
+## 13.5.105 Version: Print the version of ngspice \{#version-print-the-version-of-ngspice}
 
 General Form:
 
@@ -2234,7 +2217,7 @@ ngspice 13 ->
 
 > Note for developers: The option listing returned when version is called with the **`-f`** flag is built at compile time using `#ifdef` blocks. When new compile switches are added, if you want them to appear on the list, you have to modify the code in `misccoms.c`.
 
-## 13.5.107 Where: Identify troublesome node or device \{#where-identify-troublesome-node-or-device}
+## 13.5.106 Where: Identify troublesome node or device \{#where-identify-troublesome-node-or-device}
 
 General Form:
 
@@ -2244,7 +2227,7 @@ where
 
 When performing a transient or operating point analysis, the name of the last node or device to cause non-convergence is saved. The `where` command prints out this information so that you can examine the circuit and either correct the problem or generate a bug report. You may do this either in the middle of a run or after the simulator has given up on the analysis. For transient simulation, the iplot command can be used to monitor the progress of the analysis. When the analysis slows down severely or hangs, interrupt the simulator (with control-C) and issue the `where` command. Note that only one node or device is printed; there may be problems with more than one node.
 
-## 13.5.108 Wrdata: Write data to a file (simple table) \{#subsec-wrdata-write-data}
+## 13.5.107 Wrdata: Write data to a file (simple table) \{#subsec-wrdata-write-data}
 
 General Form:
 
@@ -2278,7 +2261,7 @@ output example from two vectors:
 
 If variable `appendwrite` is set, the data may be added to an existing file.
 
-## 13.5.109 Write: Write data to a file (Spice3f5 format) \{#subsec-write-write-data}
+## 13.5.108 Write: Write data to a file (Spice3f5 format) \{#subsec-write-write-data}
 
 General Form:
 
@@ -2294,7 +2277,7 @@ The default format is a compact binary, but this can be changed to ASCII with th
 
 If variable **appendwrite** is set, the data may be added to an existing file. If variable **nopadding** is set, fewer output values are written in each group as shorter vectors are exhausted. Otherwise dummy zero values are inserted. The “**dims=**” flag in the header identifies vectors with non-default length or dimensions. If variable **keep#branch** is set, vector names with “name#branch” syntax are not converted to “i(name)” in the raw file header.
 
-## 13.5.110 Wrnodev: Write node voltage values to a file (.ic=xx format) \{#subsec-wrnodev-write-node}
+## 13.5.109 Wrnodev: Write node voltage values to a file (.ic=xx format) \{#subsec-wrnodev-write-node}
 
 General Form:
 
@@ -2341,7 +2324,7 @@ usage example (read data):
 ...
 ```
 
-## 13.5.111 Wrs2p: Write scattering parameters to file (Touchstone® format) \{#subsec-wrs2p-write-scattering}
+## 13.5.110 Wrs2p: Write scattering parameters to file (Touchstone® format) \{#subsec-wrs2p-write-scattering}
 
 General Form:
 
