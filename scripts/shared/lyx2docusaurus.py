@@ -2,6 +2,7 @@
 """Convert the ngspice manual (LyX source) into Docusaurus MDX pages.
 
     python3 lyx2docusaurus.py -o my-site/docs/ngspice             # clones the manual
+    python3 lyx2docusaurus.py --tag ngspice-47 -o docs/ngspice    # a given release
     python3 lyx2docusaurus.py path/to/ngspice-manuals -o docs/ngspice
 
 Needs Python 3.9+ and nothing else (git too, if you let it clone the manual).
@@ -29,8 +30,10 @@ import tempfile
 import unicodedata
 from pathlib import Path
 from posixpath import dirname, relpath
+from urllib.parse import quote
 
 REPO = "https://git.code.sf.net/p/ngspice/ngspice-manuals"
+WEB = "https://sourceforge.net/p/ngspice/ngspice-manuals/"
 MANIFEST = ".lyx2docusaurus.json"
 
 CONFIG = """\
@@ -1142,13 +1145,15 @@ def main():
     ap.add_argument("source", nargs="?", help="ngspice-manuals checkout or manual.lyx (default: clone it)")
     ap.add_argument("-o", "--out", help="output folder inside your site's docs/")
     ap.add_argument("--repo", default=REPO, help="git repository to clone when no source is given")
+    ap.add_argument("--tag", metavar="NAME",
+                    help="clone this tag (or branch), e.g. ngspice-47, instead of the latest version")
     ap.add_argument("--split", choices=("section", "chapter"), default="section",
                     help="one page per section (default) or per chapter")
     ap.add_argument("--code-lang", default="auto",
                     help="language tag for code blocks (default: auto, i.e. detect spice, bash, c, tcl)")
     ap.add_argument("--no-numbers", action="store_true", help="leave section numbers out of headings")
-    ap.add_argument("--source-url", default="https://sourceforge.net/p/ngspice/ngspice-manuals/",
-                    help="link shown on the title page")
+    ap.add_argument("--source-url",
+                    help="link shown on the title page (default: the manual on SourceForge, at --tag if given)")
     ap.add_argument("--print-config", action="store_true", help="show the Docusaurus settings needed")
     opts = ap.parse_args()
     if opts.print_config:
@@ -1156,19 +1161,39 @@ def main():
         return
     if not opts.out:
         ap.error("-o/--out is required")
+    if opts.tag and opts.source:
+        ap.error("--tag selects what to clone; it cannot be combined with a local source")
+    if not opts.source_url:
+        opts.source_url = WEB + (f"ci/{quote(opts.tag)}/tree/" if opts.tag else "")
 
     with tempfile.TemporaryDirectory() as tmp:
         if opts.source:
             source = Path(opts.source)
         else:
             source = Path(tmp) / "manual"
-            print(f"Cloning {opts.repo} ...")
-            if subprocess.run(["git", "clone", "--quiet", "--depth", "1", opts.repo, str(source)]).returncode:
-                sys.exit("git clone failed.")
+            clone(opts.repo, opts.tag, source)
         lyx = source / "manual.lyx" if source.is_dir() else source
         if not lyx.is_file():
             sys.exit(f"{lyx} not found.")
         convert(lyx, Path(opts.out), opts)
+
+
+def clone(repo, tag, target):
+    print(f"Cloning {repo}{f' at {tag}' if tag else ''} ...")
+    if tag:
+        # look first, so that a mistyped tag gets a useful answer
+        found = subprocess.run(["git", "ls-remote", "--tags", "--heads", "--refs", repo],
+                               stdout=subprocess.PIPE, text=True, encoding="utf-8")
+        if found.returncode:
+            sys.exit("could not read the repository.")
+        refs = [line.split("\t")[1].split("/", 2) for line in found.stdout.splitlines()]
+        if tag not in [name for _, _, name in refs]:
+            natural = lambda x: [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", x)]
+            tags = sorted((name for _, kind, name in refs if kind == "tags"), key=natural)
+            sys.exit(f"tag {tag} not found. Available tags: {', '.join(tags) or 'none'}")
+    command = ["git", "-c", "advice.detachedHead=false", "clone", "--quiet", "--depth", "1"]
+    if subprocess.run([*command, *(["--branch", tag] if tag else []), repo, str(target)]).returncode:
+        sys.exit("git clone failed.")
 
 
 def convert(lyx, out, opts):
