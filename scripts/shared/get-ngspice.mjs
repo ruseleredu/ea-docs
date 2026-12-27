@@ -79,6 +79,20 @@ const script = (src, name) => new Promise((resolve, reject) => {
 });
 const require = ([name], resolve, reject) =>
     (name === "core/chartjs" ? script(base + "chart.umd.js", "Chart") : script(name, "Tabulator")).then(resolve, reject);
+// Vega and Vega-Lite: vega.js asks for them with settings. One after the other, because the second needs the first.
+require.config = ({baseUrl, paths, urlArgs}) => async(names, resolve, reject) => {
+    try {
+        const loaded = [];
+        for (const name of names) {
+            const src = baseUrl.replace(/\\/$/, "") + "/" + paths[name] + ".js?" + urlArgs;
+            // In window vega-lite is vegaLite.
+            loaded.push(await script(src, name.replace(/-(\\w)/g, (all, letter) => letter.toUpperCase())));
+        }
+        resolve(...loaded);
+    } catch (error) {
+        reject(error);
+    }
+};
 made["core/str"] = {get_strings: async(list) => {
     const texts = STRINGS[document.documentElement.lang.slice(0, 2)] || STRINGS.en;
     return list.map(({key}) => texts[key] ?? STRINGS.en[key] ?? key);
@@ -94,8 +108,11 @@ window.filterNgspice = {init: () => load("filter_ngspice/viewer").init(base + "w
   fs.copyFileSync(path.join(from, "styles.css"), path.join(out, "styles.css"));
   fs.copyFileSync(path.join(from, "LICENSE"), path.join(out, "LICENSE"));
   fs.copyFileSync(path.join(from, "vendor/worker.js"), path.join(out, "worker.js"));
-  for (const folder of ["ngspice", "tabulator"]) {
-    fs.cpSync(path.join(from, "vendor", folder), path.join(out, folder), { recursive: true });
+  // All libraries of the plugin, also those that a later version adds.
+  for (const entry of fs.readdirSync(path.join(from, "vendor"), { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      fs.cpSync(path.join(from, "vendor", entry.name), path.join(out, entry.name), { recursive: true });
+    }
   }
   const chart = ["chart.umd.min.js", "chart.umd.js"].map((name) => path.resolve("node_modules/chart.js/dist", name)).find(fs.existsSync);
   if (!chart) {
