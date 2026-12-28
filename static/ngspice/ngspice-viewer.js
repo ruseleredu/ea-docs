@@ -1,7 +1,7 @@
 // Made by scripts/get-ngspice.mjs from https://github.com/AdrianoRuseler/moodle-filter_ngspice (GPL 3 or later). Do not edit.
 (() => {
 const base = new URL(".", document.currentScript.src).href;
-const STRINGS = {"en":{"acamplitude":"AC amplitude","amplitude":"Amplitude","analysis":"Analysis","axisfrequency":"frequency","axistime":"time","badmodel":"The model values of % must look like IS=1e-14 N=1.","badname":"The name \"%\" cannot be used, or is used twice.","badplot":"This plot command cannot be read: \"%\". Example: plot v(in)-v(out) i(v1)","badvalue":"% needs a value, for example 1k, 10u or 100n.","block":"Block","blockaswitch":"analog switch","blockcapacitoric":"capacitor with a starting voltage","blockclimit":"limiter with controlled limits","blockcmeter":"capacitance meter","blockcore":"magnetic core","blockcpline":"coupled lines","blockcpmlin":"coupled microstrip lines","blockd_and":"AND gate","blockd_buffer":"buffer","blockd_dff":"D flip-flop","blockd_dlatch":"D latch","blockd_dt":"differentiator","blockd_fdiv":"frequency divider","blockd_genlut":"truth table, two outputs","blockd_inverter":"inverter","blockd_jkff":"JK flip-flop","blockd_lut":"truth table, one output","blockd_nand":"NAND gate","blockd_nor":"NOR gate","blockd_open_c":"open collector","blockd_open_e":"open emitter","blockd_or":"OR gate","blockd_osc":"digital oscillator controlled by a voltage","blockd_pulldown":"pull-down resistor","blockd_pullup":"pull-up resistor","blockd_pwm":"pulse width controlled by a voltage","blockd_ram":"memory of 4 bits","blockd_srff":"SR flip-flop","blockd_srlatch":"SR latch","blockd_tff":"T flip-flop","blockd_to_real":"digital to real number","blockd_tristate":"tristate buffer","blockd_xnor":"XNOR gate","blockd_xor":"XOR gate","blockdelay":"delay","blockdivide":"quotient of two signals","blockgain":"gain","blockhyst":"step with hysteresis","blockilimit":"limiter of voltage and current","blockinductoric":"inductor with a starting current","blockint":"integrator","blocklcouple":"winding on a core","blocklimit":"limiter","blocklmeter":"inductance meter","blockmemristor":"memristor","blockmlin":"microstrip line","blockmsopen":"open end of a microstrip","blockmult":"product of two signals","blockmulti_input_pwl":"smallest input, then a curve","blockoneshot":"monostable","blockota":"transconductance amplifier","blockpotentiometer":"potentiometer","blockpswitch":"smooth switch","blockpwl":"curve from points","blockreal_delay":"clocked delay for real numbers","blockreal_gain":"gain for real numbers","blockreal_to_v":"real number to voltage","blocks_xfer":"transfer function in s","blocksanalog":"Analog","blocksdevices":"Devices","blocksdigital":"Digital","blockseegen":"current pulse of a particle","blocksidiode":"ideal diode","blocksine":"sine oscillator controlled by a voltage","blockslew":"limited slew rate","blockslines":"High-frequency lines","blocksquare":"square wave oscillator controlled by a voltage","blocksummer":"sum of two signals","blocktline":"transmission line","blocktriangle":"triangle oscillator controlled by a voltage","blockxfer":"transfer function from a table","blockzener":"Zener diode","board":"Circuit drawing board","chip":"Model","commandanalysis":"Extra SPICE lines: choose the analysis in the fields above instead of writing \"%\".","commanddot":"Extra SPICE lines: only plot and commands that begin with a dot can be used here, not \"%\".","commandforbidden":"Extra SPICE lines: \"%\" cannot be used.","commands":"Extra SPICE lines (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Only for the simulation here. These lines are not used for the grade.","copied":"Copied","copy":"Copy","copyfailed":"Could not copy","copynetlist":"Copy SPICE netlist","copypagecode":"Copy code for a Moodle page","current":"Current","cut":"Cut","defaultvalue":"Default","delete":"Delete","details":"Details","downloadcsv":"Download CSV","downloadfailed":"The file could not be made. Reload the page and try again.","downloadlog":"Download log","downloadsvg":"Download SVG","downloadvega":"Download Vega-Lite","edit":"Edit","example":"Example","exitfullscreen":"Exit full screen","fewerparts":"Fewer parts","filtername":"ngspice circuits","formula":"Formula, such as V=2*v(in) or I=v(a)/1k","frequency":"Frequency (Hz)","from":"From","fromfrequency":"From (Hz)","fullscreen":"Full screen","gain":"Current gain (BF)","gainratio":"Gain","gate":"Gate","givenpart":"% is part of the task: you can move it, but not change or delete it.","gridhint":"To copy to a spreadsheet, drag over cells or click a heading, then press Ctrl+C. The arrows in a heading sort the table.","help":"Help","hidelog":"Hide log","hidepoints":"Hide data points","high":"High level","hint":"Drag from a pin to draw a wire. Select a part to change it; to select several, drag over them or use Shift+click. Keys: R rotate, M mirror, Delete, W wire, Esc, Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+A select all, Ctrl+Z undo. Ctrl+mouse wheel zooms.","hintempty":"Pick a part above, then click the board to place it. Drag from pin to pin to wire. Every circuit needs a ground.","hintplace":"Click the board to place the part. Esc cancels.","hintsim":"Click a part to change its values, then run the simulation. The circuit itself cannot be changed. Ctrl+mouse wheel zooms.","hintwire":"Release or click on a pin or wire to connect. Click an empty spot for a corner. Esc cancels.","imaginarypart":"Imaginary part","inputnoise":"Noise referred to the input","inputresistance":"Input resistance","kindac":"AC (for a frequency sweep)","kindacsweep":"Frequency sweep (AC)","kindcustom":"SPICE text","kinddc":"Constant (DC)","kinddcsweep":"DC sweep","kindop":"Operating point (DC)","kindpulse":"Square wave","kindsine":"Sine","kindtran":"Over time (transient)","level":"DC level","low":"Low level","measurements":"Measurements","mirror":"Mirror","model":"Model values","modelexample":"Example: %","modelparameters":"Model parameters","modeltype":"Model","moreparts":"More parts","moveview":"Move view","netlist":"SPICE netlist","noacsource":"A frequency sweep needs a source of the shape \"AC\". Select your source and change its shape.","nodata":"The simulation gave no result. Check the netlist and its analysis line (.op, .dc, .ac or .tran).","nodename":"Node name","nodistortion":"There is no distortion to show. The input source needs DISTOF1 and an amplitude, and the circuit a part such as a diode or a transistor.","noground":"The circuit has no ground. Add the ground symbol and connect it.","noparts":"The board is empty. Pick a part above and place it.","nopoles":"This circuit has no poles or zeros that ngspice can find.","nosweepsource":"The DC sweep needs a source in the circuit. Choose one in the analysis settings.","nothingtopaste":"There is no circuit to paste. Select parts and copy them first.","offset":"Offset","ontime":"Time high (s)","opampcustom":"Custom (own values)","opampsupply":"V+ and V− need a supply, for example +15 V and −15 V.","openpin":"% has a pin that is not connected.","optionalpins":"These pins can stay open: %","outputnoise":"Noise at the output","outputresistance":"Output resistance","parameter":"Parameter","parametersearch":"Find a parameter","parametersenglish":"Texts without a translation are in English, as in ngspice.","parametersfailed":"The table could not be loaded. Reload the page and try again.","partam":"Ammeter","partb":"Source with a formula","partc":"Capacitor","partcpl":"Two coupled lines (CPL)","partcsw":"Current-controlled switch","partd":"Diode","parte":"Voltage source controlled by a voltage","partf":"Current source controlled by a current","partg":"Current source controlled by a voltage","partgnd":"Ground","parth":"Voltage source controlled by a current","parti":"Current source","partic":"Digital chip (74HC, 74LS)","partk":"Transformer (coupled inductors)","partl":"Inductor","partlabel":"Node name","partled":"LED","partltra":"Transmission line with losses (LTRA)","partname":"Name","partnjf":"N-channel JFET","partnmf":"N-channel MESFET","partnmos":"NMOS transistor","partnmos4":"NMOS transistor with substrate","partnpn":"NPN transistor","partnvdmos":"N-channel power MOSFET (VDMOS)","partopamp":"Op-amp","partpjf":"P-channel JFET","partpmf":"P-channel MESFET","partpmos":"PMOS transistor","partpmos4":"PMOS transistor with substrate","partpnp":"PNP transistor","partpvdmos":"P-channel power MOSFET (VDMOS)","partr":"Resistor","parts":"Parts","partsw":"Voltage-controlled switch","partt":"Transmission line, lossless","parttimer":"555 timer","parttxl":"Transmission line with losses (TXL)","parturc":"Distributed RC line (URC)","partv":"Voltage source","partxs":"XSPICE block","partzener":"Zener diode","paste":"Paste","pasteskipped":"% parts were not pasted, because this task does not allow them.","period":"Period (s)","pins":"Pins","plotfailed":"Not plotted: %. Check the names of the nodes and sources.","pluginname":"ngspice circuits","privacy:metadata":"The ngspice filter stores no personal data on the server. Circuits run in the browser, and a copy of a student's own drawing is kept in that browser.","realpart":"Real part","redo":"Redo","reset":"Reset","rotate":"Rotate","run":"Run simulation","running":"Running...","secondharmonic":"Second harmonic","select":"Select","selectedcount":"% items selected","sensitivity":"Sensitivity","shape":"Shape","showlog":"Show log","showpoints":"Show data points","signal":"Signal","source":"Source","sparameters":"S-parameters","spicetext":"SPICE text","startempty":"Start with empty capacitors","step":"Step","stoptime":"Stop time (s)","supply":"Output limit (V)","thirdharmonic":"Third harmonic","timeout":"The simulation took too long and was stopped.","to":"To","tofrequency":"To (Hz)","totalnoise":"Total noise (RMS)","transconductance":"Transconductance (S)","transresistance":"Transresistance (Ω)","undo":"Undo","unit":"Unit","value":"Value","voltage":"Voltage","wire":"Wire","zenervoltage":"Zener voltage (V)","zoom":"Zoom","zoomfit":"Fit circuit","zoomin":"Zoom in","zoomout":"Zoom out","zoomwhole":"Show the whole board","decsep":".","listsep":","},"pt":{"acamplitude":"Amplitude CA","amplitude":"Amplitude","analysis":"Análise","axisfrequency":"frequência","axistime":"tempo","badmodel":"Os valores do modelo de % devem ter a forma IS=1e-14 N=1.","badname":"O nome \"%\" não pode ser usado ou está repetido.","badplot":"Não foi possível ler este comando de gráfico: \"%\". Exemplo: plot v(in)-v(out) i(v1)","badvalue":"% precisa de um valor, por exemplo 1k, 10u ou 100n.","block":"Bloco","blockaswitch":"chave analógica","blockcapacitoric":"capacitor com tensão inicial","blockclimit":"limitador com limites controlados","blockcmeter":"medidor de capacitância","blockcore":"núcleo magnético","blockcpline":"linhas acopladas","blockcpmlin":"linhas de microfita acopladas","blockd_and":"porta E (AND)","blockd_buffer":"buffer","blockd_dff":"flip-flop D","blockd_dlatch":"latch D","blockd_dt":"diferenciador","blockd_fdiv":"divisor de frequência","blockd_genlut":"tabela-verdade, duas saídas","blockd_inverter":"inversor","blockd_jkff":"flip-flop JK","blockd_lut":"tabela-verdade, uma saída","blockd_nand":"porta NÃO-E (NAND)","blockd_nor":"porta NÃO-OU (NOR)","blockd_open_c":"coletor aberto","blockd_open_e":"emissor aberto","blockd_or":"porta OU (OR)","blockd_osc":"oscilador digital controlado por tensão","blockd_pulldown":"resistor de pull-down","blockd_pullup":"resistor de pull-up","blockd_pwm":"largura de pulso controlada por tensão","blockd_ram":"memória de 4 bits","blockd_srff":"flip-flop SR","blockd_srlatch":"latch SR","blockd_tff":"flip-flop T","blockd_to_real":"digital para número real","blockd_tristate":"buffer tristate","blockd_xnor":"porta NÃO-OU exclusivo (XNOR)","blockd_xor":"porta OU exclusivo (XOR)","blockdelay":"atraso","blockdivide":"quociente de dois sinais","blockgain":"ganho","blockhyst":"degrau com histerese","blockilimit":"limitador de tensão e corrente","blockinductoric":"indutor com corrente inicial","blockint":"integrador","blocklcouple":"enrolamento em um núcleo","blocklimit":"limitador","blocklmeter":"medidor de indutância","blockmemristor":"memristor","blockmlin":"linha de microfita","blockmsopen":"extremidade aberta de microfita","blockmult":"produto de dois sinais","blockmulti_input_pwl":"menor entrada, depois uma curva","blockoneshot":"monoestável","blockota":"amplificador de transcondutância","blockpotentiometer":"potenciômetro","blockpswitch":"chave suave","blockpwl":"curva por pontos","blockreal_delay":"atraso com clock para números reais","blockreal_gain":"ganho para números reais","blockreal_to_v":"número real para tensão","blocks_xfer":"função de transferência em s","blocksanalog":"Analógicos","blocksdevices":"Dispositivos","blocksdigital":"Digitais","blockseegen":"pulso de corrente de uma partícula","blocksidiode":"diodo ideal","blocksine":"oscilador senoidal controlado por tensão","blockslew":"taxa de variação limitada","blockslines":"Linhas de alta frequência","blocksquare":"oscilador de onda quadrada controlado por tensão","blocksummer":"soma de dois sinais","blocktline":"linha de transmissão","blocktriangle":"oscilador triangular controlado por tensão","blockxfer":"função de transferência por tabela","blockzener":"diodo Zener","board":"Área de desenho do circuito","chip":"Modelo","commandanalysis":"Linhas SPICE extras: escolha a análise nos campos acima em vez de escrever \"%\".","commanddot":"Linhas SPICE extras: aqui só podem ser usados plot e comandos que começam com ponto, e não \"%\".","commandforbidden":"Linhas SPICE extras: \"%\" não pode ser usado.","commands":"Linhas SPICE extras (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Apenas para a simulação aqui. Estas linhas não são usadas na nota.","copied":"Copiado","copy":"Copiar","copyfailed":"Não foi possível copiar","copynetlist":"Copiar netlist SPICE","copypagecode":"Copiar código para uma página do Moodle","current":"Corrente","cut":"Recortar","defaultvalue":"Padrão","delete":"Excluir","details":"Detalhes","downloadcsv":"Baixar CSV","downloadfailed":"Não foi possível criar o arquivo. Recarregue a página e tente de novo.","downloadlog":"Baixar o log","downloadsvg":"Baixar SVG","downloadvega":"Baixar Vega-Lite","edit":"Editar","example":"Exemplo","exitfullscreen":"Sair da tela cheia","fewerparts":"Menos componentes","filtername":"Circuitos ngspice","formula":"Fórmula, como V=2*v(in) ou I=v(a)/1k","frequency":"Frequência (Hz)","from":"De","fromfrequency":"De (Hz)","fullscreen":"Tela cheia","gain":"Ganho de corrente (BF)","gainratio":"Ganho","gate":"Porta","givenpart":"% faz parte da tarefa: você pode mover, mas não alterar nem excluir.","gridhint":"Para copiar para uma planilha, arraste sobre as células ou clique em um título e pressione Ctrl+C. As setas no título ordenam a tabela.","help":"Ajuda","hidelog":"Ocultar o log","hidepoints":"Ocultar os pontos de dados","high":"Nível alto","hint":"Arraste a partir de um terminal para desenhar um fio. Selecione um componente para alterá-lo; para selecionar vários, arraste sobre eles ou use Shift+clique. Teclas: R girar, M espelhar, Delete excluir, W fio, Esc cancelar, Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+A selecionar tudo, Ctrl+Z desfazer. Ctrl+roda do mouse altera o zoom.","hintempty":"Escolha um componente acima e clique na área de desenho para posicioná-lo. Arraste de um terminal a outro para ligar com um fio. Todo circuito precisa de um terra.","hintplace":"Clique na área de desenho para posicionar o componente. Esc cancela.","hintsim":"Clique em um componente para alterar seus valores e execute a simulação. O circuito em si não pode ser alterado. Ctrl+roda do mouse altera o zoom.","hintwire":"Solte ou clique em um terminal ou fio para conectar. Clique em um ponto vazio para fazer um canto. Esc cancela.","imaginarypart":"Parte imaginária","inputnoise":"Ruído referido à entrada","inputresistance":"Resistência de entrada","kindac":"CA (para varredura de frequência)","kindacsweep":"Varredura de frequência (CA)","kindcustom":"Texto SPICE","kinddc":"Constante (CC)","kinddcsweep":"Varredura CC","kindop":"Ponto de operação (CC)","kindpulse":"Onda quadrada","kindsine":"Senoidal","kindtran":"No tempo (transitório)","level":"Nível CC","low":"Nível baixo","measurements":"Medições","mirror":"Espelhar","model":"Valores do modelo","modelexample":"Exemplo: %","modelparameters":"Parâmetros do modelo","modeltype":"Modelo","moreparts":"Mais componentes","moveview":"Mover vista","netlist":"Netlist SPICE","noacsource":"A varredura de frequência precisa de uma fonte com a forma \"CA\". Selecione a fonte e mude a forma.","nodata":"A simulação não gerou resultado. Confira a netlist e a linha de análise (.op, .dc, .ac ou .tran).","nodename":"Nome do nó","nodistortion":"Não há distorção para mostrar. A fonte de entrada precisa de DISTOF1 com uma amplitude, e o circuito, de um componente como um diodo ou transistor.","noground":"O circuito não tem terra. Adicione o símbolo de terra e conecte-o.","noparts":"A área de desenho está vazia. Escolha um componente acima e posicione-o.","nopoles":"O ngspice não encontrou polos nem zeros neste circuito.","nosweepsource":"A varredura CC precisa de uma fonte do circuito. Escolha uma nas configurações da análise.","nothingtopaste":"Não há circuito para colar. Selecione componentes e copie-os primeiro.","offset":"Deslocamento (offset)","ontime":"Tempo em nível alto (s)","opampcustom":"Personalizado (valores próprios)","opampsupply":"V+ e V− precisam de alimentação, por exemplo +15 V e −15 V.","openpin":"% tem um terminal não conectado.","optionalpins":"Estes pinos podem ficar abertos: %","outputnoise":"Ruído na saída","outputresistance":"Resistência de saída","parameter":"Parâmetro","parametersearch":"Procurar um parâmetro","parametersenglish":"Os textos sem tradução estão em inglês, como no ngspice.","parametersfailed":"Não foi possível carregar a tabela. Recarregue a página e tente de novo.","partam":"Amperímetro","partb":"Fonte com fórmula","partc":"Capacitor","partcpl":"Duas linhas acopladas (CPL)","partcsw":"Chave controlada por corrente","partd":"Diodo","parte":"Fonte de tensão controlada por tensão","partf":"Fonte de corrente controlada por corrente","partg":"Fonte de corrente controlada por tensão","partgnd":"Terra","parth":"Fonte de tensão controlada por corrente","parti":"Fonte de corrente","partic":"Chip digital (74HC, 74LS)","partk":"Transformador (indutores acoplados)","partl":"Indutor","partlabel":"Nome do nó","partled":"LED","partltra":"Linha de transmissão com perdas (LTRA)","partname":"Nome","partnjf":"JFET canal N","partnmf":"MESFET canal N","partnmos":"Transistor NMOS","partnmos4":"Transistor NMOS com substrato","partnpn":"Transistor NPN","partnvdmos":"MOSFET de potência canal N (VDMOS)","partopamp":"Amplificador operacional","partpjf":"JFET canal P","partpmf":"MESFET canal P","partpmos":"Transistor PMOS","partpmos4":"Transistor PMOS com substrato","partpnp":"Transistor PNP","partpvdmos":"MOSFET de potência canal P (VDMOS)","partr":"Resistor","parts":"Componentes","partsw":"Chave controlada por tensão","partt":"Linha de transmissão sem perdas","parttimer":"Temporizador 555","parttxl":"Linha de transmissão com perdas (TXL)","parturc":"Linha RC distribuída (URC)","partv":"Fonte de tensão","partxs":"Bloco XSPICE","partzener":"Diodo Zener","paste":"Colar","pasteskipped":"% componentes não foram colados, porque esta tarefa não os permite.","period":"Período (s)","pins":"Pinos","plotfailed":"Gráfico não gerado: %. Confira os nomes dos nós e das fontes.","pluginname":"Circuitos ngspice","privacy:metadata":"O filtro ngspice não armazena dados pessoais no servidor. Os circuitos são simulados no navegador, e uma cópia do desenho do estudante fica guardada nesse navegador.","realpart":"Parte real","redo":"Refazer","reset":"Restaurar","rotate":"Girar","run":"Executar simulação","running":"Simulando...","secondharmonic":"Segundo harmônico","select":"Selecionar","selectedcount":"% itens selecionados","sensitivity":"Sensibilidade","shape":"Forma","showlog":"Mostrar o log","showpoints":"Mostrar os pontos de dados","signal":"Sinal","source":"Fonte","sparameters":"Parâmetros S","spicetext":"Texto SPICE","startempty":"Iniciar com capacitores descarregados","step":"Passo","stoptime":"Tempo final (s)","supply":"Limite da saída (V)","thirdharmonic":"Terceiro harmônico","timeout":"A simulação demorou demais e foi interrompida.","to":"Até","tofrequency":"Até (Hz)","totalnoise":"Ruído total (RMS)","transconductance":"Transcondutância (S)","transresistance":"Transresistência (Ω)","undo":"Desfazer","unit":"Unidade","value":"Valor","voltage":"Tensão","wire":"Fio","zenervoltage":"Tensão Zener (V)","zoom":"Zoom","zoomfit":"Ajustar ao circuito","zoomin":"Ampliar","zoomout":"Reduzir","zoomwhole":"Mostrar a área de desenho inteira","decsep":",","listsep":";"}};
+const STRINGS = {"en":{"acamplitude":"AC amplitude","amplitude":"Amplitude","analysis":"Analysis","axisfrequency":"frequency","axistime":"time","badmodel":"The model values of % must look like IS=1e-14 N=1.","badname":"The name \"%\" cannot be used, or is used twice.","badplot":"This plot command cannot be read: \"%\". Example: plot v(in)-v(out) i(v1)","badvalue":"% needs a value, for example 1k, 10u or 100n.","block":"Block","blockaswitch":"analog switch","blockcapacitoric":"capacitor with a starting voltage","blockclimit":"limiter with controlled limits","blockcmeter":"capacitance meter","blockcore":"magnetic core","blockcpline":"coupled lines","blockcpmlin":"coupled microstrip lines","blockd_and":"AND gate","blockd_buffer":"buffer","blockd_dff":"D flip-flop","blockd_dlatch":"D latch","blockd_dt":"differentiator","blockd_fdiv":"frequency divider","blockd_genlut":"truth table, two outputs","blockd_inverter":"inverter","blockd_jkff":"JK flip-flop","blockd_lut":"truth table, one output","blockd_nand":"NAND gate","blockd_nor":"NOR gate","blockd_open_c":"open collector","blockd_open_e":"open emitter","blockd_or":"OR gate","blockd_osc":"digital oscillator controlled by a voltage","blockd_pulldown":"pull-down resistor","blockd_pullup":"pull-up resistor","blockd_pwm":"pulse width controlled by a voltage","blockd_ram":"memory of 4 bits","blockd_srff":"SR flip-flop","blockd_srlatch":"SR latch","blockd_tff":"T flip-flop","blockd_to_real":"digital to real number","blockd_tristate":"tristate buffer","blockd_xnor":"XNOR gate","blockd_xor":"XOR gate","blockdelay":"delay","blockdivide":"quotient of two signals","blockgain":"gain","blockhyst":"step with hysteresis","blockilimit":"limiter of voltage and current","blockinductoric":"inductor with a starting current","blockint":"integrator","blocklcouple":"winding on a core","blocklimit":"limiter","blocklmeter":"inductance meter","blockmemristor":"memristor","blockmlin":"microstrip line","blockmsopen":"open end of a microstrip","blockmult":"product of two signals","blockmulti_input_pwl":"smallest input, then a curve","blockoneshot":"monostable","blockota":"transconductance amplifier","blockpotentiometer":"potentiometer","blockpswitch":"smooth switch","blockpwl":"curve from points","blockreal_delay":"clocked delay for real numbers","blockreal_gain":"gain for real numbers","blockreal_to_v":"real number to voltage","blocks_xfer":"transfer function in s","blocksanalog":"Analog","blocksdevices":"Devices","blocksdigital":"Digital","blockseegen":"current pulse of a particle","blocksidiode":"ideal diode","blocksine":"sine oscillator controlled by a voltage","blockslew":"limited slew rate","blockslines":"High-frequency lines","blocksquare":"square wave oscillator controlled by a voltage","blocksummer":"sum of two signals","blocktline":"transmission line","blocktriangle":"triangle oscillator controlled by a voltage","blockxfer":"transfer function from a table","blockzener":"Zener diode","board":"Circuit drawing board","chip":"Model","commandanalysis":"Extra SPICE lines: choose the analysis in the fields above instead of writing \"%\".","commanddot":"Extra SPICE lines: only plot and commands that begin with a dot can be used here, not \"%\".","commandforbidden":"Extra SPICE lines: \"%\" cannot be used.","commands":"Extra SPICE lines (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Only for the simulation here. These lines are not used for the grade.","copied":"Copied","copy":"Copy","copyfailed":"Could not copy","copynetlist":"Copy SPICE netlist","copypagecode":"Copy code for a Moodle page","current":"Current","cut":"Cut","defaultvalue":"Default","delete":"Delete","details":"Details","downloadcsv":"Download CSV","downloadfailed":"The file could not be made. Reload the page and try again.","downloadlog":"Download log","downloadsvg":"Download SVG","downloadvega":"Download Vega-Lite","edit":"Edit","example":"Example","exitfullscreen":"Exit full screen","fewerparts":"Fewer parts","filtername":"ngspice circuits","formula":"Formula, such as V=2*v(in) or I=v(a)/1k","frequency":"Frequency (Hz)","from":"From","fromfrequency":"From (Hz)","fullscreen":"Full screen","gain":"Current gain (BF)","gainratio":"Gain","gate":"Gate","givenpart":"% is part of the task: you can move it, but not change or delete it.","gridhint":"To copy to a spreadsheet, drag over cells or click a heading, then press Ctrl+C. The arrows in a heading sort the table.","help":"Help","hidelog":"Hide log","hidepoints":"Hide data points","high":"High level","hint":"Drag from a pin to draw a wire. Select a part to change it; to select several, drag over them or use Shift+click. Keys: R rotate, M mirror, Delete, W wire, Esc, Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, Ctrl+A select all, Ctrl+Z undo. Ctrl+mouse wheel zooms.","hintempty":"Pick a part above, then click the board to place it. Drag from pin to pin to wire. Every circuit needs a ground.","hintplace":"Click the board to place the part. Esc cancels.","hintsim":"Click a part to change its values, then run the simulation. The circuit itself cannot be changed. Ctrl+mouse wheel zooms.","hintwire":"Release or click on a pin or wire to connect. Click an empty spot for a corner. Esc cancels.","imaginarypart":"Imaginary part","inputnoise":"Noise referred to the input","inputresistance":"Input resistance","kindac":"AC (for a frequency sweep)","kindacsweep":"Frequency sweep (AC)","kindcustom":"SPICE text","kinddc":"Constant (DC)","kinddcsweep":"DC sweep","kindop":"Operating point (DC)","kindpulse":"Square wave","kindsine":"Sine","kindtran":"Over time (transient)","level":"DC level","low":"Low level","measurements":"Measurements","mirror":"Mirror","model":"Model values","modelexample":"Example: %","modelparameters":"Model parameters","modeltype":"Model","moreparts":"More parts","moveview":"Move view","netlist":"SPICE netlist","noacsource":"A frequency sweep needs a source of the shape \"AC\". Select your source and change its shape.","nodata":"The simulation gave no result. Check the netlist and its analysis line (.op, .dc, .ac or .tran).","nodename":"Node name","nodistortion":"There is no distortion to show. The input source needs DISTOF1 and an amplitude, and the circuit a part such as a diode or a transistor.","noground":"The circuit has no ground. Add the ground symbol and connect it.","noparts":"The board is empty. Pick a part above and place it.","nopoles":"This circuit has no poles or zeros that ngspice can find.","nosweepsource":"The DC sweep needs a source in the circuit. Choose one in the analysis settings.","nothingtopaste":"There is no circuit to paste. Select parts and copy them first.","offset":"Offset","ontime":"Time high (s)","opampcustom":"Custom (own values)","opampsupply":"V+ and V− need a supply, for example +15 V and −15 V.","openpin":"% has a pin that is not connected.","optionalpins":"These pins can stay open: %","outputnoise":"Noise at the output","outputresistance":"Output resistance","parameter":"Parameter","parametersearch":"Find a parameter","parametersenglish":"Texts without a translation are in English, as in ngspice.","parametersfailed":"The table could not be loaded. Reload the page and try again.","partam":"Ammeter","partb":"Source with a formula","partc":"Capacitor","partcpl":"Two coupled lines (CPL)","partcsw":"Current-controlled switch","partd":"Diode","parte":"Voltage source controlled by a voltage","partf":"Current source controlled by a current","partg":"Current source controlled by a voltage","partgnd":"Ground","parth":"Voltage source controlled by a current","parti":"Current source","partic":"Digital chip (74HC, 74LS)","partk":"Transformer (coupled inductors)","partl":"Inductor","partlabel":"Node name","partled":"LED","partltra":"Transmission line with losses (LTRA)","partname":"Name","partnjf":"N-channel JFET","partnmf":"N-channel MESFET","partnmos":"NMOS transistor","partnmos4":"NMOS transistor with substrate","partnpn":"NPN transistor","partnvdmos":"N-channel power MOSFET (VDMOS)","partopamp":"Op-amp","partpjf":"P-channel JFET","partpmf":"P-channel MESFET","partpmos":"PMOS transistor","partpmos4":"PMOS transistor with substrate","partpnp":"PNP transistor","partpvdmos":"P-channel power MOSFET (VDMOS)","partpwm":"PWM controller","partr":"Resistor","parts":"Parts","partsw":"Voltage-controlled switch","partt":"Transmission line, lossless","parttimer":"555 timer","parttxl":"Transmission line with losses (TXL)","parturc":"Distributed RC line (URC)","partv":"Voltage source","partxs":"XSPICE block","partzener":"Zener diode","paste":"Paste","pasteskipped":"% parts were not pasted, because this task does not allow them.","period":"Period (s)","pins":"Pins","plotfailed":"Not plotted: %. Check the names of the nodes and sources.","pluginname":"ngspice circuits","privacy:metadata":"The ngspice filter stores no personal data on the server. Circuits run in the browser, and a copy of a student's own drawing is kept in that browser.","realfast":"Fast diodes","realpart":"Real part","realrectifier":"Rectifier diodes","realschottky":"Schottky diodes","realswitching":"Switching diodes","realtransistors":"Real transistors","realtvs":"Surge protection (TVS)","redo":"Redo","reset":"Reset","rotate":"Rotate","run":"Run simulation","running":"Running...","secondharmonic":"Second harmonic","select":"Select","selectedcount":"% items selected","sensitivity":"Sensitivity","shape":"Shape","showlog":"Show log","showpoints":"Show data points","signal":"Signal","source":"Source","sparameters":"S-parameters","spicetext":"SPICE text","startempty":"Start with empty capacitors","step":"Step","stoptime":"Stop time (s)","supply":"Output limit (V)","thirdharmonic":"Third harmonic","timeout":"The simulation took too long and was stopped.","to":"To","tofrequency":"To (Hz)","totalnoise":"Total noise (RMS)","transconductance":"Transconductance (S)","transresistance":"Transresistance (Ω)","undo":"Undo","unit":"Unit","value":"Value","voltage":"Voltage","wire":"Wire","zenervoltage":"Zener voltage (V)","zoom":"Zoom","zoomfit":"Fit circuit","zoomin":"Zoom in","zoomout":"Zoom out","zoomwhole":"Show the whole board","decsep":".","listsep":","},"pt":{"acamplitude":"Amplitude CA","amplitude":"Amplitude","analysis":"Análise","axisfrequency":"frequência","axistime":"tempo","badmodel":"Os valores do modelo de % devem ter a forma IS=1e-14 N=1.","badname":"O nome \"%\" não pode ser usado ou está repetido.","badplot":"Não foi possível ler este comando de gráfico: \"%\". Exemplo: plot v(in)-v(out) i(v1)","badvalue":"% precisa de um valor, por exemplo 1k, 10u ou 100n.","block":"Bloco","blockaswitch":"chave analógica","blockcapacitoric":"capacitor com tensão inicial","blockclimit":"limitador com limites controlados","blockcmeter":"medidor de capacitância","blockcore":"núcleo magnético","blockcpline":"linhas acopladas","blockcpmlin":"linhas de microfita acopladas","blockd_and":"porta E (AND)","blockd_buffer":"buffer","blockd_dff":"flip-flop D","blockd_dlatch":"latch D","blockd_dt":"diferenciador","blockd_fdiv":"divisor de frequência","blockd_genlut":"tabela-verdade, duas saídas","blockd_inverter":"inversor","blockd_jkff":"flip-flop JK","blockd_lut":"tabela-verdade, uma saída","blockd_nand":"porta NÃO-E (NAND)","blockd_nor":"porta NÃO-OU (NOR)","blockd_open_c":"coletor aberto","blockd_open_e":"emissor aberto","blockd_or":"porta OU (OR)","blockd_osc":"oscilador digital controlado por tensão","blockd_pulldown":"resistor de pull-down","blockd_pullup":"resistor de pull-up","blockd_pwm":"largura de pulso controlada por tensão","blockd_ram":"memória de 4 bits","blockd_srff":"flip-flop SR","blockd_srlatch":"latch SR","blockd_tff":"flip-flop T","blockd_to_real":"digital para número real","blockd_tristate":"buffer tristate","blockd_xnor":"porta NÃO-OU exclusivo (XNOR)","blockd_xor":"porta OU exclusivo (XOR)","blockdelay":"atraso","blockdivide":"quociente de dois sinais","blockgain":"ganho","blockhyst":"degrau com histerese","blockilimit":"limitador de tensão e corrente","blockinductoric":"indutor com corrente inicial","blockint":"integrador","blocklcouple":"enrolamento em um núcleo","blocklimit":"limitador","blocklmeter":"medidor de indutância","blockmemristor":"memristor","blockmlin":"linha de microfita","blockmsopen":"extremidade aberta de microfita","blockmult":"produto de dois sinais","blockmulti_input_pwl":"menor entrada, depois uma curva","blockoneshot":"monoestável","blockota":"amplificador de transcondutância","blockpotentiometer":"potenciômetro","blockpswitch":"chave suave","blockpwl":"curva por pontos","blockreal_delay":"atraso com clock para números reais","blockreal_gain":"ganho para números reais","blockreal_to_v":"número real para tensão","blocks_xfer":"função de transferência em s","blocksanalog":"Analógicos","blocksdevices":"Dispositivos","blocksdigital":"Digitais","blockseegen":"pulso de corrente de uma partícula","blocksidiode":"diodo ideal","blocksine":"oscilador senoidal controlado por tensão","blockslew":"taxa de variação limitada","blockslines":"Linhas de alta frequência","blocksquare":"oscilador de onda quadrada controlado por tensão","blocksummer":"soma de dois sinais","blocktline":"linha de transmissão","blocktriangle":"oscilador triangular controlado por tensão","blockxfer":"função de transferência por tabela","blockzener":"diodo Zener","board":"Área de desenho do circuito","chip":"Modelo","commandanalysis":"Linhas SPICE extras: escolha a análise nos campos acima em vez de escrever \"%\".","commanddot":"Linhas SPICE extras: aqui só podem ser usados plot e comandos que começam com ponto, e não \"%\".","commandforbidden":"Linhas SPICE extras: \"%\" não pode ser usado.","commands":"Linhas SPICE extras (.meas, plot, .ic, .temp, .options...)","commandsungraded":"Apenas para a simulação aqui. Estas linhas não são usadas na nota.","copied":"Copiado","copy":"Copiar","copyfailed":"Não foi possível copiar","copynetlist":"Copiar netlist SPICE","copypagecode":"Copiar código para uma página do Moodle","current":"Corrente","cut":"Recortar","defaultvalue":"Padrão","delete":"Excluir","details":"Detalhes","downloadcsv":"Baixar CSV","downloadfailed":"Não foi possível criar o arquivo. Recarregue a página e tente de novo.","downloadlog":"Baixar o log","downloadsvg":"Baixar SVG","downloadvega":"Baixar Vega-Lite","edit":"Editar","example":"Exemplo","exitfullscreen":"Sair da tela cheia","fewerparts":"Menos componentes","filtername":"Circuitos ngspice","formula":"Fórmula, como V=2*v(in) ou I=v(a)/1k","frequency":"Frequência (Hz)","from":"De","fromfrequency":"De (Hz)","fullscreen":"Tela cheia","gain":"Ganho de corrente (BF)","gainratio":"Ganho","gate":"Porta","givenpart":"% faz parte da tarefa: você pode mover, mas não alterar nem excluir.","gridhint":"Para copiar para uma planilha, arraste sobre as células ou clique em um título e pressione Ctrl+C. As setas no título ordenam a tabela.","help":"Ajuda","hidelog":"Ocultar o log","hidepoints":"Ocultar os pontos de dados","high":"Nível alto","hint":"Arraste a partir de um terminal para desenhar um fio. Selecione um componente para alterá-lo; para selecionar vários, arraste sobre eles ou use Shift+clique. Teclas: R girar, M espelhar, Delete excluir, W fio, Esc cancelar, Ctrl+C copiar, Ctrl+X recortar, Ctrl+V colar, Ctrl+A selecionar tudo, Ctrl+Z desfazer. Ctrl+roda do mouse altera o zoom.","hintempty":"Escolha um componente acima e clique na área de desenho para posicioná-lo. Arraste de um terminal a outro para ligar com um fio. Todo circuito precisa de um terra.","hintplace":"Clique na área de desenho para posicionar o componente. Esc cancela.","hintsim":"Clique em um componente para alterar seus valores e execute a simulação. O circuito em si não pode ser alterado. Ctrl+roda do mouse altera o zoom.","hintwire":"Solte ou clique em um terminal ou fio para conectar. Clique em um ponto vazio para fazer um canto. Esc cancela.","imaginarypart":"Parte imaginária","inputnoise":"Ruído referido à entrada","inputresistance":"Resistência de entrada","kindac":"CA (para varredura de frequência)","kindacsweep":"Varredura de frequência (CA)","kindcustom":"Texto SPICE","kinddc":"Constante (CC)","kinddcsweep":"Varredura CC","kindop":"Ponto de operação (CC)","kindpulse":"Onda quadrada","kindsine":"Senoidal","kindtran":"No tempo (transitório)","level":"Nível CC","low":"Nível baixo","measurements":"Medições","mirror":"Espelhar","model":"Valores do modelo","modelexample":"Exemplo: %","modelparameters":"Parâmetros do modelo","modeltype":"Modelo","moreparts":"Mais componentes","moveview":"Mover vista","netlist":"Netlist SPICE","noacsource":"A varredura de frequência precisa de uma fonte com a forma \"CA\". Selecione a fonte e mude a forma.","nodata":"A simulação não gerou resultado. Confira a netlist e a linha de análise (.op, .dc, .ac ou .tran).","nodename":"Nome do nó","nodistortion":"Não há distorção para mostrar. A fonte de entrada precisa de DISTOF1 com uma amplitude, e o circuito, de um componente como um diodo ou transistor.","noground":"O circuito não tem terra. Adicione o símbolo de terra e conecte-o.","noparts":"A área de desenho está vazia. Escolha um componente acima e posicione-o.","nopoles":"O ngspice não encontrou polos nem zeros neste circuito.","nosweepsource":"A varredura CC precisa de uma fonte do circuito. Escolha uma nas configurações da análise.","nothingtopaste":"Não há circuito para colar. Selecione componentes e copie-os primeiro.","offset":"Deslocamento (offset)","ontime":"Tempo em nível alto (s)","opampcustom":"Personalizado (valores próprios)","opampsupply":"V+ e V− precisam de alimentação, por exemplo +15 V e −15 V.","openpin":"% tem um terminal não conectado.","optionalpins":"Estes pinos podem ficar abertos: %","outputnoise":"Ruído na saída","outputresistance":"Resistência de saída","parameter":"Parâmetro","parametersearch":"Procurar um parâmetro","parametersenglish":"Os textos sem tradução estão em inglês, como no ngspice.","parametersfailed":"Não foi possível carregar a tabela. Recarregue a página e tente de novo.","partam":"Amperímetro","partb":"Fonte com fórmula","partc":"Capacitor","partcpl":"Duas linhas acopladas (CPL)","partcsw":"Chave controlada por corrente","partd":"Diodo","parte":"Fonte de tensão controlada por tensão","partf":"Fonte de corrente controlada por corrente","partg":"Fonte de corrente controlada por tensão","partgnd":"Terra","parth":"Fonte de tensão controlada por corrente","parti":"Fonte de corrente","partic":"Chip digital (74HC, 74LS)","partk":"Transformador (indutores acoplados)","partl":"Indutor","partlabel":"Nome do nó","partled":"LED","partltra":"Linha de transmissão com perdas (LTRA)","partname":"Nome","partnjf":"JFET canal N","partnmf":"MESFET canal N","partnmos":"Transistor NMOS","partnmos4":"Transistor NMOS com substrato","partnpn":"Transistor NPN","partnvdmos":"MOSFET de potência canal N (VDMOS)","partopamp":"Amplificador operacional","partpjf":"JFET canal P","partpmf":"MESFET canal P","partpmos":"Transistor PMOS","partpmos4":"Transistor PMOS com substrato","partpnp":"Transistor PNP","partpvdmos":"MOSFET de potência canal P (VDMOS)","partpwm":"Controlador PWM","partr":"Resistor","parts":"Componentes","partsw":"Chave controlada por tensão","partt":"Linha de transmissão sem perdas","parttimer":"Temporizador 555","parttxl":"Linha de transmissão com perdas (TXL)","parturc":"Linha RC distribuída (URC)","partv":"Fonte de tensão","partxs":"Bloco XSPICE","partzener":"Diodo Zener","paste":"Colar","pasteskipped":"% componentes não foram colados, porque esta tarefa não os permite.","period":"Período (s)","pins":"Pinos","plotfailed":"Gráfico não gerado: %. Confira os nomes dos nós e das fontes.","pluginname":"Circuitos ngspice","privacy:metadata":"O filtro ngspice não armazena dados pessoais no servidor. Os circuitos são simulados no navegador, e uma cópia do desenho do estudante fica guardada nesse navegador.","realfast":"Diodos rápidos","realpart":"Parte real","realrectifier":"Diodos retificadores","realschottky":"Diodos Schottky","realswitching":"Diodos de sinal","realtransistors":"Transistores reais","realtvs":"Proteção contra surtos (TVS)","redo":"Refazer","reset":"Restaurar","rotate":"Girar","run":"Executar simulação","running":"Simulando...","secondharmonic":"Segundo harmônico","select":"Selecionar","selectedcount":"% itens selecionados","sensitivity":"Sensibilidade","shape":"Forma","showlog":"Mostrar o log","showpoints":"Mostrar os pontos de dados","signal":"Sinal","source":"Fonte","sparameters":"Parâmetros S","spicetext":"Texto SPICE","startempty":"Iniciar com capacitores descarregados","step":"Passo","stoptime":"Tempo final (s)","supply":"Limite da saída (V)","thirdharmonic":"Terceiro harmônico","timeout":"A simulação demorou demais e foi interrompida.","to":"Até","tofrequency":"Até (Hz)","totalnoise":"Ruído total (RMS)","transconductance":"Transcondutância (S)","transresistance":"Transresistência (Ω)","undo":"Desfazer","unit":"Unidade","value":"Valor","voltage":"Tensão","wire":"Fio","zenervoltage":"Tensão Zener (V)","zoom":"Zoom","zoomfit":"Ajustar ao circuito","zoomin":"Ampliar","zoomout":"Reduzir","zoomwhole":"Mostrar a área de desenho inteira","decsep":",","listsep":";"}};
 const made = {};
 const waiting = {};
 const defineAs = (name) => (needs, make) => { waiting[name] = {needs, make}; };
@@ -904,8 +904,8 @@ define([], function() {
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 define(['filter_ngspice/schematic', 'filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps',
-    'filter_ngspice/highlight', 'filter_ngspice/parameters'],
-function(S, Logic, Devices, Opamps, Highlight, Parameters) {
+    'filter_ngspice/models', 'filter_ngspice/highlight', 'filter_ngspice/parameters'],
+function(S, Logic, Devices, Opamps, Models, Highlight, Parameters) {
     const GRID = 20;
     // How many boxes for extra lines there are in the page: each needs its own id.
     let areas = 0;
@@ -916,7 +916,7 @@ function(S, Logic, Devices, Opamps, Highlight, Parameters) {
     const INK = '#1f2937';
     const PICK = '#0f6cbf';
     const PALETTE = ['R', 'C', 'L', 'V', 'I', 'GND', 'LABEL', 'AM', 'D', 'LED', 'ZENER', 'NPN', 'PNP', 'NMOS', 'PMOS', 'OPAMP',
-        'TIMER', 'IC'];
+        'TIMER', 'PWM', 'IC'];
     // The button "More parts" shows these.
     const MORE = [['NMOS4', 'PMOS4', 'NVDMOS', 'PVDMOS', 'NJF', 'PJF', 'NMF', 'PMF'], ['SW', 'CSW', 'E', 'G', 'F', 'H', 'B'],
         ['K', 'T', 'LTRA', 'TXL', 'CPL', 'URC'], ['XS']];
@@ -1000,6 +1000,10 @@ function(S, Logic, Devices, Opamps, Highlight, Parameters) {
             const values = Object.assign({}, Devices.VALUES[part.type], Devices.readPairs(part.value, true));
             const text = {B: part.value.slice(0, 22), K: `${values.L1}:${values.L2}`, T: `${values.Z0}\u03a9 ${values.TD}s`};
             return text[part.type];
+        }
+        const real = Models.find(part.type, part.value);
+        if (real) {
+            return real.name;
         }
         const unit = {R: '\u03a9', C: 'F', L: 'H', ZENER: 'V'}[part.type] || '';
         return unit ? S.cleanNumber(S.split(part).value).replace('meg', 'M') + unit : '';
@@ -1254,7 +1258,7 @@ function(S, Logic, Devices, Opamps, Highlight, Parameters) {
             const [cx, cy] = [part.x * GRID, part.y * GRID];
             const put = (x, y, anchor, size, text) => outer.append(svgEl('text', {x, y, 'text-anchor': anchor, 'font-size': size,
                 fill: colour}, text));
-            const {pins, timer} = S.boxed(part);
+            const {pins, whole} = S.boxed(part);
             S.pinsOf(part).forEach(([px, py], i) => {
                 const [x, y] = [px * GRID, py * GRID];
                 const [right, down] = [Math.sign(x - cx), Math.sign(y - cy)];
@@ -1267,7 +1271,30 @@ function(S, Logic, Devices, Opamps, Highlight, Parameters) {
                 }
             });
             put(cx + 4, cy - 14, 'middle', 12, part.name);
-            put(cx + 4, cy + 22, 'middle', 12, timer);
+            put(cx + 4, cy + 22, 'middle', 12, whole);
+        };
+
+        // The same for a PWM controller, whose pins are so close that the names of a turned one have to stand.
+        const drawController = (part, outer, colour) => {
+            const [cx, cy] = [part.x * GRID, part.y * GRID];
+            const {pins, whole} = S.boxed(part);
+            const standing = part.turn % 2 === 1;
+            const put = (x, y, anchor, text) => outer.append(svgEl('text', {'text-anchor': anchor, 'font-size': 9, fill: colour,
+                transform: `translate(${x} ${y})${standing ? ' rotate(-90)' : ''}`}, text));
+            S.pinsOf(part).forEach(([px, py], i) => {
+                const [x, y] = [px * GRID, py * GRID];
+                if (standing) {
+                    const up = py < part.y;
+                    put(x + 3, cy + (up ? -76 : 76), up ? 'end' : 'start', pins[i].name);
+                    put(x - 3, cy + (up ? -90 : 90), 'middle', pins[i].number);
+                } else {
+                    const left = px < part.x;
+                    put(cx + (left ? -76 : 76), y + 3, left ? 'start' : 'end', pins[i].name);
+                    put(cx + (left ? -90 : 90), y - 3, 'middle', pins[i].number);
+                }
+            });
+            [[-14, part.name], [6, whole]].forEach(([down, text]) =>
+                outer.append(svgEl('text', {x: cx, y: cy + down, 'text-anchor': 'middle', 'font-size': 12, fill: colour}, text)));
         };
 
         // eslint-disable-next-line complexity
@@ -1298,6 +1325,8 @@ function(S, Logic, Devices, Opamps, Highlight, Parameters) {
                 });
             } else if (part.type === 'OPAMP') {
                 write(cx, cy + 40, part.name, 'middle');
+            } else if (part.type === 'PWM' && S.boxed(part)) {
+                drawController(part, outer, colour);
             } else if (part.type === 'TIMER' && S.boxed(part)) {
                 drawTimer(part, outer, colour);
             } else if (S.boxed(part)) {
@@ -1399,7 +1428,7 @@ function(S, Logic, Devices, Opamps, Highlight, Parameters) {
             }
             if (ghost && S.TYPES[tool]) {
                 layer.append(drawPart(Object.assign({type: tool, name: '', turn: 0, mirror: false,
-                    value: ['IC', 'XS', 'TIMER'].includes(tool) ? S.TYPES[tool].value : ''}, ghost), true));
+                    value: ['IC', 'XS', 'TIMER', 'PWM'].includes(tool) ? S.TYPES[tool].value : ''}, ghost), true));
             }
             if (marquee) {
                 const [p, q] = [marquee.from, marquee.to];
@@ -1699,19 +1728,31 @@ function(S, Logic, Devices, Opamps, Highlight, Parameters) {
             }
         };
 
-        // The model of a transistor: each LEVEL has values of its own.
+        // The model of a transistor: each LEVEL has values of its own. A real part is chosen by its name; where the
+        // circuit is fixed, it can only become another real one.
         const levelField = (part) => {
             const list = Devices.levels(part.type);
-            if (!list.length || options.fixed) {
+            const real = Models.find(part.type, part.value);
+            if (options.fixed ? !real : !list.length && !Models.list(part.type).length) {
                 return;
             }
+            const groups = {};
+            Models.list(part.type).forEach((p) => {
+                groups[p.group] = groups[p.group] || [];
+                groups[p.group].push([p.name, `${p.name} \u2013 ${p.about}`]);
+            });
             const old = S.split(part);
-            const key = Devices.levelKey(part.type, S.readModel(old.model) || {});
-            const choices = list.map((l) => [l.key, l.name]);
+            const key = real ? real.name : Devices.levelKey(part.type, S.readModel(old.model) || {});
+            const choices = options.fixed ? [] : list.map((l) => [l.key, l.name]);
+            if (!list.length && !options.fixed) {
+                choices.push(['', texts.opampcustom]);
+            }
+            Object.keys(groups).forEach((g) => choices.push([texts['real' + g.toLowerCase()], groups[g]]));
             inspector.append(field(texts.modeltype, key, (k) => {
-                part.value = S.join(part, old.value, list.find((l) => l.key === k).text);
+                const level = list.find((l) => l.key === k);
+                part.value = level ? S.join(part, old.value, level.text) : k || S.TYPES[part.type].value;
                 commit();
-            }, key ? choices : [['', '\u2013']].concat(choices)));
+            }, key || !list.length ? choices : [['', '\u2013']].concat(choices)));
         };
 
         // The model of an op-amp: one with values of its own, or a real one. Only real ones have supply pins, so where the circuit
@@ -1840,7 +1881,14 @@ function(S, Logic, Devices, Opamps, Highlight, Parameters) {
                     pairFields(part, Object.assign({}, start, own), start, own, (next) => {
                         part.value = Devices.writePairs(next);
                     });
-                } else if (part.type === 'TIMER') {
+                } else if (part.type === 'TIMER' || part.type === 'PWM') {
+                    // The two controllers have other functions at most pins, so a fixed circuit keeps its own.
+                    if (part.type === 'PWM' && !options.fixed) {
+                        inspector.append(field(texts.modeltype, part.value, (v) => {
+                            part.value = v;
+                            commit();
+                        }, Opamps.CONTROLLERS.map((name) => [name, name])));
+                    }
                     const sorted = (S.boxed(part) || {pins: []}).pins.slice().sort((a, b) => a.number - b.number);
                     inspector.append(el('span', 'small text-muted align-self-end', `${texts.pins}: ` +
                         sorted.map((p) => `${p.number} ${p.name}`).join(' \u00b7 ')));
@@ -1853,7 +1901,8 @@ function(S, Logic, Devices, Opamps, Highlight, Parameters) {
                         !(options.fixed && part.type === 'LABEL')) {
                     valueField(part);
                 }
-                const info = S.realOpamp(part) ? null : S.MODELS[part.type];
+                const circuitModel = S.realOpamp(part) || (Models.find(part.type, part.value) || {}).lines;
+                const info = circuitModel ? null : S.MODELS[part.type];
                 levelField(part);
                 if (info) {
                     const old = S.split(part);
@@ -3215,6 +3264,780 @@ define([], function() {
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Real diodes and transistors, chosen on the board by their part number. No page code here: the grading service uses this file too.
+ *
+ * The texts ZETEX and DIODES are not part of the plugin's own code. They are models of Diodes Incorporated, whose notices stand at
+ * their beginning and have the terms. The values are unchanged; rulers, empty lines and further copies of the notice are left out.
+ * The JFETs are from JFET.LIB of Spectrum Software (Bill Steele).
+ *
+ * @module     filter_ngspice/models
+ * @copyright  2026 Adriano Ruseler
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+define([], function() {
+    const ZETEX = `
+*                (c)  2005 Zetex Semiconductors plc
+*
+*   The copyright in these models  and  the designs embodied belong
+*   to Zetex Semiconductors plc (" Zetex ").  They  are  supplied
+*   free of charge by Zetex for the purpose of research and design
+*   and may be used or copied intact  (including this notice)  for
+*   that purpose only.  All other rights are reserved. The models
+*   are believed accurate but  no condition  or warranty  as to their
+*   merchantability or fitness for purpose is given and no liability
+*   in respect of any use is accepted by Zetex PLC, its distributors
+*   or agents.
+*
+*   Zetex Semiconductors plc, Zetex Technology Park, Chadderton,
+*   Oldham, United Kingdom, OL9 9LL
+*Zetex 2N7002 Spice Model v1.0 Last Revised 3/5/00
+.SUBCKT 2N7002 3 4 5
+* Nodes        D G S
+M1 3 2 5 5 MOD1
+RG 4 2 343
+RL 3 5 6E6
+C1 2 5 23.5P
+C2 3 2 4.5P
+D1 5 3 DIODE1
+.MODEL MOD1 NMOS VTO=2.474 RS=1.68 RD=0.0 IS=1E-15 KP=0.296
++CBD=53.5P PB=1 LAMBDA=267E-6
+.MODEL DIODE1 D IS=1.254E-13 N=1.0207 RS=0.222
+.ENDS 2N7002
+***2N7002A*SRC=2N7002A;DI_2N7002A;
+***MOSFETs N;Enh;60.0V 0.115A 5.00ohms  Diodes Inc. MOSFET
+.MODEL DI_2N7002A  NMOS( LEVEL=1 VTO=2.00 KP=55.7m  GAMMA=2.48
++ PHI=.75  LAMBDA=69.6u RD=0.700 RS=0.700
++ IS=57.5f  PB=0.800 MJ=0.460 CBD=9.88p
++ CBS=11.9p  CGSO=16.8n CGDO=14.0n CGBO=199n  )
+*   -- Assumes default L=100U W=100U --
+***2N7002DW*SRC=2N7002DW;DI_2N7002DW;
+***MOSFETs N;Enh;60.0V 0.115A 3.20ohms  Diodes Inc. MOSFET - One element of dual
+.MODEL DI_2N7002DW  NMOS( LEVEL=1 VTO=1.50 KP=32.0m  GAMMA=1.86
++ PHI=.75  LAMBDA=34.2u RD=0.448 RS=0.448
++ IS=57.5f  PB=0.800 MJ=0.460 CBD=44.5p
++ CBS=53.4p  CGSO=24.0n CGDO=20.0n CGBO=176n  )
+*   -- Assumes default L=100U W=100U --
+***2N7002E*SRC=2N7002E;DI_2N7002E;
+***MOSFETs N;Enh;60.0V 0.240A 4.00ohms  Diodes Inc. MOSFET
+.MODEL DI_2N7002E  NMOS( LEVEL=1 VTO=2.50 KP=781u  GAMMA=3.10
++ PHI=.75  LAMBDA=83.2u RD=0.560 RS=0.560
++ IS=120f  PB=0.800 MJ=0.460 CBD=44.5p
++ CBS=53.4p  CGSO=24.0n CGDO=20.0n CGBO=176n  )
+*   -- Assumes default L=100U W=100U --
+***2N7002K*SRC=2N7002K;DI_2N7002K;
+***MOSFETs N;Enh;60.0V 0.300A 2.00ohms  Diodes Inc. MOSFET
+.MODEL DI_2N7002K  NMOS( LEVEL=1 VTO=2.50 KP=32.0m  GAMMA=3.10
++ PHI=.75  LAMBDA=104u RD=0.280 RS=0.280
++ IS=150f  PB=0.800 MJ=0.460 CBD=98.8p
++ CBS=119p  CGSO=60.0n CGDO=50.0n CGBO=390n  )
+*   -- Assumes default L=100U W=100U --
+***2N7002T*SRC=2N7002T;DI_2N7002T;
+***MOSFETs N;Enh;60.0V 0.115A 2.00ohms  Didoes Inc. MOSFET
+.MODEL DI_2N7002T  NMOS( LEVEL=1 VTO=1.50 KP=32.0m  GAMMA=1.86
++ PHI=.75  LAMBDA=40.0u RD=0.280 RS=0.280
++ IS=57.5f  PB=0.800 MJ=0.460 CBD=44.5p
++ CBS=53.4p  CGSO=24.0n CGDO=20.0n CGBO=176n  )
+*   -- Assumes default L=100U W=100U --
+***2N7002W*SRC=2N7002W;DI_2N7002W;
+***MOSFETs N;Enh;60.0V 0.115A 3.20ohms  Diodes Inc. MOSFET
+.MODEL DI_2N7002W  NMOS( LEVEL=1 VTO=1.50 KP=32.0m  GAMMA=1.86
++ PHI=.75  LAMBDA=40.0u RD=0.448 RS=0.448
++ IS=57.5f  PB=0.800 MJ=0.460 CBD=44.5p
++ CBS=53.4p  CGSO=24.0n CGDO=20.0n CGBO=176n  )
+*   -- Assumes default L=100U W=100U --
+`;
+
+    const DIODES = `
+*         (c)  2014 Diodes Inc
+*   The copyright in these models  and  the designs embodied belong
+*   to Diodes Incorporated (" Zetex ").  They  are  supplied
+*   free of charge by Zetex for the purpose of research and design
+*   and may be used or copied intact  (including this notice)  for
+*   that purpose only.  All other rights are reserved.  The models
+*   are believed accurate but no condition  or warranty  as to their
+*   merchantability or fitness for purpose is given and no liability
+*   in respect of any use is accepted by Diodes Incorporated, its distributors
+*   or agents.
+*
+*   Diodes Zetex Semiconductors Ltd, Zetex Technology Park, Chadderton,
+*   Oldham, United Kingdom, OL9 9LL
+*SRC=10A01;DI_10A01;Diodes;Si;  50.0V  10.0A  3.00us   Diodes Inc. 10A Rectifier
+.MODEL DI_10A01 D  ( IS=844n RS=2.06m BV=50.0 IBV=10.0u
++ CJO=277p  M=0.333 N=2.06 TT=4.32u )
+*SRC=10A02;DI_10A02;Diodes;Si;  100V  10.0A  3.00us   Diodes Inc. 10A Rectifier
+.MODEL DI_10A02 D  ( IS=844n RS=2.06m BV=100 IBV=10.0u
++ CJO=277p  M=0.333 N=2.06 TT=4.32u )
+*SRC=10A03;DI_10A03;Diodes;Si;  200V  10.0A  3.00us   Diodes Inc. 10A Rectifier
+.MODEL DI_10A03 D  ( IS=844n RS=2.06m BV=200 IBV=10.0u
++ CJO=277p  M=0.333 N=2.06 TT=4.32u )
+*SRC=10A04;DI_10A04;Diodes;Si;  400V  10.0A  3.00us   Diodes Inc. 10A Rectifier
+.MODEL DI_10A04 D  ( IS=844n RS=2.06m BV=400 IBV=10.0u
++ CJO=277p  M=0.333 N=2.06 TT=4.32u )
+*SRC=10A05;DI_10A05;Diodes;Si;  600V  10.0A  3.00us   Diodes Inc. 10A Rectifier
+.MODEL DI_10A05 D  ( IS=844n RS=2.06m BV=600 IBV=10.0u
++ CJO=148p  M=0.333 N=2.06 TT=4.32u )
+*SRC=10A06;DI_10A06;Diodes;Si;  800V  10.0A  3.00us   Diodes Inc. 10A Rectifier
+.MODEL DI_10A06 D  ( IS=844n RS=2.06m BV=800 IBV=10.0u
++ CJO=148p  M=0.333 N=2.06 TT=4.32u )
+*SRC=10A07;DI_10A07;Diodes;Si;  1.00kV  10.0A  3.00us   Diodes Inc. 10A Rectifier
+.MODEL DI_10A07 D  ( IS=844n RS=2.06m BV=1.00k IBV=10.0u
++ CJO=148p  M=0.333 N=2.06 TT=4.32u )
+*SRC=1N4001;DI_1N4001;Diodes;Si;  50.0V  1.00A  3.00us   Diodes, Inc. diode
+.MODEL DI_1N4001 D  ( IS=76.9p RS=42.0m BV=50.0 IBV=5.00u
++ CJO=39.8p  M=0.333 N=1.45 TT=4.32u )
+*SRC=1N4001G;DI_1N4001G;Diodes;Si;  50.0V  1.00A  2.00us   Diodes Inc. Glass Passivated Rectifier
+.MODEL DI_1N4001G D  ( IS=65.4p RS=42.2m BV=50.0 IBV=5.00u
++ CJO=14.8p  M=0.333 N=1.36 TT=2.88u )
+*SRC=1N4002;DI_1N4002;Diodes;Si;  100V  1.00A  3.00us   Diodes, Inc. diode
+.MODEL DI_1N4002 D  ( IS=76.9p RS=42.0m BV=100 IBV=5.00u
++ CJO=39.8p  M=0.333 N=1.45 TT=4.32u )
+*SRC=1N4002G;DI_1N4002G;Diodes;Si;  100V  1.00A  2.00us   Diodes Inc. Glass Passivated Rectifier
+.MODEL DI_1N4002G D  ( IS=65.4p RS=42.2m BV=100 IBV=5.00u
++ CJO=14.8p  M=0.333 N=1.36 TT=2.88u )
+*SRC=1N4003;DI_1N4003;Diodes;Si;  200V  1.00A  3.00us   Diodes, Inc. diode
+.MODEL DI_1N4003 D  ( IS=76.9p RS=42.0m BV=200 IBV=5.00u
++ CJO=39.8p  M=0.333 N=1.45 TT=4.32u )
+*SRC=1N4003G;DI_1N4003G;Diodes;Si;  200V  1.00A  2.00us   Diodes Inc. Glass Passivated Rectifier
+.MODEL DI_1N4003G D  ( IS=65.4p RS=42.2m BV=200 IBV=5.00u
++ CJO=14.8p  M=0.333 N=1.36 TT=2.88u )
+*SRC=1N4004;DI_1N4004;Diodes;Si;  400V  1.00A  3.00us   Diodes, Inc. diode
+.MODEL DI_1N4004 D  ( IS=76.9p RS=42.0m BV=400 IBV=5.00u
++ CJO=39.8p  M=0.333 N=1.45 TT=4.32u )
+*SRC=1N4004G;DI_1N4004G;Diodes;Si;  400V  1.00A  2.00us   Diodes Inc. Glass Passivated Rectifier
+.MODEL DI_1N4004G D  ( IS=65.4p RS=42.2m BV=400 IBV=5.00u
++ CJO=14.8p  M=0.333 N=1.36 TT=2.88u )
+*SRC=1N4005;DI_1N4005;Diodes;Si;  600V  1.00A  3.00us   Diodes, Inc. diode
+.MODEL DI_1N4005 D  ( IS=76.9p RS=42.0m BV=600 IBV=5.00u
++ CJO=26.5p  M=0.333 N=1.45 TT=4.32u )
+*SRC=1N4005G;DI_1N4005G;Diodes;Si;  600V  1.00A  2.00us   Diodes Inc. Glass Passivated Rectifier
+.MODEL DI_1N4005G D  ( IS=65.4p RS=42.2m BV=600 IBV=5.00u
++ CJO=14.8p  M=0.333 N=1.36 TT=2.88u )
+*SRC=1N4006;DI_1N4006;Diodes;Si;  800V  1.00A  3.00us   Diodes, Inc. diode
+.MODEL DI_1N4006 D  ( IS=76.9p RS=42.0m BV=800 IBV=5.00u
++ CJO=26.5p  M=0.333 N=1.45 TT=4.32u )
+*SRC=1N4006G;DI_1N4006G;Diodes;Si;  800V  1.00A  2.00us   Diodes Inc. Glass Passivated Rectifier
+.MODEL DI_1N4006G D  ( IS=65.4p RS=42.2m BV=800 IBV=5.00u
++ CJO=14.8p  M=0.333 N=1.36 TT=2.88u )
+*SRC=1N4007;DI_1N4007;Diodes;Si;  1.00kV  1.00A  3.00us   Diodes, Inc. diode
+.MODEL DI_1N4007 D  ( IS=76.9p RS=42.0m BV=1.00k IBV=5.00u
++ CJO=26.5p  M=0.333 N=1.45 TT=4.32u )
+*SRC=1N4007G;DI_1N4007G;Diodes;Si;  1.00kV  1.00A  2.00us   Diodes Inc. Glass Passivated Rectifier
+.MODEL DI_1N4007G D  ( IS=65.4p RS=42.2m BV=1.00k IBV=5.00u
++ CJO=14.8p  M=0.333 N=1.36 TT=2.88u )
+*SRC=1N4148W;1N4148W;Diodes;Si;  75.0V  0.300A  4.00ns   Diodes Inc.
+.MODEL 1N4148W D  ( IS=10.4n RS=51.5m BV=75.0 IBV=1.00u
++ CJO=2.00p  M=0.333 N=2.07 TT=5.76n )
+*SRC=1N4148WS;1N4148WS;Diodes;Si;  75.0V  0.300A  4.00ns   Diodes Inc. Switching Diode
+.MODEL 1N4148WS D  ( IS=10.4n RS=51.5m BV=75.0 IBV=1.00u
++ CJO=2.00p  M=0.333 N=2.07 TT=5.76n )
+*SRC=1N4148WT;DI_1N4148WT;Diodes;Si;  80.0V  0.125A  4.00ns   Diodes Inc. Switching
+.MODEL DI_1N4148WT D  ( IS=111n RS=0.628 BV=80.0 IBV=1.00u
++ CJO=2.00p  M=0.333 N=1.70 TT=5.76n )
+*SRC=1N4448HLP;DI_1N4448HLP;Diodes;Si;  80.0V  0.250A  4.00ns   Diodes Inc. Switching Diode
+.MODEL DI_1N4448HLP D  ( IS=3.2n RS=0.761 BV=100.0 IBV=100n ISR=5n
++ CJO=1.3p  M=0.21 VJ=.5 N=1.88 TT=3n )
+*SRC=1N4448HWS;DI_1N4448HWS;Diodes;Si;  80.0V  0.500A  4.00ns   Diodes Inc. Switching Diode
+.MODEL DI_1N4448HWS D  ( IS=24.7n RS=84.4m BV=80.0 IBV=100n
++ CJO=3.50p  M=0.333 N=2.12 TT=5.76n )
+*SRC=1N4448HWT;DI_1N4448HWT;Diodes;Si;  80.0V  0.250A  4.00ns   Diodes Inc. Switching
+.MODEL DI_1N4448HWT D  ( IS=137f RS=0.168 BV=80.0 IBV=100n
++ CJO=3.56p  M=0.333 N=1.11 TT=5.76n )
+*SRC=1N4448W;DI_1N4448W;Diodes;Si;  75.0V  0.250A  4.00ns   Diodes Inc.
+.MODEL DI_1N4448W D  ( IS=355p RS=0.168 BV=75.0 IBV=2.50u
++ CJO=4.00p  M=0.333 N=1.70 TT=5.76n )
+*SRC=1N4448WS;DI_1N4448WS;Diodes;Si;  75.0V  0.500A  4.00ns   Diodes Inc. Switching Diode
+.MODEL DI_1N4448WS D  ( IS=24.7n RS=84.4m BV=75.0 IBV=2.50u
++ CJO=4.00p  M=0.333 N=2.12 TT=5.76n )
+*SRC=1N4933;DI_1N4933;Diodes;Si;  50.0V  1.00A  200ns   Diodes Inc. Fast Rectifier
+.MODEL DI_1N4933 D  ( IS=830n RS=34.0m BV=50.0 IBV=5.00u
++ CJO=26.5p  M=0.333 N=2.46 TT=288n )
+*SRC=1N4934;DI_1N4934;Diodes;Si;  100V  1.00A  200ns   Diodes Inc. Fast Rectifier
+.MODEL DI_1N4934 D  ( IS=830n RS=34.0m BV=100 IBV=5.00u
++ CJO=26.5p  M=0.333 N=2.46 TT=288n )
+*SRC=1N4935;DI_1N4935;Diodes;Si;  200V  1.00A  200ns   Diodes Inc. Fast Rectifier
+.MODEL DI_1N4935 D  ( IS=830n RS=34.0m BV=200 IBV=5.00u
++ CJO=26.5p  M=0.333 N=2.46 TT=288n )
+*SRC=1N4936;DI_1N4936;Diodes;Si;  400V  1.00A  200ns   Diodes Inc. Fast Rectifier
+.MODEL DI_1N4936 D  ( IS=830n RS=34.0m BV=400 IBV=5.00u
++ CJO=26.5p  M=0.333 N=2.46 TT=288n )
+*SRC=1N4937;DI_1N4937;Diodes;Si;  600V  1.00A  200ns   Diodes Inc. Fast Rectifier
+.MODEL DI_1N4937 D  ( IS=830n RS=34.0m BV=600 IBV=5.00u
++ CJO=26.5p  M=0.333 N=2.46 TT=288n )
+*SRC=1N5400;DI_1N5400;Diodes;Si;  50.0V  3.00A  3.00us   Diodes Inc. Standard Rectifier
+.MODEL DI_1N5400 D  ( IS=63.0n RS=14.1m BV=50.0 IBV=10.0u
++ CJO=125p  M=0.333 N=1.70 TT=4.32u )
+*SRC=1N5401;DI_1N5401;Diodes;Si;  100V  3.00A  3.00us   Diodes Inc. Standard Rectifier
+.MODEL DI_1N5401 D  ( IS=63.0n RS=14.1m BV=100 IBV=10.0u
++ CJO=125p  M=0.333 N=1.70 TT=4.32u )
+*SRC=1N5402;DI_1N5402;Diodes;Si;  200V  3.00A  3.00us   Diodes Inc. Standard Rectifier
+.MODEL DI_1N5402 D  ( IS=63.0n RS=14.1m BV=200 IBV=10.0u
++ CJO=125p  M=0.333 N=1.70 TT=4.32u )
+*SRC=1N5404;DI_1N5404;Diodes;Si;  400V  3.00A  3.00us   Diodes Inc. Standard Rectifier
+.MODEL DI_1N5404 D  ( IS=63.0n RS=14.1m BV=400 IBV=10.0u
++ CJO=125p  M=0.333 N=1.70 TT=4.32u )
+*SRC=1N5406;DI_1N5406;Diodes;Si;  600V  3.00A  3.00us   Diodes Inc. Standard Rectifier
+.MODEL DI_1N5406 D  ( IS=63.0n RS=14.1m BV=600 IBV=10.0u
++ CJO=53.0p  M=0.333 N=1.70 TT=4.32u )
+*SRC=1N5407;DI_1N5407;Diodes;Si;  800V  3.00A  3.00us   Diodes Inc. Standard Rectifier
+.MODEL DI_1N5407 D  ( IS=63.0n RS=14.1m BV=800 IBV=10.0u
++ CJO=53.0p  M=0.333 N=1.70 TT=4.32u )
+*SRC=1N5408;DI_1N5408;Diodes;Si;  1.00kV  3.00A  3.00us   Diodes Inc. Standard Rectifier
+.MODEL DI_1N5408 D  ( IS=63.0n RS=14.1m BV=1.00k IBV=10.0u
++ CJO=53.0p  M=0.333 N=1.70 TT=4.32u )
+*SRC=1N5711WS;DI_1N5711WS;Diodes;Si;  70.0V  15.0mA  1.00ns   Diodes Inc.
+.MODEL DI_1N5711WS D  ( IS=315n RS=2.80 BV=70.0 IBV=10.0u
++ CJO=2.00p  M=0.333 N=2.03 TT=1.44n )
+*SRC=1N5817;DI_1N5817;Diodes;Si;  20.0V  1.00A  3.00us   Diodes Inc. Schottky Barrier Rectifier
+.MODEL DI_1N5817 D  ( IS=870u RS=81.3m BV=20.0 IBV=1.00m
++ CJO=203p  M=0.333 N=1.81 TT=4.32u )
+*SRC=1N5818;DI_1N5818;Diodes;Si;  30.0V  1.00A  3.00us   Diodes Inc. Schottky Barrier Rectifier
+.MODEL DI_1N5818 D  ( IS=263u RS=73.1m BV=30.0 IBV=1.00m
++ CJO=203p  M=0.333 N=1.90 TT=4.32u )
+*SRC=1N5819;DI_1N5819;Diodes;Si;  40.0V  1.00A  3.00us   Diodes Inc. Schottky Barrier Rectifier
+.MODEL DI_1N5819 D  ( IS=390n RS=0.115 BV=40.0 IBV=1.00m
++ CJO=203p  M=0.333 N=1.70 TT=4.32u )
+*SRC=1N5819HW;DI_1N5819HW;Diodes;Si;  40.0V  1.00A  5.00ns   Diodes Inc. Schottky
+.MODEL DI_1N5819HW D  ( IS=191u RS=42.0m BV=40.0 IBV=1.00m
++ CJO=239p  M=0.333 N=1.70 TT=7.20n )
+*SRC=1N6263W;DI_1N6263W;Diodes;Si;  60.0V  15.0mA  1.00ns   Diodes Inc. Schottky
+.MODEL DI_1N6263W D  ( IS=1.82u RS=2.80 BV=60.0 IBV=200n
++ CJO=2.65p  M=0.333 N=1.70 TT=1.44n )
+***3.0SMCJ22A*
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=09/10/2009
+*VERSION=1
+*PIN_ORDER         C A
+.SUBCKT 30SMCJ22A 1 2
+D1 2 11  Dmod1
+L1 1 11 5E-9
+.MODEL Dmod1 D (IS=1E-12 N=1.1 RS=0.01 TRS1=5E-4 CJO=5950E-12 VJ=0.51
++ M=0.34 BV=25.3 IBV=100E-6 TBV1=8E-4)
+.ENDS 30SMCJ22A
+***3.0SMCJ28A*
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG_SU
+*SIMULATOR=PSPICE
+*DATE=1/04/2014
+*VERSION=1
+.model 30SMCJ28A D(IS=.1u RS=0.1 CJO=1800p M=0.5 VJ=0.4 ISR=.008u N=1.05 IKF=1m
++ BV=30 NBV=20 IBV=10u TT=40n EG=.84 TRS1=.1m)
+***3.0SMCJ30A*
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG_SU
+*SIMULATOR=PSPICE
+*DATE=1/30/2015
+*VERSION=1
+.model 3_0SMCJ30A D(IS=.1u RS=0.15 CJO=17000p M=1 VJ=0.4 ISR=.008u N=1.05 IKF=1m BV=32 NBV=10 IBV=10u TT=4n EG=.84 TRS1=.1m)
+*SRC=6A05;DI_6A05;Diodes;Si;  50.0V  6.00A  2.00us   Diodes Inc.
+.MODEL DI_6A05 D  ( IS=52.4n RS=7.00m BV=50.0 IBV=10.0u
++ CJO=60.0p  M=0.333 N=1.70 TT=2.88u )
+*SRC=6A1;DI_6A1;Diodes;Si;  100V  6.00A  2.00us   Diodes Inc.
+.MODEL DI_6A1 D  ( IS=52.4n RS=7.00m BV=100 IBV=10.0u
++ CJO=60.0p  M=0.333 N=1.70 TT=2.88u )
+*SRC=6A10;DI_6A10;Diodes;Si;  1.00kV  6.00A  2.00us   Diodes Inc.
+.MODEL DI_6A10 D  ( IS=52.4n RS=7.00m BV=1.00k IBV=10.0u
++ CJO=60.0p  M=0.333 N=1.70 TT=2.88u )
+*SRC=6A2;DI_6A2;Diodes;Si;  200V  6.00A  2.00us   Diodes Inc.
+.MODEL DI_6A2 D  ( IS=52.4n RS=7.00m BV=200 IBV=10.0u
++ CJO=60.0p  M=0.333 N=1.70 TT=2.88u )
+*SRC=6A4;DI_6A4;Diodes;Si;  400V  6.00A  2.00us   Diodes Inc.
+.MODEL DI_6A4 D  ( IS=52.4n RS=7.00m BV=400 IBV=10.0u
++ CJO=60.0p  M=0.333 N=1.70 TT=2.88u )
+*SRC=6A6;DI_6A6;Diodes;Si;  600V  6.00A  2.00us   Diodes Inc.
+.MODEL DI_6A6 D  ( IS=52.4n RS=7.00m BV=600 IBV=10.0u
++ CJO=60.0p  M=0.333 N=1.70 TT=2.88u )
+*SRC=6A8;DI_6A8;Diodes;Si;  800V  6.00A  2.00us   Diodes Inc.
+.MODEL DI_6A8 D  ( IS=52.4n RS=7.00m BV=800 IBV=10.0u
++ CJO=60.0p  M=0.333 N=1.70 TT=2.88u )
+*DIODES_INC_SPICE_MODEL_DA1201Y
+*ORIGIN=DZSL_DPG_SU
+*SIMULATOR=PSPICE
+*DATE=06/07/2012
+*VERSION=1
+.MODEL DA1201Y PNP IS=1.6E-13 NF=1 BF=210 VAF=175 ISE=3E-14 IKF=4.2
++ NE=1.4 BR=12 VAR=5.15 ISC=1E-13 NC=1.08 IKR=0.7 RC=0.013 RB=0.2 RE=0.016
++ QUASIMOD=1 RCO=4 GAMMA=1.4E-8 CJC=42E-12 MJC=0.32 VJC=0.44 CJE=237E-12
++ MJE=0.44 VJE=0.85 TF=0.95E-9 TR=22E-8 TRC1=.005 TRB1=.005 TRE1=.005 XTB=1.4
+*SRC=2DA1774R;DI_2DA1774R;BJTs PNP; Si;  50.0V  0.150A  250MHz   Diodes Inc. Bipolar Transistor
+.MODEL DI_2DA1774R  PNP (IS=15.2f NF=1.00 BF=523 VAF=127
++ IKF=54.7m ISE=3.88p NE=2.00 BR=4.00 NR=1.00
++ VAR=24.0 IKR=0.135 RE=0.710 RB=2.84 RC=0.284
++ XTB=1.5 CJE=42.6p VJE=1.10 MJE=0.500 CJC=13.7p VJC=0.300
++ MJC=0.300 TF=453p TR=96.4n EG=1.12 )
+* 2DA1797
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=08/01/2009
+*VERSION=1
+.MODEL 2DA1797 PNP IS=2.715E-13 BF=170 VAF=70 NF=1.004 IKF=2.75 ISE=1E-13
++ NE=1.535 BR=23 VAR=40 NR=1.005 IKR=.55 ISC=5.15E-14 NC=1.13 RB=.07
++ RE=.065 RC=.085 CJE=360E-12 TF=.94E-9 CJC=90E-12 TR=60E-9 VJC=.705
++ MJC=.46
+*DIODES_INC_SPICE_MODEL_2DA1971
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=09/10/2012
+*VERSION=2
+.MODEL 2DA1971 PNP  IS =1.305E-13 NF =1.0004 BF =150 VAF=350
++ISE=7.5E-13 NE =1.5 RCO=20 GAMMA=2.5E-8 QUASIMOD=1 NR =1
++ISC=2E-13 NC =1.8 VAR=30  BR =2.5 RB =.1 RE =.01 RC =.01
++CJC=58E-12 MJC=.56 VJC=.775 CJE=404E-12  TF =1E-9 TR =1200E-9
++XTB=1.7
+*SRC=2DB1132R;DI_2DB1132R;BJTs PNP; Si;  32.0V  1.00A  200MHz    -
+.MODEL DI_2DB1132R  NPN (IS=3.90f NF=1.00 BF=302 VAF=102
++ IKF=0.989 ISE=6.63f NE=2.00 BR=4.00 NR=1.00
++ VAR=20.0 IKR=1.50 RE=96.5m RB=0.386 RC=38.6m
++ XTB=1.5 CJE=127p VJE=1.10 MJE=0.500 CJC=32.4p VJC=0.300
++ MJC=0.300 TF=741p TR=123n EG=1.12 )
+*2DB1182Q
+*SIMULATOR=SIMETRIX
+*ORIGIN=DZSL_DPG_SU
+*DATE=6Nov2012
+*VERSION=1
+.MODEL 2DB1182Q  PNP (IS=24E-14 NF=1.00 BF=200 ISE=10E-15 NE=1.28 VAF=127
++ IKF=3.34 BR=16.00 NR=1.00 ISC=30E-15 NC=1
++ VAR=20.0 IKR=5.25 RE=33.2m RB=0.133 RC=33.3m
++ XTB=1.5 CJE=411p VJE=.75 MJE=0.37 CJC=93.24p VJC=0.500
++ MJC=0.3300 TF=1.27n TR=230n EG=1.2 XTI=3)
+* 2DB1184Q
+*DIODES_INC_SPICE_MODEL 2DB1184Q
+*SIMULATOR=SIMETRIX
+*ORIGIN=DZSL_DPG_SU
+*DATE=29Nov2012
+*VERSION=1
+.MODEL 2DB1184Q  PNP (IS=24E-14 NF=1.00 BF=200 ISE=10E-15 NE=1.28 VAF=127
++ IKF=3.34 BR=16.00 NR=1.00 ISC=30E-15 NC=1
++ VAR=20.0 IKR=5.25 RE=33.2m RB=0.133 RC=33.3m
++ XTB=1.5 CJE=411p VJE=.75 MJE=0.37 CJC=93.24p VJC=0.500
++ MJC=0.3300 TF=1.27n TR=230n EG=1.2 XTI=3)
+* 2DB1694
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=08/01/2009
+*VERSION=1
+.MODEL 2DB1694 PNP IS=2.817E-13 BF=550 IKF=0.63 VAF=28.4
++ ISE=4.76E-14 NE=1.492 BR=42 IKR=0.293 VAR=10.21 ISC=2.7E-14
++ NC=1.124 RB=0.173 RE=0.171 RC=0.089 CJC=28.5E-12 MJC=0.506
++ VJC=0.843 CJE=92E-12 MJE=0.524 VJE=1.021 TF=0.8E-9 TR=20E-9
+* 2DB1713
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG_IM
+*SIMULATOR=PSPICE
+*DATE=17Jun2013
+*VERSION=1
+.MODEL 2DB1713 PNP IS=1.252E-12 NF=1.0119 BF=770 IKF=2.6 VAF=11
++ISE=1.3185E-13 NE=1.4832 NR=1.0047 BR=350 IKR=0.32 VAR=10.5
++ISC=5.2648E-14 NC=1.186 RB=0.053 RE=0.031 RC=0.044 CJC=137E-12
++MJC=0.34 VJC=0.275 CJE=280E-12 TF=0.75E-9 TR=2.3E-9
+* 2DB1714
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=09/01/2009
+*VERSION=1
+.MODEL 2DB1714 PNP IS=4E-13 NF=1 BF=470 IKF=3.5 VAF=23 ISE=10E-14
++ NE=1.49 NR=1 BR=97 IKR=1 VAR=4.5 ISC=7.5e-14 NC=1.2 RE=0.014 RB=0.12
++ RC=0.0111 RCO=0.88 GAMMA=0.6E-9 CJC=58E-12 MJC=0.41 VJC=0.62 CJE=183E-12
++ MJE=0.5 VJE=0.95 TF=3.9E-10 TR=7.8e-9 XTB=1.5 TRE1=0.003 TRB1=0.003
++ TRC1=0.003 QUASIMOD=1
+*SRC=2DC2412R;DI_2DC2412R;BJTs NPN; Si;  50.0V  0.150A  200MHz   Diodes Inc. Bipolar Transistor
+.MODEL DI_2DC2412R  NPN (IS=15.5f NF=1.00 BF=524 VAF=127
++ IKF=54.7m ISE=3.90p NE=2.00 BR=4.00 NR=1.00
++ VAR=28.0 IKR=0.135 RE=0.290 RB=1.16 RC=0.116
++ XTB=1.5 CJE=22.7p VJE=1.10 MJE=0.500 CJC=7.34p VJC=0.300
++ MJC=0.300 TF=698p TR=121n EG=1.12 )
+*SRC=2DC4617QLP;DI_2DC4617QLP;BJTs NPN; Si;  50.0V  0.100A  200MHz
+.MODEL DI_2DC4617QLP  NPN (IS=1.21f NF=1.00 BF=202 VAF=127
++ IKF=98.0m ISE=5.55f NE=2.00 BR=4.00 NR=1.00
++ VAR=20.0 IKR=0.150 RE=0.575 RB=2.30 RC=0.230
++ XTB=1.5 CJE=15.6p VJE=1.10 MJE=0.500 CJC=6.12p VJC=0.300
++ MJC=0.300 TF=765p TR=126n EG=1.12 )
+*SRC=2DC4617R;DI_2DC4617R;BJTs NPN; Si;  50.0V  0.150A  200MHz   Diodes Inc. Bipolar Transistor
+.MODEL DI_2DC4617R  NPN (IS=15.5f NF=1.00 BF=524 VAF=127
++ IKF=54.7m ISE=3.90p NE=2.00 BR=4.00 NR=1.00
++ VAR=28.0 IKR=0.135 RE=0.290 RB=1.16 RC=0.116
++ XTB=1.5 CJE=22.7p VJE=1.10 MJE=0.500 CJC=7.34p VJC=0.300
++ MJC=0.300 TF=698p TR=121n EG=1.12 )
+* 2DC4672
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=09/01/2009
+*VERSION=1
+.MODEL 2DC4672 NPN IS=2.218E-13 NF=.9956 BF=230 IKF=2 VAF=100 ISE=2.9E-14
++ NE=1.35 NR=.995 BR=56 IKR=1 VAR=30 ISC=2.971E-13 NC=1.321 RB=.04
++ RE=.075 RC=.069 CJC=51E-12 MJC=.42 VJC=.595 CJE=318E-12 TF=.77E-9
++ TR=27E-9
+* 2DD1664R
+*DIODES_INC_SPICE_MODEL 2DD1664R
+*ORIGIN=DZSL_DPG_SU
+*SIMULATOR=PSPICE
+*DATE=14/07/2014
+*VERSION=1
+.MODEL DD1664R NPN IS=150E-15 NF=1 BF=224
++ ISE=1E-15 NE=1.35 NR=1 BR=28 ISC=6E-14 IKF=5 NK=.52 VAF=30
++ NC=1.3 RB=0.5 RE=0.1 RC=0.134 QUASIMOD=1 RCO=1 GAMMA=50E-11 VO=10
++ CJC=36.5E-12 MJC=0.36 VJC=0.55 CJE=139.4E-12 MJE=0.36 VJE=0.7
++ TF=1.3E-9 TR=16E-6 TRC1=.004 TRB1=.004 TRE1=.004 XTB=1.2
+*QUASIMOD=1 RCO=80 GAMMA=4E-7  IKR=0.7 VAR=64
+*SRC=2DD1766Q;DI_2DD1766Q;BJTs NPN; Si;  32.0V  2.00A  250MHz    -
+.MODEL DI_2DD1766Q  NPN (IS=6.65f NF=1.00 BF=201 VAF=102
++ IKF=2.97 ISE=13.0f NE=2.00 BR=4.00 NR=1.00
++ VAR=20.0 IKR=4.50 RE=68.7m RB=0.275 RC=27.5m
++ XTB=1.5 CJE=218p VJE=1.10 MJE=0.500 CJC=41.4p VJC=0.300
++ MJC=0.300 TF=538p TR=101n EG=1.12 )
+* 2DD2652
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=09/01/2009
+*VERSION=1
+.MODEL 2DD2652  NPN IS=2.66E-13 BF=550 IKF=2.25 VAF=34.6
++ ISE=5.7E-14 NE=1.425 BR=280 IKR=0.9 VAR=12.25
++ ISC=2.76E-13 NC=1.46 RB=0.22 RE=0.055 RC=0.038
++ CJC=34.2E-12 MJC=0.298 VJC=0.441 CJE=103.5E-12
++ MJE=0.357 VJE=0.7042 TF=1.12E-9 TR=2.15E-9
+* 2DD2656
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=08/01/2009
+*VERSION=1
+.MODEL 2DD2656 NPN IS=2.61E-13 BF=550 IKF=0.99 VAF=84
++ ISE=7.17E-14 NE=1.4148 BR=110 IKR=0.63 VAR=51 ISC=2.25E-12
++ NC=1.45 RB=0.093 RE=0.073 RC=0.083 CJC=18E-12 MJC=0.371
++ VJC=0.435 CJE=97.7E-12 TF=0.78E-9 TR=9E-9
+* 2DD2661
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=08/01/2009
+*VERSION=1
+.MODEL 2DD2661  NPN IS=5.92E-13 BF=500 IKF=5 VAF=34.6
++ ISE=1.27E-13 NE=1.425 NR=1 BR=280 IKR=2 VAR=12.25
++ ISC=6.138E-13 NC=1.46 RB=0.1 RE=0.025 RC=0.017
++ CJC=76E-12 MJC=0.2981 VJC=0.4414 CJE=230E-12
++ MJE=0.3569 VJE=0.7042 TF=1.12E-9 TR=2.15E-9
+* 2DD2678
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=08/01/2009
+*VERSION=1
+.MODEL 2DD2678  NPN IS=5.92E-13 BF=500 IKF=5 VAF=34.6
++ ISE=1.27E-13 NE=1.425 NR=1 BR=280 IKR=2 VAR=12.25
++ ISC=6.138E-13 NC=1.46 RB=0.1 RE=0.025 RC=0.017
++ CJC=76E-12 MJC=0.2981 VJC=0.4414 CJE=230E-12
++ MJE=0.3569 VJE=0.7042 TF=1.12E-9 TR=2.15E-9
+* 2DD2679
+*DIODES_INC_SPICE_MODEL
+*ORIGIN=DZSL_DPG
+*SIMULATOR=PSPICE
+*DATE=09/01/2009
+*VERSION=1
+.MODEL 2DD2679 NPN IS=5.1E-13 BF=480 NF=1 VAF=99 IKF=3.3 ISE=1.2E-13
++ NE=1.49 BR=65 NR=1 VAR=24 IKR=1 ISC=1.1E-13 NC=1.31 RE=0.0115 RB=0.15 RC=0.012
++ CJE=192E-12 VJE=0.75 MJE=0.38 CJC=35E-12 VJC=0.47 MJC=0.34 TF=0.62E-9 TR=20E-9
++ RCO=1.9 GAMMA=1E-8 QUASIMOD=1 XTB=1.35 TRE1=0.005 TRB1=0.005 TRC1=0.005
+*SRC=BC847A;DI_BC847A;BJTs NPN; Si;  45.0V  0.100A  300MHz
+.MODEL DI_BC847A  NPN (IS=10.2f NF=1.00 BF=301 VAF=121
++ IKF=60.7m ISE=5.82p NE=2.00 BR=4.00 NR=1.00
++ VAR=24.0 IKR=0.150 RE=0.915 RB=3.66 RC=0.366
++ XTB=1.5 CJE=26.8p VJE=1.10 MJE=0.500 CJC=8.67p VJC=0.300 MJC=0.300
++ TF=427p TR=50.3n EG=1.12 )
+*SRC=BC847AT;DI_BC847AT;BJTs NPN; Si;  45.0V  0.100A  300MHz
+.MODEL DI_BC847AT  NPN (IS=9.98f NF=1.00 BF=301 VAF=121
++ IKF=60.7m ISE=5.75p NE=2.00 BR=4.00 NR=1.00
++ VAR=24.0 IKR=0.150 RE=0.815 RB=3.26 RC=0.326
++ XTB=1.5 CJE=26.8p VJE=1.10 MJE=0.500 CJC=13.0p VJC=0.300 MJC=0.300
++ TF=423p TR=50.3n EG=1.12 )
+*SRC=BC847AW;DI_BC847AW;BJTs NPN; Si;  45.0V  0.100A  300MHz
+.MODEL DI_BC847AW  NPN (IS=10.2f NF=1.00 BF=301 VAF=121
++ IKF=60.7m ISE=5.82p NE=2.00 BR=4.00 NR=1.00
++ VAR=24.0 IKR=0.150 RE=0.915 RB=3.66 RC=0.366
++ XTB=1.5 CJE=26.8p VJE=1.10 MJE=0.500 CJC=8.67p VJC=0.300 MJC=0.300
++ TF=427p TR=50.3n EG=1.12 )
+*SRC=BC847B;DI_BC847B;BJTs NPN; Si;  45.0V  0.100A  300MHz   D
+.MODEL DI_BC847B  NPN (IS=3.75f NF=1.00 BF=1.61k VAF=121
++ IKF=8.79m ISE=8.38p NE=2.00 BR=4.00 NR=1.00
++ VAR=24.0 IKR=90.0m RE=0.765 RB=3.06 RC=0.306
++ XTB=1.5 CJE=13.3p VJE=1.10 MJE=0.500 CJC=8.67p VJC=0.300
++ MJC=0.300 TF=520p TR=78.9n EG=1.12 )
+*DIODES_INC_SPICE_MODEL BC847BFA
+*SIMULATOR=SIMETRIX
+*ORIGIN=DZSL_DPG_IM
+*DATE=10Jul2013
+*VERSION=1.0
+.MODEL BC847BFA  NPN (IS=6E-15 NF=.99 BF=350 ISE=400E-18 NE=1.15 BR=1.8
++ NR=.97 NC=1.1 ISC=10E-15 RE=0.15 RB=4 RC=0.2 CJE=9p VJE=.7 MJE=0.3
++ CJC=3.146p VJC=0.500 MJC=0.2200 VAF=40 IKF=48m VAR=24.0 IKR=90.0m)
+*SRC=BC857A;DI_BC857A;BJTs PNP; Si;  45.0V  0.100A  250MHz   Diodes Inc. BJTs
+.MODEL DI_BC857A  PNP (IS=10.2f NF=1.00 BF=342 VAF=121
++ IKF=72.9m ISE=5.59p NE=2.00 BR=4.00 NR=1.00
++ VAR=20.0 IKR=0.180 RE=0.715 RB=2.86 RC=0.286
++ XTB=1.5 CJE=13.3p VJE=1.10 MJE=0.500 CJC=7.80p VJC=0.300
++ MJC=0.300 TF=581p TR=97.8n EG=1.12 )
+*SRC=BC857AT;DI_BC857AT;BJTs PNP; Si;  45.0V  0.100A  250MHz   Diodes Inc. BJTs
+.MODEL DI_BC857AT  PNP (IS=10.2f NF=1.00 BF=342 VAF=121
++ IKF=72.9m ISE=5.59p NE=2.00 BR=4.00 NR=1.00
++ VAR=20.0 IKR=0.180 RE=0.715 RB=2.86 RC=0.286
++ XTB=1.5 CJE=37.6p VJE=1.10 MJE=0.500 CJC=12.1p VJC=0.300
++ MJC=0.300 TF=488p TR=97.8n EG=1.12 )
+*SRC=BC857AW;DI_BC857AW;BJTs PNP; Si;  45.0V  0.100A  250MHz   Diodes Inc. BJTs
+.MODEL DI_BC857AW  PNP (IS=10.2f NF=1.00 BF=342 VAF=121
++ IKF=72.9m ISE=5.59p NE=2.00 BR=4.00 NR=1.00
++ VAR=20.0 IKR=0.180 RE=0.715 RB=2.86 RC=0.286
++ XTB=1.5 CJE=13.3p VJE=1.10 MJE=0.500 CJC=7.80p VJC=0.300
++ MJC=0.300 TF=581p TR=97.8n EG=1.12 )
+*SRC=BC857B;DI_BC857B;BJTs PNP; Si;  45.0V  0.100A  200MHz   Diodes, Inc. transistor
+.MODEL DI_BC857B  PNP (IS=5.51f NF=1.00 BF=424 VAF=121
++ IKF=36.4m ISE=2.35p NE=2.00 BR=4.00 NR=1.00
++ VAR=20.0 IKR=90.0m RE=0.765 RB=3.06 RC=0.306
++ XTB=1.5 CJE=26.9p VJE=1.10 MJE=0.500 CJC=8.67p VJC=0.300
++ MJC=0.300 TF=700p TR=121n EG=1.12 )
+*DIODES_INC_SPICE_MODEL BC857BFA
+*SIMULATOR=SIMETRIX
+*ORIGIN=DZSL_DPG_IM
+*DATE=10Jul2013
+*VERSION=1.0
+.MODEL BC857BFA PNP (IS=10E-15 NF=1 BF=180 ISE=2E-15 NE=1.45 BR=4 ISC=3E-15
++ NC=1.05 NR=1 CJC=5.45E-12 MJC=0.33 VJC=0.59 CJE=7.53E-12 MJE=0.36
++ VJE=0.73 RC=.2 RE=200m VAF=5 IKF=70m XTB=1.3 NK=.7)
+`;
+
+    // The models in these texts: {name: {pairs: 'IS=1n N=2'}} or, for a subcircuit, {name: {lines: [...]}}.
+    const written = {};
+    [ZETEX, DIODES].forEach((text) => {
+        const rest = text.replace(/^\.subckt\s+(\S+)[^]*?^\.ends.*$/gim, (lines, name) => {
+            written[name] = {lines: lines.split('\n').filter((l) => !l.startsWith('*'))};
+            return '';
+        });
+        const long = rest.replace(/^\*.*$/gm, '').replace(/\s*\n\+/g, ' ');
+        long.replace(/^\.model\s+(\S+)\s+[a-z]+\s*(.*)$/gim, (line, name, values) => {
+            written[name] = {pairs: values.replace(/[()]/g, ' ').replace(/\s*=\s*/g, '=').trim().replace(/\s+/g, ' ')};
+        });
+    });
+
+    const grouped = (group, rows) => rows.map((row) => row.concat(group));
+    // The parts of a type: [part number, name in the texts above, what it is like, group in the menu]. The numbers for transistors
+    // are what the model gives: current gain at 2 V, resistance at 10 mA and 10 V at the gate. In the text 2DB1132R is an NPN
+    // type, but its first line says PNP, and that is what the transistor is.
+    const PARTS = {
+        D: [
+            ...grouped('Rectifier', [
+                ['1N4001', 'DI_1N4001', '50 V, 1 A'],
+                ['1N4002', 'DI_1N4002', '100 V, 1 A'],
+                ['1N4003', 'DI_1N4003', '200 V, 1 A'],
+                ['1N4004', 'DI_1N4004', '400 V, 1 A'],
+                ['1N4005', 'DI_1N4005', '600 V, 1 A'],
+                ['1N4006', 'DI_1N4006', '800 V, 1 A'],
+                ['1N4007', 'DI_1N4007', '1 kV, 1 A'],
+                ['1N4001G', 'DI_1N4001G', '50 V, 1 A'],
+                ['1N4002G', 'DI_1N4002G', '100 V, 1 A'],
+                ['1N4003G', 'DI_1N4003G', '200 V, 1 A'],
+                ['1N4004G', 'DI_1N4004G', '400 V, 1 A'],
+                ['1N4005G', 'DI_1N4005G', '600 V, 1 A'],
+                ['1N4006G', 'DI_1N4006G', '800 V, 1 A'],
+                ['1N4007G', 'DI_1N4007G', '1 kV, 1 A'],
+                ['1N5400', 'DI_1N5400', '50 V, 3 A'],
+                ['1N5401', 'DI_1N5401', '100 V, 3 A'],
+                ['1N5402', 'DI_1N5402', '200 V, 3 A'],
+                ['1N5404', 'DI_1N5404', '400 V, 3 A'],
+                ['1N5406', 'DI_1N5406', '600 V, 3 A'],
+                ['1N5407', 'DI_1N5407', '800 V, 3 A'],
+                ['1N5408', 'DI_1N5408', '1 kV, 3 A'],
+                ['6A05', 'DI_6A05', '50 V, 6 A'],
+                ['6A1', 'DI_6A1', '100 V, 6 A'],
+                ['6A2', 'DI_6A2', '200 V, 6 A'],
+                ['6A4', 'DI_6A4', '400 V, 6 A'],
+                ['6A6', 'DI_6A6', '600 V, 6 A'],
+                ['6A8', 'DI_6A8', '800 V, 6 A'],
+                ['6A10', 'DI_6A10', '1 kV, 6 A'],
+                ['10A01', 'DI_10A01', '50 V, 10 A'],
+                ['10A02', 'DI_10A02', '100 V, 10 A'],
+                ['10A03', 'DI_10A03', '200 V, 10 A'],
+                ['10A04', 'DI_10A04', '400 V, 10 A'],
+                ['10A05', 'DI_10A05', '600 V, 10 A'],
+                ['10A06', 'DI_10A06', '800 V, 10 A'],
+                ['10A07', 'DI_10A07', '1 kV, 10 A'],
+            ]),
+            ...grouped('Fast', [
+                ['1N4933', 'DI_1N4933', '50 V, 1 A'],
+                ['1N4934', 'DI_1N4934', '100 V, 1 A'],
+                ['1N4935', 'DI_1N4935', '200 V, 1 A'],
+                ['1N4936', 'DI_1N4936', '400 V, 1 A'],
+                ['1N4937', 'DI_1N4937', '600 V, 1 A'],
+            ]),
+            ...grouped('Switching', [
+                ['1N4148W', '1N4148W', '75 V, 0.3 A'],
+                ['1N4148WS', '1N4148WS', '75 V, 0.3 A'],
+                ['1N4148WT', 'DI_1N4148WT', '80 V, 0.125 A'],
+                ['1N4448HLP', 'DI_1N4448HLP', '80 V, 0.25 A'],
+                ['1N4448HWS', 'DI_1N4448HWS', '80 V, 0.5 A'],
+                ['1N4448HWT', 'DI_1N4448HWT', '80 V, 0.25 A'],
+                ['1N4448W', 'DI_1N4448W', '75 V, 0.25 A'],
+                ['1N4448WS', 'DI_1N4448WS', '75 V, 0.5 A'],
+            ]),
+            ...grouped('Schottky', [
+                ['1N5711WS', 'DI_1N5711WS', '70 V, 15 mA'],
+                ['1N5817', 'DI_1N5817', '20 V, 1 A'],
+                ['1N5818', 'DI_1N5818', '30 V, 1 A'],
+                ['1N5819', 'DI_1N5819', '40 V, 1 A'],
+                ['1N5819HW', 'DI_1N5819HW', '40 V, 1 A'],
+                ['1N6263W', 'DI_1N6263W', '60 V, 15 mA'],
+            ]),
+            ...grouped('Tvs', [
+                ['3.0SMCJ22A', '30SMCJ22A', 'VBR 25.3 V'],
+                ['3.0SMCJ28A', '30SMCJ28A', 'VBR 30 V'],
+                ['3.0SMCJ30A', '3_0SMCJ30A', 'VBR 32 V'],
+            ]),
+        ],
+        NPN: [
+            ['BC847A', 'DI_BC847A', 'hFE 209 (2 mA)'],
+            ['BC847AT', 'DI_BC847AT', 'hFE 209 (2 mA)'],
+            ['BC847AW', 'DI_BC847AW', 'hFE 209 (2 mA)'],
+            ['BC847B', 'DI_BC847B', 'hFE 238 (2 mA)'],
+            ['BC847BFA', 'BC847BFA', 'hFE 217 (2 mA)'],
+            ['2DC2412R', 'DI_2DC2412R', 'hFE 369 (2 mA)'],
+            ['2DC4617QLP', 'DI_2DC4617QLP', 'hFE 194 (2 mA)'],
+            ['2DC4617R', 'DI_2DC4617R', 'hFE 369 (2 mA)'],
+            ['2DC4672', '2DC4672', 'hFE 213 (100 mA)'],
+            ['2DD1664R', 'DD1664R', 'hFE 233 (100 mA)'],
+            ['2DD1766Q', 'DI_2DD1766Q', 'hFE 191 (100 mA)'],
+            ['2DD2652', '2DD2652', 'hFE 507 (100 mA)'],
+            ['2DD2656', '2DD2656', 'hFE 477 (100 mA)'],
+            ['2DD2661', '2DD2661', 'hFE 469 (100 mA)'],
+            ['2DD2678', '2DD2678', 'hFE 469 (100 mA)'],
+            ['2DD2679', '2DD2679', 'hFE 451 (100 mA)'],
+        ],
+        PNP: [
+            ['BC857A', 'DI_BC857A', 'hFE 231 (2 mA)'],
+            ['BC857AT', 'DI_BC857AT', 'hFE 231 (2 mA)'],
+            ['BC857AW', 'DI_BC857AW', 'hFE 231 (2 mA)'],
+            ['BC857B', 'DI_BC857B', 'hFE 306 (2 mA)'],
+            ['BC857BFA', 'BC857BFA', 'hFE 242 (2 mA)'],
+            ['2DA1201Y', 'DA1201Y', 'hFE 175 (100 mA)'],
+            ['2DA1774R', 'DI_2DA1774R', 'hFE 367 (2 mA)'],
+            ['2DA1797', '2DA1797', 'hFE 165 (100 mA)'],
+            ['2DA1971', '2DA1971', 'hFE 133 (100 mA)'],
+            ['2DB1132R', 'DI_2DB1132R', 'hFE 268 (100 mA)'],
+            ['2DB1182Q', '2DB1182Q', 'hFE 186 (100 mA)'],
+            ['2DB1184Q', '2DB1184Q', 'hFE 186 (100 mA)'],
+            ['2DB1694', '2DB1694', 'hFE 470 (100 mA)'],
+            ['2DB1713', '2DB1713', 'hFE 810 (100 mA)'],
+            ['2DB1714', '2DB1714', 'hFE 416 (100 mA)'],
+        ],
+        NMOS: [
+            ['2N7002', '2N7002', 'VTO 2.5 V, RDS(on) 2.1 \u03a9'],
+            ['2N7002A', 'DI_2N7002A', 'VTO 2 V, RDS(on) 3.7 \u03a9'],
+            ['2N7002DW', 'DI_2N7002DW', 'VTO 1.5 V, RDS(on) 4.6 \u03a9'],
+            ['2N7002E', 'DI_2N7002E', 'VTO 2.5 V, RDS(on) 200 \u03a9'],
+            ['2N7002K', 'DI_2N7002K', 'VTO 2.5 V, RDS(on) 4.7 \u03a9'],
+            ['2N7002T', 'DI_2N7002T', 'VTO 1.5 V, RDS(on) 4.2 \u03a9'],
+            ['2N7002W', 'DI_2N7002W', 'VTO 1.5 V, RDS(on) 4.6 \u03a9'],
+        ],
+    };
+
+    // JFETs: [names, what they are like at VDS = 15 V, model values]. That library has one model for each process, so transistors
+    // of one process are equal here.
+    const JFETS = {
+        NJF: [
+            ['2N5457 2N5458 2N5459', 'IDSS 11.9 mA, VGS(off) \u22122.7 V',
+                'VTO=-2.713168 BETA=28.519268m LAMBDA=10m IS=10f RS=177.127857 CGD=4.191359p CGS=5.347658p PB=967.073084m ' +
+                    'KF=0.01401f AF=500.127534m'],
+            ['J201 J202', 'IDSS 4.3 mA, VGS(off) \u22122.3 V',
+                'VTO=-2.342435 BETA=2.953635m LAMBDA=9.999999m IS=10f RS=286.385332 CGD=2.783703p CGS=3.164213p ' +
+                    'PB=1.937899 KF=4.997636E-019 AF=500.524773m'],
+            ['MPF102 2N3819 BF244A BF244B BF244C BF245A BF245B BF245C 2N5486', 'IDSS 12 mA, VGS(off) \u22123.1 V',
+                'VTO=-3.061588 BETA=286.155879m LAMBDA=20m IS=10f RS=239.291052 CGD=1.542479p CGS=2.567003p PB=1.49 ' +
+                    'KF=7.905907f AF=499.953m'],
+            ['2N5484 2N5485', 'IDSS 5.5 mA, VGS(off) \u22121.8 V',
+                'VTO=-1.760992 BETA=6.596618m LAMBDA=20m IS=10f RS=173.517062 CGD=1.542479p CGS=2.567003p PB=1.49 ' +
+                    'KF=8.819013E-018 AF=499.150595m'],
+            ['J111 J112 J113', 'IDSS 39 mA, VGS(off) \u22122.8 V',
+                'VTO=-2.81041 BETA=4.644731m LAMBDA=10m IS=10f RS=2.483091 CGD=5.321821p CGS=9.310367p PB=2.449314 ' +
+                    'KF=1.462538E-018 AF=499.910353m'],
+            ['J309 J310', 'IDSS 39 mA, VGS(off) \u22123.9 V',
+                'VTO=-3.942262 BETA=1.747581m LAMBDA=29.999998m IS=10f RS=17.536109m CGD=7.530502p CGS=7.795544p ' +
+                    'PB=777.7421m KF=1.413534E-018 AF=500.014338m'],
+        ],
+        PJF: [
+            ['2N3820 2N5460 2N5461 2N5462', 'IDSS 5.9 mA, VGS(off) 3.2 V',
+                'VTO=-3.180721 BETA=149.406917m LAMBDA=37.5m IS=10f RS=509.288793 CGD=3.633806p CGS=8.193691p PB=4.447909 ' +
+                    'KF=231.313289f AF=500.449309m'],
+            ['J174 J175 J176 J177', 'IDSS 19 mA, VGS(off) 5 V',
+                'VTO=-5.038864 BETA=305.170017u LAMBDA=100m IS=10f RS=278.933741m CGD=24.919028p CGS=11.580672p ' +
+                    'PB=636.46948m KF=2.799219E-018 AF=499.862781m'],
+        ],
+    };
+
+    // The nodes of a subcircuit that has the pins of the part in another order.
+    const ORDER = {'3.0SMCJ22A': [1, 0]};
+
+    const lists = {};
+    Object.keys(PARTS).forEach((type) => {
+        lists[type] = PARTS[type].map(([name, model, about, group]) => {
+            const {pairs, lines} = written[model];
+            const part = {name, about, group: group || 'Transistors', model: lines ? model : name.replace(/\W/g, '_'), value: '',
+                text: pairs || '', lines, order: ORDER[name]};
+            if (type === 'NPN' || type === 'PNP') {
+                // The current gain is the value of these parts.
+                part.text = pairs.replace(/(^| )BF=(\S+) ?/, (all, before, gain) => {
+                    part.value = gain;
+                    return before;
+                }).trim();
+            }
+            return part;
+        });
+    });
+    Object.keys(JFETS).forEach((type) => {
+        lists[type] = [].concat(...JFETS[type].map(([names, about, text]) => names.split(' ').map((name) =>
+            ({name, about, group: 'Transistors', model: name, value: '', text})))).sort((a, b) => (a.name < b.name ? -1 : 1));
+    });
+
+    /**
+     * The real parts of a type, in the order of the menu.
+     *
+     * @param {String} type D, NPN, PNP, NMOS, NJF or PJF
+     * @returns {Array} [{name, about, group, model, value, text, lines, order}]: value and text are the two halves of the part's
+     *     value; a subcircuit has lines instead, and order when its nodes are not in the order of the pins
+     */
+    const list = (type) => (Object.prototype.hasOwnProperty.call(lists, type) ? lists[type] : []);
+
+    /**
+     * The real part that a value names.
+     *
+     * @param {String} type
+     * @param {String} value
+     * @returns {Object|null} One of list(), or null
+     */
+    const find = (type, value) => list(type).find((p) => p.name === String(value).trim().toUpperCase()) || null;
+
+    return {list, find};
+});
+
+})(defineAs("filter_ngspice/models"));
+(function(define) {
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
  * Writes numbers with SI prefixes, in the way of the person's language.
  *
  * @module     filter_ngspice/numbers
@@ -3274,11 +4097,12 @@ define([], function() {
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Models of real op-amps from their manufacturers, for the op-amp of the board, and of the 555 timer.
+ * Models of real op-amps from their manufacturers, for the op-amp of the board, of the 555 timer and of PWM controllers.
  *
  * The texts in this file are not part of the plugin's own code: each belongs to the manufacturer that its first lines name, and
  * these lines have the terms. LM324, LM358, TL072 and TL082 are unchanged. OPA171 is translated from PSpice; its text says how.
- * The 555 comes from a web forum, which its text names, after a circuit in a Fairchild data book.
+ * The 555 comes from a web forum, which its text names, after a circuit in a Fairchild data book. TL494 and SG3525A are written for
+ * ngspice after models of unknown origin.
  *
  * @module     filter_ngspice/opamps
  * @copyright  2026 Adriano Ruseler
@@ -4040,16 +4864,222 @@ Q3 2 2 9 QP
 `,
     };
 
+    // PWM controllers. The order of the pins is that of the chip and of the subcircuit; those in open can stay open.
+    const CONTROLLERS = {
+        TL494: {
+            pins: '1IN+,1IN\u2212,FB,DTC,CT,RT,GND,C1,E1,E2,C2,VCC,OC,VREF,2IN\u2212,2IN+',
+            open: 'FB C1 E1 E2 C2 VREF',
+            text: `
+* TL494 for filter_ngspice, 2026. Written for ngspice after a model of unknown origin (subcircuit TL494_5, comments in
+* Russian): the same amplifiers, levels, dead time and outputs. New: CT has a real sawtooth, made by the current of RT, and
+* there is no pin 17. The numbers of the nodes are the order of the pins of the chip.
+.SUBCKT TL494 IN1 NIN1 FB DTC CT RT GND C1 E1 E2 C2 VCC OCT VREF NIN2 IN2
+* Error amplifiers: gain 1e5, 2 mV of offset, 0.5 V/us.
+BA1 GND A1 I=min(max(V(IN1,NIN1)-2m,-50m),50m)
+RA1 A1 GND 100k
+CA1 A1 GND 100n
+DA1L VL A1 DGEN
+DA1H A1 VH DGEN
+BA2 GND A2 I=min(max(V(IN2,NIN2)-2m,-50m),50m)
+RA2 A2 GND 100k
+CA2 A2 GND 100n
+DA2L VL A2 DGEN
+DA2H A2 VH DGEN
+VLOW VL GND 1.42
+VHIGH VH GND 4.5
+BMAX AM GND V=max(V(A1,GND),V(A2,GND))
+DMAX AM FB DGEN
+IFB FB GND 0.6m
+* Supply current and references.
+BSUP VCC GND I=pwl(max(V(VCC,GND),1),1,0,7,7.5m,40,9m)
+BRT RT GND V=pwl(min(max(V(VCC,GND),1),6),1,0,6,3)
+BREF VREF GND V=pwl(min(max(V(VCC,GND),1),6),1,0,6,5)
+* Oscillator: 1.1 times the current of RT charges CT to 3 V, so the frequency is 1.1/(RT CT). It starts at time 0, because an
+* oscillator has no operating point.
+BCT GND CT I=time>0 ? min(max(0,-1.1*I(BRT)),(5-V(CT,GND))/100) : 0
+RCT CT GND 100meg
+BRES CT GND I=V(RES)*V(CT,GND)/10
+* Comparisons as digital signals. LEV is the level that the sawtooth has to pass before an output conducts.
+BLEV LEV GND V=V(FB,GND)<V(DTC,GND)+0.82 ? V(DTC,GND)+0.12 : V(FB,GND)-0.7
+BON AON 0 V=V(CT,GND)-V(LEV,GND)
+BHI AHI 0 V=V(CT,GND)-3
+BLO ALO 0 V=30m-V(CT,GND)
+BUV AUV 0 V=V(VCC,GND)-7
+BOC AOC 0 V=V(OCT,GND)-2
+* These switches do nothing, but ngspice makes its steps small near the threshold of a switch.
+IW W 0 0
+RW W 0 1k
+SW1 W 0 AON 0 SWT
+SW2 W 0 AHI 0 SWT
+SW3 W 0 ALO 0 SWT
+.model SWT SW(RON=1k ROFF=2k VT=0 VH=0)
+AIN [AON AHI ALO AUV AOC] [DON DHI DLO DUV DOC] ADC
+APU DONE PUP
+ANHI DLO DLN INV1
+ANDS [DHI DLN] DS ANDG
+ARES DS DLO DONE NULL NULL DRES NULL LATCH
+* The flip-flop changes at the end of each pulse. With the output control at VREF it lets the outputs take turns.
+ANR DRES DNR INV1
+ANDP [DON DUV DNR] DP ANDG
+ANP DP DNP INV1
+AFF FN DNP NULL NULL FQ FN TOGGLE
+AB1 [DOC FQ] B1 NANDG
+AB2 [DOC FN] B2 NANDG
+AG1 [DP B1] G1 ANDG
+AG2 [DP B2] G2 ANDG
+ADO [G1 G2 DRES] [S1C S2C RES] DAC
+* Outputs: transistors with free collector and emitter.
+S1 C1 X1 S1C 0 SWO
+S2 C2 X2 S2C 0 SWO
+D1 X1 E1 DGEN
+D2 X2 E2 DGEN
+CO1 C1 GND 20p
+CO2 C2 GND 20p
+CO3 E1 GND 20p
+CO4 E2 GND 20p
+RO1 S1C 0 10k
+RO2 S2C 0 10k
+RO3 RES 0 10k
+.model SWO SW(RON=10 ROFF=10meg VT=0.5 VH=0)
+.model DGEN D(BV=500 CJO=2.5P IS=8N M=100M N=2 RS=400M TT=1N VJ=700M)
+.model ADC adc_bridge(in_low=0 in_high=0 rise_delay=1n fall_delay=1n)
+.model ANDG d_and(rise_delay=1n fall_delay=1n)
+.model NANDG d_nand(rise_delay=1n fall_delay=1n)
+.model INV1 d_inverter(rise_delay=1n fall_delay=1n)
+.model PUP d_pullup
+.model LATCH d_srlatch(ic=0 sr_delay=1n enable_delay=1n rise_delay=1n fall_delay=1n)
+.model TOGGLE d_dff(ic=0 clk_delay=10n rise_delay=10n fall_delay=10n)
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0 t_rise=20n t_fall=20n)
+.ENDS TL494
+`},
+        SG3525A: {
+            pins: 'INV,NI,SYNC,OSC,CT,RT,DISCH,SS,COMP,SHDN,OUTA,GND,VC,OUTB,VIN,VREF',
+            open: 'SYNC OSC SS COMP SHDN OUTA OUTB VREF',
+            text: `
+* SG3525A for filter_ngspice, 2026. Translated from an LTspice model of unknown origin to ngspice: its logic gates are XSPICE
+* parts, its switches and ideal diodes are B sources. New: the ground is the pin GND, and outputs have 50 pF.
+.SUBCKT SG3525A INV NI SYN OSC CT RT DCH SS CMP SHD OUA GND VC OUB VIN VRF
+* Reference: 5.1 V, 80 mA at most. Supply current.
+IREF GND VRF 80m
+RREF VRF GND 170
+BREF VRF GND I=max(0,V(VRF,GND)-5.075)
+BSUP VIN GND I=pwl(max(V(VIN,GND),0),0,0,3,3.8m,7,19m,8,20m,40,24.1m)
+BZVC VC GND I=max(0,(V(VC,GND)-40)*10)
+* Undervoltage lockout and shutdown.
+BUV UV GND V=2.775-2.325*tanh((V(VIN,GND)-7.25)*20)
+RUV UV SDN 60k
+RSD SHD SDN 5k
+BSD SDN GND I=max(0,(V(SDN,GND)-1.2)/10)
+QSS SS SDN QE QN
+RQE QE GND 5k
+BSS GND SS I=min(50u,(5.1-V(SS,GND))/500)
+RSS SS GND 100meg
+* Error amplifier.
+RIN1 INV GND 1meg
+RIN2 NI GND 1meg
+RIN3 INV INX 1k
+CIN NI INX 40p
+BEA GND EA I=min(max(V(NI,INX)/700,-100u),100u)
+REA EA GND 4meg
+CEA EA GND 100p
+RCMP EA CMP 30
+BCL EA GND I=max(0,V(EA,GND)-5.8)+min(0,V(EA,GND)-0.2)
+* Oscillator: the current of RT charges CT from 0.9 V to 3.2 V, then DCH discharges it.
+VRT RT GND 3.64
+* It starts at time 0, because an oscillator has no operating point.
+BCT GND CT I=time>0 ? min(max(0,-I(VRT)),(5.1-V(CT,GND))/100) : 0
+RCT CT GND 100meg
+RSYN SYN GND 2k
+BDCH DCH GND I=min(max(V(CKA)-2.05,0),1)*min(max((V(DCH,GND)-0.3)/50,0),50m)
+BOSC OSX GND V=max(0,V(CKA)-1.6)
+ROSC OSC OSX 250
+* The comparisons, as digital signals.
+BHI AHI 0 V=V(CT,GND)-3.2
+BLO ALO 0 V=0.9-V(CT,GND)
+BSY ASY 0 V=V(SYN,GND)-2
+BPW APW 0 V=V(CT,GND)-min(V(EA,GND),V(SS,GND))
+BSH ASH 0 V=V(SDN,GND)-0.634
+* These switches do nothing, but ngspice makes its steps small near the threshold of a switch.
+IW W 0 0
+RW W 0 1k
+SW1 W 0 AHI 0 SWT
+SW2 W 0 ALO 0 SWT
+SW3 W 0 APW 0 SWT
+.model SWT SW(RON=1k ROFF=2k VT=0 VH=0)
+AIN [AHI ALO ASY APW ASH] [DHI DLO DSY DPW DSH] ADC
+* The clock is high while CT is discharged.
+AORS [DHI DSY] DSX ORG
+ANLO DLO DLN INV1
+ANDS [DSX DLN] DS ANDG
+APU DONE PUP
+ALCK DS DLO DONE NULL NULL CK NULL LATCH
+ACKB CK CKD CKBUF
+* The pulse ends when CT passes the error voltage; the latch waits for the next clock.
+AORP [DPW DSH] DPX ORG
+ANCK CKD CKN INV1
+ANDP [DPX CKN] DPS ANDG
+ALPW DPS CKD DONE NULL NULL PWM NULL LATCH
+AFF FN CKD NULL NULL FQ FN TOGGLE
+AORA [PWM DSH CKD FQ] LA ORG
+AORB [PWM DSH CKD FN] LB ORG
+AINA LA HA INV1
+AINB LB HB INV1
+ADO1 [CK] [CKA] DACCK
+ADO2 [HA LA HB LB] [GHA GLA GHB GLB] DACG
+RCKA CKA 0 1k
+* Outputs: totem poles.
+BOHA VC OUA I=exp(-11.08*(1-min(max((V(GHA)-0.7)/4.2,0),1)))*min(max((V(VC,OUA)-1.1)/2.7,0),0.6)
+BOLA OUA GND I=exp(-11.08*(1-min(max((V(GLA)-0.7)/4.2,0),1)))*
++ pwl(V(OUA,GND),-1,-1,0,0,0.1875,29.3m,1.75,98.4m,2.045,299.5m,4.045,908m)
+BOHB VC OUB I=exp(-11.08*(1-min(max((V(GHB)-0.7)/4.2,0),1)))*min(max((V(VC,OUB)-1.1)/2.7,0),0.6)
+BOLB OUB GND I=exp(-11.08*(1-min(max((V(GLB)-0.7)/4.2,0),1)))*
++ pwl(V(OUB,GND),-1,-1,0,0,0.1875,29.3m,1.75,98.4m,2.045,299.5m,4.045,908m)
+COUA OUA GND 50p
+COUB OUB GND 50p
+ROUA OUA GND 175k
+ROUB OUB GND 175k
+.model QN NPN
+.model ADC adc_bridge(in_low=0 in_high=0 rise_delay=1n fall_delay=1n)
+.model ORG d_or(rise_delay=1n fall_delay=1n)
+.model ANDG d_and(rise_delay=1n fall_delay=1n)
+.model INV1 d_inverter(rise_delay=1n fall_delay=1n)
+.model PUP d_pullup
+.model LATCH d_srlatch(ic=0 sr_delay=1n enable_delay=1n rise_delay=1n fall_delay=1n)
+.model CKBUF d_buffer(rise_delay=75n fall_delay=125n)
+.model TOGGLE d_dff(ic=0 clk_delay=10n rise_delay=1n fall_delay=1n)
+.model DACCK dac_bridge(out_low=0 out_high=5.1 out_undef=0 t_rise=150n t_fall=250n)
+.model DACG dac_bridge(out_low=0 out_high=5.1 out_undef=0 t_rise=400n t_fall=400n)
+.ENDS SG3525A
+`},
+    };
+
+    /**
+     * The PWM controller that a value names.
+     *
+     * @param {String} value TL494, for example
+     * @returns {Object|null} {whole, pins, lines}
+     */
+    const findController = (value) => {
+        const name = String(value).trim().toUpperCase();
+        if (!Object.prototype.hasOwnProperty.call(CONTROLLERS, name)) {
+            return null;
+        }
+        const {pins, open, text} = CONTROLLERS[name];
+        // Pins 1 to 8 go down on the left, and 9 to 16 up on the right.
+        return {whole: name, lines: text.trim().split('\n'), pins: pins.split(',').map((pin, i) => ({number: i + 1, name: pin,
+            x: i < 8 ? -5 : 5, y: i < 8 ? i - 4 : 11 - i, optional: open.split(' ').includes(pin), input: true, kind: 'analog'}))};
+    };
+
     /**
      * The timer that a value names.
      *
      * @param {String} value UA555
-     * @returns {Object|null} {timer, pins, lines}
+     * @returns {Object|null} {whole, pins, lines}
      */
     const findTimer = (value) => (String(value).trim().toUpperCase() === TIMER.name ?
-        {timer: TIMER.name, pins: TIMER.pins, lines: TIMER.text.trim().split('\n')} : null);
+        {whole: TIMER.name, pins: TIMER.pins, lines: TIMER.text.trim().split('\n')} : null);
 
-    return {NAMES: Object.keys(OPAMPS), find, findTimer};
+    return {NAMES: Object.keys(OPAMPS), find, findTimer, findController, CONTROLLERS: Object.keys(CONTROLLERS)};
 });
 
 })(defineAs("filter_ngspice/opamps"));
@@ -4077,7 +5107,7 @@ Q3 2 2 9 QP
  * @copyright  2026 Adriano Ruseler
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-define(['filter_ngspice/devices', 'filter_ngspice/schematic'], function(Devices, S) {
+define(['filter_ngspice/devices', 'filter_ngspice/schematic', 'filter_ngspice/models'], function(Devices, S, Models) {
     // Raise it when the tables change: browsers keep the old files.
     const VERSION = '1';
     // The tables of the transistor models, by the key of Devices.levels.
@@ -4103,7 +5133,7 @@ define(['filter_ngspice/devices', 'filter_ngspice/schematic'], function(Devices,
      * @returns {Object|null} {file, block, title, ptype, start}: start has the values that the board writes by itself
      */
     const find = (part) => {
-        if (S.realOpamp(part)) {
+        if (S.realOpamp(part) || (Models.find(part.type, part.value) || {}).lines) {
             // Its model is a whole circuit without values to change.
             return null;
         }
@@ -4368,7 +5398,8 @@ define([], function() {
  * @copyright  2026 Adriano Ruseler
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps'], function(Logic, Devices, Opamps) {
+define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps',
+    'filter_ngspice/models'], function(Logic, Devices, Opamps, Models) {
     const WIDTH = 40;
     const HEIGHT = 22;
 
@@ -4410,6 +5441,9 @@ define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps
         TIMER: {prefix: 'XT', value: 'UA555', pins: [[-2, -1], [-2, 1], [2, 0]], box: [-1.4, -1.6, 1.4, 1.6],
             path: 'M-28 -32H28V32H-28ZM-40 -20H-28M-40 20H-28M28 0H40' +
                 'M-10 -7H-18V-1H-11V7H-18M4 -7H-4V-1H3V7H-4M18 -7H10V-1H17V7H10'},
+        // A PWM controller. shapeOf() gives the real box with its 16 pins.
+        PWM: {prefix: 'XP', value: 'TL494', pins: [[-2, -1], [-2, 1], [2, 0]], box: [-1.4, -1.6, 1.4, 1.6],
+            path: 'M-28 -32H28V32H-28ZM-40 -20H-28M-40 20H-28M28 0H40M-20 8V-8H-12V8H-6V-8H8V8H14V-8H18V8H20'},
         // One gate of a digital chip. shapeOf() gives the real pins; these are for the button.
         IC: {prefix: 'XIC', value: '74HC00', pins: [[-2, -1], [-2, 1], [2, 0]], box: [-1.2, -1.6, 1.2, 1.6],
             path: 'M-24 -32H24V32H-24ZM-40 -20H-24M-40 20H-24M24 0H40'},
@@ -4445,8 +5479,13 @@ define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps
     // Types without a number of their own: a MOSFET is described only by its model values.
     const onlyModel = (type) => type === 'NMOS' || type === 'PMOS' || type in Devices.MODELS;
 
-    // The two halves of a value: "200 | VAF=100". The value of a MOSFET is only its model.
+    // The two halves of a value: "200 | VAF=100". The value of a MOSFET is only its model. The name of a real part stands for
+    // its values.
     const split = (part) => {
+        const real = Models.find(part.type, part.value);
+        if (real) {
+            return {value: real.value, model: real.text};
+        }
         const [value, ...model] = part.value.split('|');
         return onlyModel(part.type) ? {value: '', model: part.value.replace('|', ' ').trim()} :
             {value: value.trim(), model: model.join(' ').trim()};
@@ -4532,7 +5571,19 @@ define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps
         return shapes.timer;
     };
 
+    // Both controllers have the same places for their pins.
+    const controllerShape = (pins) => {
+        shapes.controller = shapes.controller || Object.assign({}, TYPES.PWM, {pins: pins.map((p) => [p.x, p.y]),
+            box: [-4, -4.8, 4, 3.8],
+            path: 'M-80 -96H80V76H-80Z' + pins.map(({x, y}) => `M${x * 20} ${y * 20}H${x * 16}`).join('')});
+        return shapes.controller;
+    };
+
     const shapeOf = (part) => {
+        const controller = part.type === 'PWM' && Opamps.findController(part.value);
+        if (controller) {
+            return controllerShape(controller.pins);
+        }
         const timer = part.type === 'TIMER' && Opamps.findTimer(part.value);
         if (timer) {
             return timerShape(timer.pins);
@@ -4646,8 +5697,8 @@ define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps
     };
 
     // A chip or a block, which have inputs and outputs. Null for other parts.
-    const boxed = (part) => ({IC: Logic, XS: Devices, TIMER: {find: Opamps.findTimer}}[part.type] || {find: () => null})
-        .find(part.value);
+    const FINDERS = {IC: Logic.find, XS: Devices.find, TIMER: Opamps.findTimer, PWM: Opamps.findController};
+    const boxed = (part) => (FINDERS[part.type] ? FINDERS[part.type](part.value) : null);
 
     // The places of the pins of a part after a change, in the old order. Of another chip the first input takes the place of the
     // first input, and the first output that of the first output.
@@ -4882,7 +5933,7 @@ define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps
             seen.add(p.name.toUpperCase());
             const n = pinsOf(p).map(nodes.name);
             const box = boxed(p);
-            if (['IC', 'XS', 'TIMER'].includes(p.type) && !box) {
+            if (['IC', 'XS', 'TIMER', 'PWM'].includes(p.type) && !box) {
                 problems.push(['badvalue', p.name]);
                 return;
             }
@@ -4891,10 +5942,10 @@ define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps
             if (n.some((node, i) => node !== '0' && !isUsed(node) && !canStayOpen(i))) {
                 problems.push(['openpin', p.name]);
             }
-            if (box && box.timer) {
+            if (box && box.whole) {
                 // Without this method of integration the output has a ripple that the real chip has not.
-                models[box.timer] = ['.options method=gear', ...box.lines];
-                lines.push(`${p.name} ${n.join(' ')} ${box.timer}`);
+                models[box.whole] = ['.options method=gear', ...box.lines];
+                lines.push(`${p.name} ${n.join(' ')} ${box.whole}`);
                 return;
             }
             if (box) {
@@ -4919,6 +5970,12 @@ define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps
                 }
                 lines.push(...Devices.partLines(p.type, p.name, n, p.type === 'B' ? p.value.trim() : number,
                     Object.assign({}, Devices.VALUES[p.type], own)));
+                return;
+            }
+            const known = Models.find(p.type, p.value);
+            if (known && known.lines) {
+                models[known.model] = known.lines;
+                lines.push(`X${p.name} ${(known.order || Object.keys(n)).map((i) => n[i]).join(' ')} ${known.model}`);
                 return;
             }
             const opamp = realOpamp(p);
@@ -4983,7 +6040,7 @@ define(['filter_ngspice/logic', 'filter_ngspice/devices', 'filter_ngspice/opamps
                 const edge = (width * 1.2).toPrecision(3);
                 const edges = mos && level === 8 && width ? ` PD=${edge} PS=${edge}` : '';
                 const shared = {D: 'DSILICON', LED: 'DLED'}[p.type];
-                const name = shared && !modelText ? shared : `${p.type}_${p.name}`;
+                const name = known && known.model || (shared && !modelText ? shared : `${p.type}_${p.name}`);
                 models[name] = [`.model ${name} ${modelLine(p, model, extra)}`];
                 const bulk = p.type === 'NMOS' || p.type === 'PMOS' ? ' ' + n[2] : '';
                 // SOI3 ends ngspice without all of its six pins. Its fourth pin is the back gate, then come body and heat.
@@ -5317,7 +6374,8 @@ function(Str, Schematic, Editor, Plots, Chart, Numbers, DataGrid, Csv, Log, Spec
         'copyfailed', 'copynetlist', 'copypagecode', 'current', 'cut', 'delete', 'details', 'downloadcsv',
         'downloadfailed', 'downloadlog', 'downloadsvg', 'downloadvega', 'edit', 'exitfullscreen', 'fewerparts', 'formula',
         'frequency', 'from', 'fromfrequency', 'defaultvalue', 'example', 'modelparameters', 'parameter',
-        'opampcustom', 'opampsupply', 'parametersearch', 'parametersenglish', 'parametersfailed', 'fullscreen',
+        'opampcustom', 'opampsupply', 'realfast', 'realrectifier', 'realschottky',
+        'realswitching', 'realtransistors', 'realtvs', 'parametersearch', 'parametersenglish', 'parametersfailed', 'fullscreen',
         'gain', 'gainratio', 'gate', 'givenpart', 'gridhint', 'help', 'hidelog', 'hidepoints', 'high',
         'hint', 'hintempty', 'hintplace', 'hintsim', 'hintwire', 'imaginarypart', 'inputnoise', 'inputresistance', 'kindac',
         'kindacsweep', 'kindcustom', 'kinddc', 'kinddcsweep', 'kindop', 'kindpulse', 'kindsine', 'kindtran', 'level',
@@ -5328,14 +6386,14 @@ function(Str, Schematic, Editor, Plots, Chart, Numbers, DataGrid, Csv, Log, Spec
         'partic', 'partk', 'partl', 'partlabel', 'partled', 'partltra', 'partname', 'partnjf', 'partnmf', 'partnmos',
         'partnmos4', 'partnpn', 'partnvdmos', 'parttimer', 'partopamp', 'partpjf', 'partpmf', 'partpmos', 'partpmos4', 'partpnp',
         'partpvdmos', 'partr', 'parts', 'partsw', 'partt', 'parttxl', 'parturc', 'partv', 'partxs', 'partzener',
-        'paste', 'pasteskipped', 'period', 'pins', 'plotfailed', 'realpart', 'redo', 'reset', 'rotate', 'run',
+        'partpwm', 'paste', 'pasteskipped', 'period', 'pins', 'plotfailed', 'realpart', 'redo', 'reset', 'rotate', 'run',
         'running', 'secondharmonic', 'select', 'selectedcount', 'sensitivity', 'shape', 'showlog', 'showpoints',
         'signal', 'source', 'sparameters', 'spicetext', 'startempty', 'step', 'stoptime', 'supply', 'thirdharmonic',
         'timeout', 'to', 'tofrequency', 'totalnoise', 'transconductance', 'transresistance', 'undo', 'unit', 'value',
         'voltage', 'wire', 'zenervoltage', 'zoom', 'zoomfit', 'zoomin', 'zoomout', 'zoomwhole',
     ];
     // Raise this when vendor/worker.js changes: browsers keep the old file otherwise.
-    const WORKER_VERSION = 10;
+    const WORKER_VERSION = 11;
     let workerUrl = '';
     let worker = null;
     let chain = Promise.resolve();
